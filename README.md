@@ -477,3 +477,11 @@ Created and maintained by **Kevin Boggs**.
 
 The full viewer runs locally with fresh device pairing. Personal network
 configuration, credentials and captures are excluded from Git.
+
+### Source-only banner build
+
+No icon/banner/media files are bundled. The normal source build uses the SDK
+default icon. CIA packaging generates plain Chaotic MW3DS banner art and
+silence locally; install `bannertool.exe` in
+`.tools/bannertool/windows-x86_64/` or `MW3DS_CTR_TOOLS_DIR`. Custom private
+HOME art/music require your own local inputs and must stay out of Git.

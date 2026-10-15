@@ -42,7 +42,12 @@ $bannerPath = 'build\neutral-banner.bnr'
 if (-not $HomeArtwork) {
     & python (Join-Path $PSScriptRoot 'make-neutral-banner.py')
     if ($LASTEXITCODE -ne 0) { throw 'Neutral banner generation failed.' }
-    & (Join-Path (Get-MwEnv 'MW3DS_CTR_TOOLS_DIR' 'the folder with bannertool.exe') 'bannertool.exe') makebanner -i 'build/neutral-banner.png' -a 'build/neutral-banner.wav' -o $bannerPath
+    $neutralTool = Join-Path $root '.tools\bannertool\windows-x86_64\bannertool.exe'
+    if (-not (Test-Path -LiteralPath $neutralTool)) {
+        $neutralTool = Join-Path (Get-MwEnv 'MW3DS_CTR_TOOLS_DIR' 'the folder with bannertool.exe') 'bannertool.exe'
+    }
+    if (-not (Test-Path -LiteralPath $neutralTool)) { throw 'Install bannertool in .tools/bannertool/windows-x86_64/ or MW3DS_CTR_TOOLS_DIR.' }
+    & $neutralTool makebanner -i 'build/neutral-banner.png' -a 'build/neutral-banner.wav' -o $bannerPath
     if ($LASTEXITCODE -ne 0) { throw 'Neutral banner build failed.' }
 }
 $iconPath = 'mw3ds.smdh'
