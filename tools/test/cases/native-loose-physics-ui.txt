@@ -1,0 +1,7 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 SCREEN:physics+SHOT
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 TPIN:29:-360:220:180
+0.3 0 0 0 0 PHYS:grab:misc_com_broom_01
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 PHYS:drop

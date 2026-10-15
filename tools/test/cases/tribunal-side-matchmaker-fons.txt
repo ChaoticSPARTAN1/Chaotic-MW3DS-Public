@@ -1,0 +1,71 @@
+# start: Mournhold, Great Bazaar
+# Natural Fons branch: hear Marena's story, introduce Fons, arrange the date,
+# let the two-day timer move both NPCs, then learn the outcome from Marena.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 TALK:marena_gilnith
+1 0 0 0
+0.3 0 0 0 0 KNOW:busy
+0.3 0 0 0 0 TOPIC:busy
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:10
+0.3 0 0 0 0 TOPIC:Meet_someone_new
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TALK:fons_beren
+1 0 0 0
+0.3 0 0 0 0 TOPIC:women
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:global:MatchMakeFons:ge:2
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TALK:marena_gilnith
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Meet_someone_new
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:7
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:9
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:60
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TALK:fons_beren
+1 0 0 0
+0.3 0 0 0 0 KNOW:Marena_Gilnith
+0.3 0 0 0 0 TOPIC:Marena_Gilnith
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:90
+0.3 0 0 0 0 TOPIC:Marena_Gilnith
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+0.1 0 0 0 0 EXPECT:global:MatchMakeFons:ge:6
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 DAYS:1
+1 0 0 0
+0.3 0 0 0 0 DAYS:1
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+2 0 0 0
+0.1 0 0 0 0 EXPECT:global:MatchMakeSwitch:ge:2
+0.3 0 0 0 0 GOTO:Mournhold,_Great_Bazaar
+2 0 0 0
+0.3 0 0 0 0 DAYS:1
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:118
+0.3 0 0 0 0 TALK:marena_gilnith
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Fons_Beren
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:120

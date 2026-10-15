@@ -1,0 +1,241 @@
+# start: Balmora
+# Actual CIA Plaza/Bamz ending; inherited boosts and survival aid remain.
+.3 0 0 0 0 LOAD:tribunal-walked-plaza-bamz-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:105
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:task
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:10
+.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:20
+.3 0 0 0 0 TOPIC:found_dead
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:30
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:meralyn_othan
+1 0 0 0
+.3 0 0 0 0 TOPIC:Sevil
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:40
+.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:50
+.3 0 0 0 0 TOPIC:beliefs
+1 0 0 0
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:eno_romari
+1 0 0 0
+.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:55
+.3 0 0 0 0 TOPIC:the_Cleansing
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:60
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:beliefs
+1 0 0 0
+.3 0 0 0 0 TOPIC:lesson_in_power
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:70
+.3 0 0 0 0 TOPIC:Karstangz-Bcharn
+1 0 0 0
+.3 0 0 0 0 TOPIC:Ashstorms_in_Mournhold
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:80
+.1 0 0 0 0 EXPECT:count:misc_dwrv_weather:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Hearthfire_Hall$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Hearthfire_Hall$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Hearthfire_Hall$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_Whispers$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_Whispers$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_Whispers$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Radac's_Forge$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Radac's_Forge$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Radac's_Forge$
+.5 0 0 0
+120 0 0 0 0 PICKUP:key_trib_dwe02
+.1 0 0 0 0 EXPECT:count:key_trib_dwe02:ge:1
+120 0 0 0 0 WALKTO:@0,6400,13920
+120 0 0 0 0 WALKTO:@0,7936,13920
+120 0 0 0 0 WALKTO:@-768,7936,13600
+180 0 0 0 0 LOOT:dwrv_chest_satchel01:dwemer_satchel00
+1 0 0 0
+.1 0 0 0 0 EXPECT:count:dwemer_satchel00:ge:1
+180 0 0 0 0 ACTIVATE:act_dwe_cavein00
+1 0 0 0
+.3 0 0 0 0 A
+30 0 0 0 0 WALKTO:@-1940,10020,13280
+15 0 0 0 0 UNTIL:reflocal:act_dwe_cavein00,state:ge:4
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_cavein00,state:ge:4
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.5 0 0 0
+120 0 0 0 0 WALKTO:@3840,5376,12096
+120 0 0 0 0 WALKTO:@3840,4864,12096
+180 0 0 0 0 DOORTO:Bamz-Amschend,_King's_Walk$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_King's_Walk$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_King's_Walk$
+.5 0 0 0
+120 0 0 0 0 WALKTO:@5120,2048,12416
+120 0 0 0 0 WALKTO:@4864,2048,12416
+120 0 0 0 0 WALKTO:@2816,3840,11776
+120 0 0 0 0 WALKTO:@2816,4352,11776
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Skybreak_Gallery$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Skybreak_Gallery$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Skybreak_Gallery$
+.5 0 0 0
+180 0 0 0 0 ACTIVATE:act_dwe_powerbox00
+1 0 0 0
+.3 0 0 0 0 A
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:90
+.1 0 0 0 0 EXPECT:count:misc_dwrv_weather:eq:0
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_powerbox00,poweron:eq:1
+120 0 0 0 0 ACTIVATE:act_dwe_lever_a
+3 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_lever_a,state:eq:1
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_weather00,cranka:eq:1
+.1 0 0 0 0 EXPECT:global:mournweather:eq:7
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:95
+180 0 0 0 0 DOORTO:Bamz-Amschend,_King's_Walk$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_King's_Walk$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_King's_Walk$
+.5 0 0 0
+120 0 0 0 0 WALKTO:@2816,4352,11776
+120 0 0 0 0 WALKTO:@2816,3840,11776
+120 0 0 0 0 WALKTO:@4864,2048,12416
+120 0 0 0 0 WALKTO:@5120,2048,12416
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.5 0 0 0
+120 0 0 0 0 WALKTO:@3840,4864,12096
+120 0 0 0 0 WALKTO:@3840,5376,12096
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Radac's_Forge$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Radac's_Forge$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Radac's_Forge$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_Whispers$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_Whispers$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_Whispers$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Hearthfire_Hall$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Hearthfire_Hall$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Hearthfire_Hall$
+.5 0 0 0
+# Return to the high entrance using one carried game potion and ordinary vertical input.
+.3 0 0 0 0 SAVE:tribunal-walked-weather-machine-exit
+120 0 0 0 0 WALKTO:@4352,4096,12288
+.3 0 0 0 0 SNAP:count:p_levitation_q
+.3 0 0 0 0 USE:p_levitation_q
+.1 0 0 0 0 EXPECT:count:p_levitation_q:eq:@-1
+10 0 0 0 0 R+UNTIL:playerz:ge:13400
+.1 0 0 0 0 EXPECT:playerz:ge:13400
+120 0 0 0 0 WALKTO:@3072,3759,13376
+60 0 0 0 0 UNTIL:levitating:eq:0
+.1 0 0 0 0 EXPECT:levitating:eq:0
+1.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:Karstangz-Bcharn
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:100
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-showpower-end

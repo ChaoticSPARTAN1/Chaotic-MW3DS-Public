@@ -1,0 +1,26 @@
+# start: Kogoruhn, Nabith Waterway
+# Fleeing may deliberately hold position beyond fFleeDistance with no sight of the player.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 TPIN:-2558:1054:160:0
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->PlaceAtPC%atronach_frost_summon%1%0%0
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:atronach_frost_summon->SetFlee%100
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:atronach_frost_summon->StartCombat%player
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TPIN:-6551:965:160:0
+0.3 0 0 0 0 SCREEN:none
+# Let the placed actor settle onto its collision floor before measuring the hold.
+2 0 0 0
+0.3 0 0 0 0 SNAP:refx:atronach_frost_summon
+0.3 0 0 0 0 SNAP:refy:atronach_frost_summon
+8 0 0 0
+# Allow one body width for collision nudges while the actor intentionally holds.
+0.3 0 0 0 0 EXPECT:refcombat:atronach_frost_summon:eq:1
+0.3 0 0 0 0 EXPECT:refflee:atronach_frost_summon:eq:1
+0.3 0 0 0 0 EXPECT:refx:atronach_frost_summon:ge:@-64
+0.3 0 0 0 0 EXPECT:refx:atronach_frost_summon:le:@64
+0.3 0 0 0 0 EXPECT:refy:atronach_frost_summon:ge:@-64
+0.3 0 0 0 0 EXPECT:refy:atronach_frost_summon:le:@64

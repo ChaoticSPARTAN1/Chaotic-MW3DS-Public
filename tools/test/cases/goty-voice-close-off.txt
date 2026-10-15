@@ -1,0 +1,6 @@
+# start: Seyda Neen
+# Default setting leaves the current line playing when dialogue closes.
+0.3 0 0 0 0 TALK:fargoth
+0.1 0 0 0 0 EXPECT:refvoice:fargoth:eq:1
+0.1 0 0 0 0 B
+0.1 0 0 0 0 EXPECT:refvoice:fargoth:eq:1

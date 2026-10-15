@@ -1,0 +1,247 @@
+# start: Balmora
+# Continue the Morrowind-ending character from the pre-Plaza saved checkpoint.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:tribunal-main-before-plaza-attack
+3 0 0 0
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.1 0 0 0 0 EXPECT:global:fabattack:eq:1
+0.3 0 0 0 0 GOTO:Mournhold,_Plaza_Brindisi_Dorom
+3 0 0 0
+0.1 0 0 0 0 EXPECT:global:mournholdattack:eq:1
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+0.1 0 0 0 0 EXPECT:journal:TR_MHAttack:ge:30
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+3 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MHAttack:ge:115
+0.3 0 0 0 0 TOPIC:investigate_the_disturbance
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Bamz-Amschend,_Hearthfire_Hall
+3 0 0 0
+120 0 0 0 0 WALKTO:@3688,3788,13446
+0.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:50
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+3 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:investigate_the_disturbance
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:105
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+3 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:task
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:10
+0.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:20
+0.3 0 0 0 0 TOPIC:found_dead
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Great_Bazaar
+3 0 0 0
+0.3 0 0 0 0 TALK:meralyn_othan
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Sevil
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:40
+0.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:50
+0.3 0 0 0 0 TOPIC:beliefs
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+0.3 0 0 0 0 TALK:eno_romari
+1 0 0 0
+0.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:55
+0.3 0 0 0 0 TOPIC:the_Cleansing
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:60
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+3 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:beliefs
+1 0 0 0
+0.3 0 0 0 0 TOPIC:lesson_in_power
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:70
+0.3 0 0 0 0 TOPIC:Karstangz-Bcharn
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Ashstorms_in_Mournhold
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:80
+0.1 0 0 0 0 EXPECT:item:misc_dwrv_weather:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Bamz-Amschend,_Skybreak_Gallery
+3 0 0 0
+0.3 0 0 0 0 TPIN:4222:3533:12392:0
+1 0 0 0
+120 0 0 0 0 ACTIVATE:act_dwe_powerbox00
+1 0 0 0
+0.3 0 0 0 0 A
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:90
+0.1 0 0 0 0 EXPECT:item:misc_dwrv_weather:eq:0
+0.1 0 0 0 0 EXPECT:reflocal:act_dwe_powerbox00,poweron:eq:1
+0.3 0 0 0 0 TPIN:4264:3800:12320:0
+1 0 0 0
+120 0 0 0 0 ACTIVATE:act_dwe_lever_a
+3 0 0 0
+0.1 0 0 0 0 EXPECT:reflocal:act_dwe_lever_a,state:eq:1
+0.1 0 0 0 0 EXPECT:reflocal:act_dwe_weather00,cranka:eq:1
+0.1 0 0 0 0 EXPECT:global:mournweather:eq:7
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:95
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+3 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Karstangz-Bcharn
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:100
+0.3 0 0 0 0 KNOW:missing_Hand
+0.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+0.3 0 0 0 0 GIVE:daedric_warhammer
+0.3 0 0 0 0 EQUIP:daedric_warhammer
+0.3 0 0 0 0 SETFATIGUE:1
+0.3 0 0 0 0 TALK:salas_valor
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:10
+120 0 0 0 0 KILL:salas_valor
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:90
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+3 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:100
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:you_are_the_one
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:10
+0.3 0 0 0 0 KNOW:twin_blades
+0.3 0 0 0 0 TOPIC:twin_blades
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:15
+0.3 0 0 0 0 TOPIC:Trueflame
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:20
+0.1 0 0 0 0 EXPECT:item:bladepiece_02:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+3 0 0 0
+0.3 0 0 0 0 TALK:king_hlaalu_helseth
+1 0 0 0
+0.3 0 0 0 0 KNOW:Karrod
+0.3 0 0 0 0 TOPIC:Karrod
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:10
+0.3 0 0 0 0 KNOW:fight_my_champion
+0.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_The_Winged_Guar
+3 0 0 0
+0.3 0 0 0 0 TALK:ra'tesh
+1 0 0 0
+0.3 0 0 0 0 KNOW:losing_a_new_customer
+0.3 0 0 0 0 TOPIC:losing_a_new_customer
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:40
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:50
+0.1 0 0 0 0 EXPECT:global:karrodbribe:eq:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+30 0 0 0 0 SLEEPUNTIL:6
+3 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+3 0 0 0
+0.3 0 0 0 0 TALK:king_hlaalu_helseth
+1 0 0 0
+0.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:70
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TPIN:300:0:-101:0
+0.3 0 0 0 0 BOOST:200
+8 0 0 0
+120 0 0 0 0 STRIKE:karrod:90
+60 0 0 0 0 UNTIL:global:karrodbeaten:ge:1
+0.1 0 0 0 0 EXPECT:global:karrodbeaten:ge:1
+0.3 0 0 0 0 TALK:king_hlaalu_helseth
+1 0 0 0
+0.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:80
+0.3 0 0 0 0 KNOW:learn_more_about_the_attacks
+0.3 0 0 0 0 TOPIC:learn_more_about_the_attacks
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:100
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:karrod
+1 0 0 0
+0.3 0 0 0 0 TOPIC:pieces_of_the_blade
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:35
+0.1 0 0 0 0 EXPECT:item:bladepiece_01:ge:1

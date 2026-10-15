@@ -1,0 +1,11 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:ToggleWireframe
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:pc_debug_command_unavailable_on_3ds.
+0.3 0 0 0 0 TYPE:ShowSceneGraph
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:pc_debug_command_unavailable_on_3ds.
+0.3 0 0 0 0 TYPE:SetNavMeshNumber%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:pc_debug_command_unavailable_on_3ds.

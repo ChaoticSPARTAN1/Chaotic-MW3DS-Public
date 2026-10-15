@@ -1,0 +1,21 @@
+# start: Balmora
+3 0 0 0 0 MSG
+0.3 0 0 0 0 JOURNALADD:FG_RatHunt:10
+0.3 0 0 0 0 SCREEN:journal
+0.3 0 0 0 0 TAP:184:33
+0.3 0 0 0 0 TAP:80:73
+0.3 0 0 0 0 TAP:67:222
+0.3 0 0 0 0 EXPECT:trackedquest:fg_rathunt
+0.3 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 EXPECT:maplocal:eq:0
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 EXPECT:maptools:eq:1
+0.3 0 0 0 0 TAP:60:183
+0.3 0 0 0 0 EXPECT:questpins:eq:1
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 SAVE:native-quest-waypoint
+0.3 0 0 0 0 LOAD:native-quest-waypoint
+0.3 0 0 0 0 EXPECT:trackedquest:fg_rathunt
+0.3 0 0 0 0 EXPECT:questpins:eq:1
+0.3 0 0 0 0 TPIN:-21161:-17400:498:0
+3 0 0 0 0 SHOT

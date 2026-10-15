@@ -1,0 +1,13 @@
+# start: Mournhold, Godsreach
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:260:182
+0.3 0 0 0 0 EXPECT:screen:packs
+0.3 0 0 0 0 TAP:55:222
+0.3 0 0 0 0 EXPECT:screen:packorder
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:260:222
+0.3 0 0 0 0 EXPECT:screen:packs
+0.3 0 0 0 0 TAP:260:222
+0.3 0 0 0 0 EXPECT:screen:mods

@@ -1,0 +1,51 @@
+# start: Balmora, Guild of Mages
+# Timed and constant magic visuals, actual spell release, save/load and expiry.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 TPIN:-565.5:-243.6:-246.4:0
+0.3 0 0 0 0 SELECT
+0.3 0 0 0 0 ADDEFFECT:3:20:20:8:0
+0.3 0 0 0 0 MAKESPELL:loop_shield
+0.3 0 0 0 0 CAST:mw3ds_test_loop_shield
+2 0 0 0
+0.1 0 0 0 0 EXPECT:effect:3:eq:20
+0.1 0 0 0 0 EXPECT:vfxloopcount:eq:1
+0.1 0 0 0 0 SHOT
+0.5 0 1 0 0
+0.1 0 0 0 0 EXPECT:vfxdist:le:1
+0.3 0 0 0 0 SAVE:loop-shield
+0.3 0 0 0 0 LOAD:loop-shield
+2 0 0 0
+0.1 0 0 0 0 EXPECT:vfxloopcount:eq:1
+0.1 0 0 0 0 SHOT
+8 0 0 0
+0.1 0 0 0 0 EXPECT:vfxloopcount:eq:0
+0.3 0 0 0 0 GIVE:ebon_plate_cuirass_unique
+0.1 0 0 0 0 EXPECT:effect:3:eq:50
+0.1 0 0 0 0 EXPECT:vfxloopcount:eq:1
+2 0 0 0
+0.1 0 0 0 0 SHOT
+0.3 0 0 0 0 DROP:ebon_plate_cuirass_unique
+0.1 0 0 0 0 EXPECT:vfxloopcount:eq:0
+0.3 0 0 0 0 SELECT
+0.3 0 0 0 0 ADDEFFECT:3:20:20:8:2
+0.3 0 0 0 0 MAKESPELL:npc_loop_shield
+0.3 0 0 0 0 CASTAT:ranis_athrys:mw3ds_test_npc_loop_shield
+2 0 0 0
+0.1 0 0 0 0 EXPECT:refeffect:ranis_athrys,3:eq:20
+0.1 0 0 0 0 EXPECT:vfxloopcount:eq:1
+0.1 0 0 0 0 SHOT
+10 0 0 0
+0.1 0 0 0 0 EXPECT:vfxloopcount:eq:0
+0.3 0 0 0 0 ADDEFFECT:3:20:20:8:0
+0.3 0 0 0 0 ADDEFFECT:4:10:10:8:0
+0.3 0 0 0 0 MAKESPELL:two_loop_shields
+0.3 0 0 0 0 CAST:mw3ds_test_two_loop_shields
+2 0 0 0
+0.1 0 0 0 0 EXPECT:effect:3:eq:20
+0.1 0 0 0 0 EXPECT:effect:4:eq:10
+0.1 0 0 0 0 EXPECT:vfxloopcount:eq:2
+0.1 0 0 0 0 SHOT
+10 0 0 0
+0.1 0 0 0 0 EXPECT:vfxloopcount:eq:0

@@ -1,0 +1,24 @@
+# start: Mournhold, Godsreach
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:260:182
+0.3 0 0 0 0 EXPECT:screen:packs+EXPECT:packchoices:ge:9
+0.3 0 0 0 0 TAP:297:188
+0.3 0 0 0 0 EXPECT:packchoicescroll:eq:1
+0.3 0 0 0 0 TOUCH:297:157
+0.3 0 0 0 0 EXPECT:packchoicescroll:ge:4
+0.3 0 0 0 0 DRAG:0:46
+0.3 0 0 0 0 EXPECT:packchoicescroll:ge:2
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:55:222
+0.3 0 0 0 0 EXPECT:screen:packorder+EXPECT:packorderrows:ge:20
+0.3 0 0 0 0 TAP:297:190
+0.3 0 0 0 0 EXPECT:packorderscroll:eq:1
+0.3 0 0 0 0 TOUCH:297:157
+0.3 0 0 0 0 EXPECT:packorderscroll:ge:8
+0.3 0 0 0 0 DRAG:0:54
+0.3 0 0 0 0 EXPECT:packorderscroll:le:9
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:260:222
+0.3 0 0 0 0 EXPECT:screen:packs

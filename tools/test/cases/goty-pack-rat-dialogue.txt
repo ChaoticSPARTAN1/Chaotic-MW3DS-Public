@@ -1,0 +1,11 @@
+# start: Mournhold, Great Bazaar
+# Dialogue results must update the speaker's script locals, not create globals.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GIVE:Gold_001:500
+0.3 0 0 0 0 TALK:rerlas_mon
+0.3 0 0 0 0 KNOW:selling_off
+0.3 0 0 0 0 TOPIC:selling_off
+0.3 0 0 0 0 CHOICE:3
+0.3 0 0 0 0 EXPECT:reflocal:rerlas_mon,packrats:eq:1
+0.3 0 0 0 0 EXPECT:global:packrats:eq:0
+0.3 0 0 0 0 EXPECT:soundstarted:vo\aiv\breton\m\rerlas_mon\187517143312827253.mp3:eq:1

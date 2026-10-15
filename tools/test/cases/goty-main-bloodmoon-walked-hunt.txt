@@ -1,0 +1,89 @@
+# start: Balmora
+# Follow the real Karstaag reward into the human Hunt through ordinary dialogue and sleep.
+.3 0 0 0 0 LOAD:bloodmoon-walked-karstaag-end+GOD:2
+2 0 0 0 0 MSG
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:100
+180 0 0 0 0 ACTIVATE:korst_wind-eye
+1 0 0 0
+.3 0 0 0 0 TOPIC:Bloodmoon_Prophecy
+1 0 0 0
+.1 0 0 0 0 EXPECT:learned:three_signs
+.3 0 0 0 0 TOPIC:three_signs
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:10
+.3 0 0 0 0 TOPIC:Hunter's_Game
+1 0 0 0
+.1 0 0 0 0 EXPECT:learned:Hunter's_plan
+.3 0 0 0 0 TOPIC:Hunter's_plan
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:15
+.3 0 0 0 0 B
+90 0 0 0 0 WALKTO:@-159488,212480,2976
+90 0 0 0 0 WALKTO:@-160000,212992,3040
+90 0 0 0 0 WALKTO:@-160512,213248,3000
+.3 0 0 0 0 SLEEP:8
+30 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:20
+.1 0 0 0 0 EXPECT:cell:Solstheim,_Mortrag_Glacier|_Entry$
+.1 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:0
+90 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:30
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-hunt-start
+
+# Continue through the real glacier, carrying the existing weapon and spells.
+60 0 0 0 0 DOORTO:Solstheim,_Mortrag_Glacier|_Outer_Ring
+3 0 0 0 0 EXPECT:cell:Solstheim,_Mortrag_Glacier|_Outer_Ring
+120 0 0 0 0 KILL:BM_werewolf_maze1
+60 0 0 0 0 ACTIVATE:falx_carius2
+1 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 TOPIC:find_our_way
+1 0 0 0 0 CHOICE:1
+1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:42
+120 0 0 0 0 LOOT:com_chest_01_hircine:key_hircine1
+1 0 0 0 0 EXPECT:item:key_hircine1:ge:1
+1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:50
+120 0 0 0 0 DOORTO:Solstheim,_Mortrag_Glacier|_Inner_Ring
+3 0 0 0 0 EXPECT:cell:Solstheim,_Mortrag_Glacier|_Inner_Ring
+120 0 0 0 0 ACTIVATE:tharsten_heart-fang2
+1 0 0 0 0 EXPECT:talking
+1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:60
+0.3 0 0 0 0 TOPIC:fight_through
+1 0 0 0 0 CHOICE:2
+1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:64
+120 0 0 0 0 KILL:tharsten_heart-fang2
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:69
+120 0 0 0 0 LOOT:tharsten_heart-fang2:key_hircine2
+1 0 0 0 0 EXPECT:item:key_hircine2:ge:1
+1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:70
+.1 0 0 0 0 EXPECT:item:bm_ring_hircine:ge:1
+120 0 0 0 0 DOORTO:Solstheim,_Mortrag_Glacier|_Huntsman's_Hall
+3 0 0 0 0 EXPECT:cell:Solstheim,_Mortrag_Glacier|_Huntsman's_Hall
+120 0 0 0 0 KILL:bm_frost_giant
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:82
+120 0 0 0 0 WALKTO:@313,5080,-1000
+0.3 0 0 0 0 FACE:@278,5560
+3 0 1 0 0
+60 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:85
+120 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:87
+90 0 0 0 0 MSG
+120 0 0 0 0 KILL:bm_hircine_straspect
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:92
+120 0 0 0 0 LOOT:bm_hircine_straspect:key_hircine3
+1 0 0 0 0 EXPECT:item:key_hircine3:ge:1
+120 0 0 0 0 LOOT:bm_hircine_straspect:bm_amulstr1
+.1 0 0 0 0 EXPECT:item:bm_amulstr1:ge:1
+120 0 0 0 0 ACTIVATE:BM_mazegate_03
+10 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:100
+0.3 0 0 0 0 SAVE:bloodmoon-hunt-finished
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:100
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-hunt-end

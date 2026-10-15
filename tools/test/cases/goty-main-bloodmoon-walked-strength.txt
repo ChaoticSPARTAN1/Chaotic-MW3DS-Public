@@ -1,0 +1,174 @@
+# start: Balmora
+# Continue the wisdom trial by learning the next strength task, then walking to the lake.
+.3 0 0 0 0 LOAD:bloodmoon-walked-trial-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:100
+120 0 0 0 0 ACTIVATE:tharsten_heart-fang
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:10
+.3 0 0 0 0 TOPIC:prove_your_strength
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:20
+.3 0 0 0 0 B
+180 0 0 0 0 DOORTO:Skaal_Village$
+# 136 points; 35362 weighted units; 45 legs
+90 0 0 0 0 WALKTO:@-159150,213250,2920
+90 0 0 0 0 WALKTO:@-159055,212992,2956
+90 0 0 0 0 WALKTO:@-158464,212736,2928
+90 0 0 0 0 WALKTO:@-157952,212224,2948
+90 0 0 0 0 WALKTO:@-157421,211752,3008
+90 0 0 0 0 WALKTO:@-156928,211200,3050
+90 0 0 0 0 WALKTO:@-156416,210688,3026
+90 0 0 0 0 WALKTO:@-155904,210304,3000
+90 0 0 0 0 WALKTO:@-155392,210304,2968
+90 0 0 0 0 WALKTO:@-155008,209920,2928
+90 0 0 0 0 WALKTO:@-155008,209408,2888
+90 0 0 0 0 WALKTO:@-155008,209024,2752
+90 0 0 0 0 WALKTO:@-155008,208640,2600
+90 0 0 0 0 WALKTO:@-155008,208128,2488
+90 0 0 0 0 WALKTO:@-155008,207616,2480
+90 0 0 0 0 WALKTO:@-155008,207104,2392
+90 0 0 0 0 WALKTO:@-155008,206592,2256
+90 0 0 0 0 WALKTO:@-155008,206208,2136
+90 0 0 0 0 WALKTO:@-154880,205824,1952
+90 0 0 0 0 WALKTO:@-155008,205440,1832
+90 0 0 0 0 WALKTO:@-155392,205056,1680
+90 0 0 0 0 WALKTO:@-155648,204800,1584
+90 0 0 0 0 WALKTO:@-156032,204416,1552
+90 0 0 0 0 WALKTO:@-156032,204032,1416
+90 0 0 0 0 WALKTO:@-156288,203648,1264
+90 0 0 0 0 WALKTO:@-156288,203136,1160
+90 0 0 0 0 WALKTO:@-156288,202624,1104
+90 0 0 0 0 WALKTO:@-156416,202240,1104
+90 0 0 0 0 WALKTO:@-156672,201856,1112
+90 0 0 0 0 WALKTO:@-156928,201472,1096
+90 0 0 0 0 WALKTO:@-156928,200960,1096
+90 0 0 0 0 WALKTO:@-156928,200448,1088
+90 0 0 0 0 WALKTO:@-156928,199936,1080
+90 0 0 0 0 WALKTO:@-156928,199424,1064
+90 0 0 0 0 WALKTO:@-156928,198912,1064
+90 0 0 0 0 WALKTO:@-157056,198400,1040
+90 0 0 0 0 WALKTO:@-157184,198016,1000
+90 0 0 0 0 WALKTO:@-157312,197632,936
+90 0 0 0 0 WALKTO:@-157568,197248,824
+90 0 0 0 0 WALKTO:@-157824,196864,672
+90 0 0 0 0 WALKTO:@-158208,196480,472
+90 0 0 0 0 WALKTO:@-158592,196096,296
+90 0 0 0 0 WALKTO:@-158720,195712,160
+90 0 0 0 0 WALKTO:@-158464,195328,118
+90 0 0 0 0 WALKTO:@-158513,195175,90
+120 0 0 0 0 ACTIVATE:korst_wind-eye
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:30
+.3 0 0 0 0 TOPIC:prove_your_strength
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:40
+.3 0 0 0 0 TOPIC:Aesliip
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:50
+.3 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-strength-shore
+
+# bloodmoon-strength-dive
+90 0 0 0 0 WALKTO:@-159000,195000,-76
+90 0 0 0 0 WALKTO:@-160000,194500,3
+90 0 0 0 0 WALKTO:@-161000,194000,3
+90 0 0 0 0 WALKTO:@-161800,193800,3
+90 0 0 0 0 WALKTO:@-162600,193800,3
+90 0 0 0 0 WALKTO:@-163200,193200,3
+90 0 0 0 0 WALKTO:@-163400,192900,-100:dive
+90 0 0 0 0 WALKTO:@-163400,192700,-500:dive
+90 0 0 0 0 WALKTO:@-163300,193000,-900:dive
+90 0 0 0 0 WALKTO:@-163450,193050,-1100:dive
+90 0 0 0 0 WALKTO:@-163550,193400,-1040:dive
+90 0 0 0 0 WALKTO:@-163350,193350,-1040:dive
+180 0 0 0 0 DOORTO:Solstheim,_Caves_of_Fjalding$
+.1 0 0 0 0 EXPECT:cell:Solstheim,_Caves_of_Fjalding$
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:50
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-strength-cave-entry
+
+# bloodmoon-strength-aesliip
+180 0 0 0 0 DOORTO:Solstheim,_Aesliip's_Lair$
+.1 0 0 0 0 EXPECT:cell:Solstheim,_Aesliip's_Lair$
+180 0 0 0 0 ACTIVATE:draugr_aesliip
+1 0 0 0
+.3 0 0 0 0 TOPIC:keep_me_from_my_task
+.3 0 0 0 0 TOPIC:my_story
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:60
+.3 0 0 0 0 TOPIC:was_cast_out
+.3 0 0 0 0 TOPIC:destroy_my_people
+.3 0 0 0 0 TOPIC:must_act
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:62
+.3 0 0 0 0 TOPIC:grew_old
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:65
+.3 0 0 0 0 TOPIC:greater_purpose
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:67
+.3 0 0 0 0 CHOICE:1
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:70
+.3 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-strength-aesliip-allied
+
+# bloodmoon-strength-daedra
+.3 0 0 0 0 ESCORT:draugr_aesliip:350
+5 0 0 0
+180 0 0 0 0 DOORTO:Solstheim,_Aesliip's_Lair,_Caverns$
+.1 0 0 0 0 EXPECT:cell:Solstheim,_Aesliip's_Lair,_Caverns$
+180 0 0 0 0 KILL:atronach_frost_BM
+180 0 0 0 0 KILL:atronach_frost_BM
+180 0 0 0 0 KILL:atronach_frost_BM
+180 0 0 0 0 KILL:atronach_frost_BM
+180 0 0 0 0 KILL:atronach_frost_BM
+180 0 0 0 0 KILL:atronach_frost_BM
+180 0 0 0 0 KILL:atronach_frost_BM
+180 0 0 0 0 KILL:atronach_frost_BM
+180 0 0 0 0 KILL:atronach_frost_BM
+180 0 0 0 0 KILL:atronach_frost_BM
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:ge:80
+180 0 0 0 0 WALKTO:draugr_aesliip
+# His script force-greets, awards the ring and kills him. Wait for that
+# authored scene; activating again can target his corpse behind the daedra.
+180 0 0 0 0 UNTIL:journal:BM_Draugr:ge:85
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:ge:85
+.1 0 0 0 0 EXPECT:item:BM_Ring_Aesliip:ge:1
+.3 0 0 0 0 ESCORT:off
+.3 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-strength-daedra-end
+
+# bloodmoon-strength-return
+180 0 0 0 0 DOORTO:Solstheim,_Aesliip's_Lair$
+180 0 0 0 0 DOORTO:Solstheim,_Caves_of_Fjalding$
+180 0 0 0 0 DOORTO:outside
+.1 0 0 0 0 EXPECT:cell:Solstheim,_Lake_Fjalding$
+90 0 0 0 0 WALKTO:@-163550,193400,-1040:dive
+90 0 0 0 0 WALKTO:@-163450,193050,-1020:dive
+90 0 0 0 0 WALKTO:@-163300,193000,-900:dive
+90 0 0 0 0 WALKTO:@-163400,192700,-500:dive
+90 0 0 0 0 WALKTO:@-162600,193800,-300:dive
+90 0 0 0 0 WALKTO:@-161800,193800,-200:dive
+90 0 0 0 0 WALKTO:@-161000,194000,-150:dive
+90 0 0 0 0 WALKTO:@-160000,194500,-95:dive
+90 0 0 0 0 WALKTO:@-159000,195000,-76:dive
+90 0 0 0 0 WALKTO:@-158513,195175,90
+120 0 0 0 0 ACTIVATE:korst_wind-eye
+.3 0 0 0 0 TOPIC:Aesliip
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:ge:100
+.3 0 0 0 0 B
+.1 0 0 0 0 EXPECT:item:BM_Ring_Aesliip:ge:1
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-strength-end

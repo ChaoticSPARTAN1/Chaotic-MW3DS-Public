@@ -1,0 +1,13 @@
+# start: Balmora
+# Reload the finished trilogy character twice under the 3DS exterior memory limit.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-hunt-finished
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:100
+0.1 0 0 0 0 EXPECT:cell:Solstheim,_Mortrag_Glacier
+0.1 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:0
+0.3 0 0 0 0 SAVE:bloodmoon-hunt-roundtrip
+0.3 0 0 0 0 LOAD:bloodmoon-hunt-roundtrip
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:100
+0.1 0 0 0 0 EXPECT:cell:Solstheim,_Mortrag_Glacier

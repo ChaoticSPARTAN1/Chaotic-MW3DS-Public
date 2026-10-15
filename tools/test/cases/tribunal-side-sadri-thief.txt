@@ -1,0 +1,71 @@
+# start: Mournhold Temple: Reception Area
+# Golena Sadri's paranoia, Elbert's clue, the locked manor and the sewer fight.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 GIVE:daedric_longsword
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 GOTO:Mournhold,_Sadri_Manor
+3 0 0 0
+0.3 0 0 0 0 TALK:Golena_Sadri
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Thief:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TALK:Alvan_Llarys
+1 0 0 0
+0.3 0 0 0 0 KNOW:Elbert_Nermarc
+0.3 0 0 0 0 TOPIC:Elbert_Nermarc
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Thief:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Craftsmen's_Hall
+3 0 0 0
+0.3 0 0 0 0 TALK:Elbert_Nermarc
+1 0 0 0
+0.3 0 0 0 0 KNOW:strange_devices
+0.3 0 0 0 0 TOPIC:strange_devices
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Thief:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+0.3 0 0 0 0 TALK:Alvan_Llarys
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Thief:ge:40
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Sadri_Manor
+3 0 0 0
+120 0 0 0 0 ACTIVATE:Ex_MH_sewer_trapdoor_sadri
+0.1 0 0 0 0 EXPECT:journal:MS_Thief:ge:50
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold:_Residential_Sewers
+120 0 0 0 0 ACTIVATE:Tadera_Andules
+0.1 0 0 0 0 EXPECT:journal:MS_Thief:ge:60
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Forgotten_Sewer
+3 0 0 0
+120 0 0 0 0 ACTIVATE:act_h20crank_-550_400
+30 0 0 0 0 MSG
+120 0 0 0 0 ACTIVATE:Ex_MH_swr_trapdr_blkd
+3 0 0 0
+120 0 0 0 0 ACTIVATE:act_h20crank_-550_400
+30 0 0 0 0 MSG
+120 0 0 0 0 ACTIVATE:in_m_sewer_trapdoor_01
+3 0 0 0
+120 0 0 0 0 KILL:Golena_Sadri_a
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Thief:ge:80
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+0.3 0 0 0 0 TALK:Alvan_Llarys
+1 0 0 0
+0.3 0 0 0 0 KNOW:Golena_Sadri
+0.3 0 0 0 0 TOPIC:Golena_Sadri
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Thief:ge:90

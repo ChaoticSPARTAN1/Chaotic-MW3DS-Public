@@ -1,0 +1,19 @@
+# Native HUDMarkers-style labels are controlled by a touch page beneath Detect Markers.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:markers
+0.3 0 0 0 0 TAP:160:188
+0.3 0 0 0 0 EXPECT:screen:nearby
+0.3 0 0 0 0 EXPECT:nearbyactors:eq:0
+0.3 0 0 0 0 TAP:160:55
+0.3 0 0 0 0 EXPECT:nearbyactors:eq:1
+0.3 0 0 0 0 TAP:160:88
+0.3 0 0 0 0 EXPECT:nearbydoors:eq:1
+0.3 0 0 0 0 TAP:160:178
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:160:222
+0.3 0 0 0 0 EXPECT:screen:markers
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GOTO:Vivec,_Telvanni_Enchanter
+0.3 0 0 0 0 FACE:rat_telvanni_unique_2
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:nearbymarkers:gt:0

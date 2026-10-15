@@ -1,0 +1,36 @@
+# start: Dagon Fel
+# Helm of Tohan add-on: speak to the brothers and witness their authored duel.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 JOURNAL:EBQ_Artifact:10
+0.3 0 0 0 0 TP:-2780:184070:130:0
+0.3 0 0 0 0 KNOW:explore%these%ruins
+0.3 0 0 0 0 TALK:dalin%norvayne
+0.3 0 0 0 0 TOPIC:explore%these%ruins
+0.3 0 0 0 0 EXPECT:journal:EBQ_Artifact:ge:20
+0.3 0 0 0 0 KNOW:family%honor
+0.3 0 0 0 0 TOPIC:family%honor
+0.3 0 0 0 0 EXPECT:journal:EBQ_Artifact:ge:30
+0.3 0 0 0 0 B
+1 0 0 0 0 EXPECT:refitem:dalin%norvayne,iron%sparkslayer:eq:0
+0.3 0 0 0 0 EXPECT:refitem:daris%norvayne,bonemold%long%bow:eq:0
+45 0 0 0 0 UNTIL:journal:EBQ_Artifact:ge:40
+0.3 0 0 0 0 EXPECT:journal:EBQ_Artifact:ge:40
+# The result is recorded at knockout. Wait for Daris to regain consciousness
+# before speaking to him. Expired timers may be slightly negative.
+30 0 0 0 0 UNTIL:refknock:daris%norvayne:le:0
+0.3 0 0 0 0 EXPECT:refknock:daris%norvayne:le:0
+0.3 0 0 0 0 TALK:daris%norvayne
+0.3 0 0 0 0 EXPECT:item:key_tohan_unique:eq:1
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Onnissiralis,_Shrine
+0.3 0 0 0 0 TPIN:940:2130:-1386:0
+90 0 0 0 0 LOOT:com_chest_tohan_unique:helm_tohan_unique
+0.3 0 0 0 0 EXPECT:item:helm_tohan_unique:eq:1
+0.3 0 0 0 0 EXPECT:journal:EBQ_Artifact:ge:100
+0.3 0 0 0 0 EQUIP:helm_tohan_unique
+0.3 0 0 0 0 EXPECT:equipped:helm_tohan_unique:eq:1
+0.3 0 0 0 0 SAVE:tohan
+0.3 0 0 0 0 LOAD:tohan
+0.3 0 0 0 0 EXPECT:journal:EBQ_Artifact:ge:100
+0.3 0 0 0 0 EXPECT:equipped:helm_tohan_unique:eq:1

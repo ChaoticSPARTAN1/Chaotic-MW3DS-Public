@@ -1,0 +1,29 @@
+# start: Seyda Neen, Census and Excise Office
+# Follow the official Firemoth quest dialogue and boat script. The Tomb jump
+# shortens the island dungeon route; the Ward is taken from Grurn's corpse.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:200
+0.3 0 0 0 0 GIVE:daedric%warhammer
+0.3 0 0 0 0 KNOW:Firemoth
+0.3 0 0 0 0 TALK:chargen%captain
+0.3 0 0 0 0 TOPIC:Firemoth
+0.3 0 0 0 0 CHOICE:1
+0.3 0 0 0 0 EXPECT:journal:ms_firemoth:ge:10
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Seyda_Neen
+0.3 0 0 0 0 TALK:firemoth_sailor
+0.3 0 0 0 0 CHOICE:1
+0.3 0 0 0 0 B
+2 0 0 0 0 EXPECT:playerx:lt:-60000
+0.3 0 0 0 0 GOTO:Firemoth,_Tomb
+0.3 0 0 0 0 TPIN:13:3050:60:0
+180 0 0 0 0 KILL:Skeleton_FM_king
+60 0 0 0 0 LOOT:Skeleton_FM_king:Ward%of%Akavir
+0.3 0 0 0 0 EXPECT:item:Ward%of%Akavir:eq:1
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Census_and_Excise_Office
+0.3 0 0 0 0 TALK:chargen%captain
+0.3 0 0 0 0 TOPIC:Ward%of%Akavir
+0.3 0 0 0 0 EXPECT:journal:ms_firemoth:ge:100
+0.3 0 0 0 0 EXPECT:item:Ward%of%Akavir:eq:0
+0.3 0 0 0 0 EXPECT:item:gold_001:ge:3000

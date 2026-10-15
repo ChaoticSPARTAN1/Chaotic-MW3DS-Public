@@ -1,0 +1,19 @@
+# start: Vivec, Telvanni
+# The Restore Magicka trader rat sells its source spell-absorption amulet and use-cast ring.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 TP:48136:-82028:545:0
+0.3 0 0 0 0 GIVE:gold_001:1000000
+0.3 0 0 0 0 BUY:RMSE_Rat_Commercant:RMSE_AmuletteExquiseAbsobeSorts
+0.3 0 0 0 0 EXPECT:item:RMSE_AmuletteExquiseAbsobeSorts:eq:1
+0.3 0 0 0 0 EQUIP:RMSE_AmuletteExquiseAbsobeSorts
+0.3 0 0 0 0 EXPECT:effect:67:eq:10
+0.3 0 0 0 0 BUY:RMSE_Rat_Commercant:RMSE_AnneauRegainMagieDecision
+0.3 0 0 0 0 EXPECT:item:RMSE_AnneauRegainMagieDecision:eq:1
+0.3 0 0 0 0 CLASS:battlemage
+0.3 0 0 0 0 SPELL:fire_bite
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 CAST:fire%bite
+1 0 0 0 0 MSG
+0.3 0 0 0 0 SNAP:magicka
+0.3 0 0 0 0 CAST:item:rmse_anneauregainmagiedecision
+0.3 0 0 0 0 EXPECT:magicka:ge:@5

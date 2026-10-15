@@ -1,0 +1,46 @@
+# start: Balmora
+# Connected Imperfect battle, Almalexia confrontation, band return and Azura ending.
+# start: Balmora
+.3 0 0 0 0 LOAD:tribunal-walked-clockwork-imperfect-entry
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+60 0 0 0 0 WALKTO:@3904,4000,12288
+20 0 0 0 0 UNTIL:reflocal:Imperfect,state:eq:-1
+.1 0 0 0 0 EXPECT:reflocal:Imperfect,state:eq:-1
+300 0 0 0 0 KILL:Imperfect
+.1 0 0 0 0 EXPECT:dead:Imperfect
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Sotha_Sil$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Sotha_Sil$
+120 0 0 0 0 ACTIVATE:in_sotha_sil00
+3 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:50
+180 0 0 0 0 WALKTO:@4032,3440,12288
+180 0 0 0 0 UNTIL:journal:TR_SothaSil:ge:70
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:70
+300 0 0 0 0 KILL:almalexia_warrior
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:100
+60 0 0 0 0 LOOT:almalexia_warrior:mazed_band_end
+1 0 0 0
+.1 0 0 0 0 EXPECT:count:mazed_band_end:ge:1
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-almalexia-defeated
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:100
+.3 0 0 0 0 EQUIP:mazed_band_end
+3 0 0 0 0 MSG
+3 0 0 0 0 MSG
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:refenabled:azura_spirit_trib:eq:1
+120 0 0 0 0 WALKTO:@9,-1911,431
+180 0 0 0 0 UNTIL:journal:TR_SothaSil:ge:110
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:110
+.3 0 0 0 0 SAVE:tribunal-walked-finale-end
+.1 0 0 0 0 EXPECT:count:nerevarblade_01_flame:ge:1
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@

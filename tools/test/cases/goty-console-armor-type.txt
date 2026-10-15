@@ -1,0 +1,26 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->GetArmorType%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getarmortype|_-1
+0.3 0 0 0 0 TYPE:player->AddItem%netch_leather_cuirass%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:player->Equip%netch_leather_cuirass
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:player->GetArmorType%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getarmortype|_0
+0.3 0 0 0 0 TYPE:player->AddItem%imperial_chain_cuirass%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:player->Equip%imperial_chain_cuirass
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:player->GetArmorType%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getarmortype|_1
+0.3 0 0 0 0 TYPE:player->AddItem%"imperial%cuirass_armor"%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:player->Equip%"imperial%cuirass_armor"
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:player->GetArmorType%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getarmortype|_2

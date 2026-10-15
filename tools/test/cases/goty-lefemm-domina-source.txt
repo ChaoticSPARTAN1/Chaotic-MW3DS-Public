@@ -1,0 +1,31 @@
+# start: Ald-ruhn
+# LeFemmArmor gives Dandera Selaro restocking Domina armor in her source crate.
+# Buy the eight-piece suit through the merchant instead of seeding inventory.
+# Start at the town gate, then position beside her stall so one-cell hardware
+# streaming loads both the merchant and her stock crate.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 GIVE:gold_001:100000
+0.3 0 0 0 0 TP:-11440:57295:2640:0
+0.3 0 0 0 0 BUY:dandera%selaro:Domina_cuirass
+0.3 0 0 0 0 EXPECT:item:Domina_cuirass:eq:1
+0.3 0 0 0 0 BUY:dandera%selaro:Domina_Helm
+0.3 0 0 0 0 BUY:dandera%selaro:Domina_greaves
+0.3 0 0 0 0 BUY:dandera%selaro:Domina_boots
+0.3 0 0 0 0 BUY:dandera%selaro:Domina_pauldron_L
+0.3 0 0 0 0 BUY:dandera%selaro:Domina_pauldron_R
+0.3 0 0 0 0 BUY:dandera%selaro:Domina_gauntlet_L
+0.3 0 0 0 0 BUY:dandera%selaro:Domina_gauntlet_R
+0.3 0 0 0 0 EXPECT:item:Domina_gauntlet_R:eq:1
+0.3 0 0 0 0 EQUIP:Domina_cuirass
+0.3 0 0 0 0 EQUIP:Domina_Helm
+0.3 0 0 0 0 EQUIP:Domina_greaves
+0.3 0 0 0 0 EQUIP:Domina_boots
+0.3 0 0 0 0 EQUIP:Domina_pauldron_L
+0.3 0 0 0 0 EQUIP:Domina_pauldron_R
+0.3 0 0 0 0 EQUIP:Domina_gauntlet_L
+0.3 0 0 0 0 EQUIP:Domina_gauntlet_R
+0.3 0 0 0 0 EXPECT:equipped:Domina_cuirass:eq:1+EXPECT:equipped:Domina_gauntlet_R:eq:1
+0.3 0 0 0 0 SAVE:lefemm-domina-source
+0.3 0 0 0 0 LOAD:lefemm-domina-source
+0.3 0 0 0 0 EXPECT:equipped:Domina_cuirass:eq:1+EXPECT:equipped:Domina_Helm:eq:1+SHOT

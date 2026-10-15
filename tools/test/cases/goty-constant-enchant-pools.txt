@@ -1,0 +1,19 @@
+# Equipped constant effects must modify dynamic pools and unwind on removal.
+# start: Seyda Neen, Census and Excise Office
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SNAP:healthmax
+0.3 0 0 0 0 SNAP:health
+0.3 0 0 0 0 GIVE:ebony_cuirass_soscean:1
+0.3 0 0 0 0 EXPECT:healthmax:eq:@50
+0.3 0 0 0 0 EXPECT:health:eq:@50
+0.3 0 0 0 0 SNAP:magickamax
+# Remove the innate Willpower/Luck resistance roll for this exact pool delta.
+0.3 0 0 0 0 SETATTR:willpower:0
+0.3 0 0 0 0 SETATTR:luck:0
+0.3 0 0 0 0 SNAP:magicka
+0.3 0 0 0 0 GIVE:hortatorbelt:1
+0.3 0 0 0 0 EXPECT:magickamax:eq:@20
+0.3 0 0 0 0 EXPECT:magicka:eq:@20
+0.3 0 0 0 0 SNAP:magicka
+0.3 0 0 0 0 GIVE:slave_bracer_left:1
+0.3 0 0 0 0 EXPECT:magicka:eq:@-3

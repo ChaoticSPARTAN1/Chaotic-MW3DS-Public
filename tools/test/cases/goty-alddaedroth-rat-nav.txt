@@ -1,0 +1,9 @@
+# start: Balmora
+# A blighted rat at the Ald Daedroth exterior pursued the player across the entry path.
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 LEVEL:20
+0.3 0 0 0 0 TP:94306:167847:1159:0
+30 0 0 0 0 MSG
+0.1 0 0 0 0 EXPECT:cell:Ald_Daedroth
+0.1 0 0 0 0 EXPECT:refdist:rat_blighted:lt:300

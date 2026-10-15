@@ -1,0 +1,75 @@
+# start: Ald-ruhn, Guild of Mages
+# Repeat the same exterior/interior route after warm-up.
+# Include the bounded sound cache in free memory, as the engine leak monitor does.
+# Raw free memory alone falls while additional voice clips enter that cache.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 SNAP:linearwithsound
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 EXPECT:linearwithsound:ge:@-64
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 EXPECT:linearwithsound:ge:@-64
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 EXPECT:linearwithsound:ge:@-64
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 EXPECT:linearwithsound:ge:@-64
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 EXPECT:linearwithsound:ge:@-64
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 EXPECT:linearwithsound:ge:@-64
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 EXPECT:linearwithsound:ge:@-64
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn
+8 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 EXPECT:linearwithsound:ge:@-64
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+4 0 0 0

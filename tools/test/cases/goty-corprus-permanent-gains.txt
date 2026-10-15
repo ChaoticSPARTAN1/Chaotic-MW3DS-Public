@@ -1,0 +1,43 @@
+# start: Tower of Tel Fyr, Hall of Fyr
+# Prepare the quest immediately before the authored potion conversation.
+# Grow past both the former twenty-day clamp and the normal attribute cap,
+# round-trip the disease, then cure through Fyr's actual dialogue choices.
+3 0 0 0 0 MSG
+0.2 0 0 0 0 GOD:2
+0.2 0 0 0 0 SETATTR:strength:60+SETATTR:endurance:60+SETATTR:speed:60+SETATTR:intelligence:60
+0.2 0 0 0 0 SPELL:corprus
+6 0 0 0 0 MSG
+0.2 0 0 0 0 ADVANCE:480
+6 0 0 0 0 MSG
+0.2 0 0 0 0 EXPECT:attr:strength:eq:81+EXPECT:attr:endurance:eq:81
+0.2 0 0 0 0 ADVANCE:4320
+6 0 0 0 0 MSG
+0.2 0 0 0 0 EXPECT:attr:strength:eq:261+EXPECT:attr:endurance:eq:261+EXPECT:attr:speed:eq:0+EXPECT:attr:intelligence:eq:0
+0.2 0 0 0 0 SAVE:corprus_ill
+0.2 0 0 0 0 LOAD:corprus_ill
+0.2 0 0 0 0 EXPECT:attr:strength:eq:261+EXPECT:corprus:eq:1
+0.2 0 0 0 0 ADVANCE:4800
+6 0 0 0 0 MSG
+0.2 0 0 0 0 EXPECT:attr:strength:eq:461+EXPECT:attr:endurance:eq:461
+0.2 0 0 0 0 SETJOURNALINDEX:A2_3_CorprusCure:25+KNOW:potion+SETDISP:divayth_fyr:100+GIVE:dwemer_boots%of%flying:1
+0.2 0 0 0 0 TPIN:4140:4710:14832:0
+120 0 0 0 0 ACTIVATE:divayth_fyr
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:potion
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+2 0 0 0 0 UNTIL:talkready
+0.2 0 0 0 0 EXPECT:journal:A2_3_CorprusCure:eq:50+EXPECT:corprus:eq:0
+0.2 0 0 0 0 EXPECT:attr:strength:eq:460+EXPECT:attr:endurance:eq:460+EXPECT:attr:speed:eq:60+EXPECT:attr:intelligence:eq:60
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+2 0 0 0 0 UNTIL:screen:none
+0.2 0 0 0 0 SAVE:corprus_cured
+0.2 0 0 0 0 LOAD:corprus_cured
+0.2 0 0 0 0 ADVANCE:480
+6 0 0 0 0 MSG
+0.2 0 0 0 0 EXPECT:attr:strength:eq:460+EXPECT:attr:endurance:eq:460+EXPECT:attr:speed:eq:60+EXPECT:attr:intelligence:eq:60+EXPECT:corprus:eq:0

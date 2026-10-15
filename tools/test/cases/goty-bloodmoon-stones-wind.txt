@@ -1,0 +1,29 @@
+# start: Balmora
+# Continue the same Bloodmoon character; complete the Wind Stone through its authored bag.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-stones-start
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Stones:ge:50
+0.1 0 0 0 0 EXPECT:item:bk_BM_StoneMap:ge:1
+0.3 0 0 0 0 TP:-178242:205700:260:180
+3 0 0 0
+60 0 0 0 0 ACTIVATE:Act_BM_stone_wind_01
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Wind:ge:10
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 GOTO:Solstheim,_Glenschul's_Tomb
+3 0 0 0
+0.3 0 0 0 0 TPIN:13:-3750:-80:0
+60 0 0 0 0 ACTIVATE:BM_greedyman
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Wind:ge:50
+0.3 0 0 0 0 B
+0.3 0 0 0 0 TP:-178242:205700:260:180
+3 0 0 0
+60 0 0 0 0 ACTIVATE:Act_BM_stone_wind_01
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Wind:ge:100
+0.1 0 0 0 0 EXPECT:journal:BM_Stones:ge:70
+0.1 0 0 0 0 EXPECT:global:stones:eq:1
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 SAVE:bloodmoon-wind-done

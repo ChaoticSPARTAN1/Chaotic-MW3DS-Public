@@ -1,0 +1,22 @@
+# start: Balmora
+# Use the real pre-patrol ARM checkpoint; switch from raised magic hands to melee.
+.3 0 0 0 0 LOAD:bloodmoon-walked-beasts-patrol-ready
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+.1 0 0 0 0 EXPECT:journal:BM_Beasts:ge:50
+.1 0 0 0 0 EXPECT:quickcasting:eq:0
+3 0 0 0 0 CASTAT:BM_bear_be_UNIQUE:heal_companion
+.1 0 0 0 0 EXPECT:magicreadied:eq:1
+.3 0 0 0 0 SNAP:swings
+180 0 0 0 0 KILL:BM_riekling_mounted
+.1 0 0 0 0 EXPECT:swings:gt:@0
+.1 0 0 0 0 EXPECT:weapondrawn:eq:1
+.1 0 0 0 0 EXPECT:magicreadied:eq:0
+.1 0 0 0 0 EXPECT:dead:BM_riekling_mounted
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SHOT
+.3 0 0 0 0 SAVE:bloodmoon-walked-beasts-patrol-cleared

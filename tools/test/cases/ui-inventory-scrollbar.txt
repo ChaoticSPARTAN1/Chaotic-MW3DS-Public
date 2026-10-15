@@ -1,0 +1,56 @@
+# Compact inventory rails: seek, drag capture, row arrows, filter clamps and no item use.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 SETITEM:iron_claymore:1
+0.3 0 0 0 0 SETITEM:iron_cuirass:1
+0.3 0 0 0 0 SETITEM:iron_shield:1
+0.3 0 0 0 0 SETITEM:iron_boots:1
+0.3 0 0 0 0 SETITEM:iron_helmet:1
+0.3 0 0 0 0 SETITEM:fur_gauntlet_left:1
+0.3 0 0 0 0 SETITEM:fur_gauntlet_right:1
+0.3 0 0 0 0 SETITEM:ring_keley:1
+0.3 0 0 0 0 SETITEM:expensive_ring_01:1
+0.3 0 0 0 0 SETITEM:p_restore_health_s:1
+0.3 0 0 0 0 SETITEM:p_restore_fatigue_s:1
+0.3 0 0 0 0 SETITEM:p_restore_magicka_s:1
+0.3 0 0 0 0 SETITEM:ingred_comberry_01:1
+0.3 0 0 0 0 SETITEM:ingred_wickwheat_01:1
+0.3 0 0 0 0 SETITEM:ingred_saltrice_01:1
+0.3 0 0 0 0 SETITEM:ingred_bloat_01:1
+0.3 0 0 0 0 SETITEM:ingred_marshmerrow_01:1
+0.3 0 0 0 0 SETITEM:ingred_muck_01:1
+0.3 0 0 0 0 SETITEM:ingred_scrib_jelly_01:1
+0.3 0 0 0 0 SETITEM:ingred_scrib_jerky_01:1
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 EXPECT:inventoryscroll:eq:0
+0.3 0 0 0 0 SHOT
+# Rail tap seeks toward the bottom, then dragging reaches the final row.
+0.3 0 0 0 0 TOUCH:190:145
+0.3 0 0 0 0 TOUCH:190:158
+0.3 0 0 0 0
+0.3 0 0 0 0 EXPECT:inventoryscroll:gt:0
+0.3 0 0 0 0 EXPECT:equipped:iron_claymore:eq:0
+0.3 0 0 0 0 EXPECT:inventorydragging:eq:0
+0.3 0 0 0 0 SNAP:inventoryscroll
+0.3 0 0 0 0 SHOT
+# Up is one compact row. Down returns to the clamped end.
+0.3 0 0 0 0 TAP:190:52
+0.3 0 0 0 0 EXPECT:inventoryscroll:lt:@
+0.3 0 0 0 0 TAP:190:170
+0.3 0 0 0 0 EXPECT:inventoryscroll:eq:@
+# A rail gesture released over Worn cannot turn into a bag-to-worn drag.
+0.3 0 0 0 0 TOUCH:190:150
+0.3 0 0 0 0 TOUCH:260:100
+0.3 0 0 0 0
+0.3 0 0 0 0 EXPECT:inventorydragging:eq:0
+0.3 0 0 0 0 EXPECT:equipped:iron_claymore:eq:0
+# Switching to the short weapon list resets its scroll and disables further downward movement.
+0.3 0 0 0 0 TAP:78:32
+0.3 0 0 0 0 EXPECT:inventoryscroll:eq:0
+0.3 0 0 0 0 TAP:190:170
+0.3 0 0 0 0 EXPECT:inventoryscroll:eq:0
+0.3 0 0 0 0 SHOT
+# The original tap-to-use hit region remains aligned after compacting the grid.
+0.3 0 0 0 0 EQUIP:iron_claymore
+0.3 0 0 0 0 TAP:29:64
+0.3 0 0 0 0 EXPECT:equipped:iron_dagger:eq:1

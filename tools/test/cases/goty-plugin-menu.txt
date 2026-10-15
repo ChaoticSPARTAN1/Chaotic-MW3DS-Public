@@ -1,0 +1,17 @@
+# start: Balmora, Guild of Mages
+# Open with the controller, change a pending choice, discard it, then reopen.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 Y
+0.1 0 0 0 0 EXPECT:screen:plugins
+0.3 0 0 0 0 A
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 B
+0.1 0 0 0 0 EXPECT:screen:mods
+0.3 0 0 0 0 Y
+0.1 0 0 0 0 EXPECT:screen:plugins
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 B
+0.1 0 0 0 0 EXPECT:screen:mods
+0.3 0 0 0 0 SCREEN:none

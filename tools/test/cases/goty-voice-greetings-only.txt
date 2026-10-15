@@ -1,0 +1,15 @@
+# start: Mournhold, Great Bazaar
+# Greetings remain voiced while a voiced topic and its scripted Say are silent.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:voice
+0.3 0 0 0 0 DOWN
+0.3 0 0 0 0 A
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GIVE:Gold_001:500
+0.3 0 0 0 0 TALK:rerlas_mon
+0.3 0 0 0 0 EXPECT:soundstarted:vo\aiv\breton\m\rerlas_mon\274602822567571992.mp3:eq:1
+0.3 0 0 0 0 KNOW:selling_off
+0.3 0 0 0 0 TOPIC:selling_off
+0.3 0 0 0 0 CHOICE:3
+0.3 0 0 0 0 EXPECT:reflocal:rerlas_mon,packrats:eq:1
+0.3 0 0 0 0 EXPECT:soundstarted:vo\aiv\breton\m\rerlas_mon\187517143312827253.mp3:eq:0

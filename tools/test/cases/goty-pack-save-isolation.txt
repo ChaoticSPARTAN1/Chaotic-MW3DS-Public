@@ -1,0 +1,6 @@
+# A selected converted pack uses its own save folder; a save in the default pack must stay separate.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:saves
+0.3 0 0 0 0 EXPECT:screen:saves
+0.3 0 0 0 0 TAP:40:220
+0.3 0 0 0 0 SHOT

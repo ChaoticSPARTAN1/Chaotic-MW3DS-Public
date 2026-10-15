@@ -1,0 +1,8 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:tcl
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:flying:eq:1
+0.3 0 0 0 0 TYPE:ToggleCollision
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:flying:eq:0

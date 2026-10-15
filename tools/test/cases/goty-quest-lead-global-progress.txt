@@ -1,0 +1,17 @@
+# A shared next-stage global counter appears alongside the source lead.
+# start: Balmora
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SETGLOBAL:museumdonations:0
+0.3 0 0 0 0 JOURNALADD:TR_Blade:40
+0.3 0 0 0 0 SCREEN:journal
+0.3 0 0 0 0 TAP:184:33
+0.3 0 0 0 0 TAP:80:73
+0.3 0 0 0 0 TAP:135:222
+0.3 0 0 0 0 EXPECT:screen:questtargets
+0.3 0 0 0 0 EXPECT:questhintstage:45:ge:1
+0.3 0 0 0 0 EXPECT:questprogressneed:museumdonations:eq:2
+0.3 0 0 0 0 EXPECT:questprogress:museumdonations:eq:0
+0.3 0 0 0 0 SETGLOBAL:museumdonations:1
+0.3 0 0 0 0 EXPECT:questprogress:museumdonations:eq:1
+0.3 0 0 0 0 SETGLOBAL:museumdonations:2
+0.3 0 0 0 0 EXPECT:questprogress:museumdonations:eq:2

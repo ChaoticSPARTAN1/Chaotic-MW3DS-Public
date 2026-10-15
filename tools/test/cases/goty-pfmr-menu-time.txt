@@ -1,0 +1,24 @@
+# start: Balmora
+# PFMR's menu script catches up magicka after an in-game hour spent in a menu.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 CLASS:battlemage
+0.3 0 0 0 0 SETATTR:willpower:50
+0.3 0 0 0 0 SPELL:fire_bite
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 CAST:fire%bite
+1 0 0 0 0 MSG
+0.3 0 0 0 0 CAST:fire%bite
+1 0 0 0 0 MSG
+0.3 0 0 0 0 CAST:fire%bite
+1 0 0 0 0 MSG
+0.3 0 0 0 0 CAST:fire%bite
+1 0 0 0 0 MSG
+0.3 0 0 0 0 CAST:fire%bite
+1 0 0 0 0 MSG
+0.3 0 0 0 0 SNAP:magicka
+0.3 0 0 0 0 SCREEN:inventory
+1 0 0 0 0 MSG
+0.3 0 0 0 0 ADVANCE:1
+0.3 0 0 0 0 SCREEN:none
+1 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:magicka:ge:@20

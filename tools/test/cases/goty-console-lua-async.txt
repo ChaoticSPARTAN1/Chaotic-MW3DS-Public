@@ -1,0 +1,24 @@
+# start: Seyda Neen, Census and Excise Office
+# Azahar or the optional native Lua build (MW3DS_NATIVE_LUA_DIR).
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:luag
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:a=require("openmw.async")
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:a|newUnsavableSimulationTimer(0.1,function()s=42%end)
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:a|newUnsavableGameTimer(1,function()g=9%end)
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:lua:_ok
+0.3 0 0 0 0 TYPE:return%s,g
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:=_nil
+0.5 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:return%s,g
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:=_42
+0.3 0 0 0 0 EXPECT:console:=_9
+0.3 0 0 0 0 TYPE:a|newUnsavableSimulationTimer(-1,function()s=0%end)
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:timer_delay_must_be_finite

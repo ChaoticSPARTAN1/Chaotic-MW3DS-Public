@@ -1,0 +1,16 @@
+# start: Seyda Neen
+# Resume the connected route just before revisiting Kogoruhn. The player flies
+# away from an unreachable dreamer above the exterior path.
+0.3 0 0 0 0 LOAD:uber-main-quest-b1
+120 0 0 0 0 DOORTO:outside
+5 0 0 0
+60 0 0 0 0 WALKTO:@-27409,149391,704
+60 0 0 0 0 WALKTO:@-27400,149000,780
+120 0 0 0 0 FLYTO:@6016,119872,1504
+0.1 0 0 0 0 EXPECT:cell:Kogoruhn
+8 0 0 0
+120 0 0 0 0 FLYTO:@52026,109388,6146
+8 0 0 0
+120 0 0 0 0 FLYTO:@4270,120778,2200:beside
+3 0 0 0 0 MSG
+0.1 0 0 0 0 EXPECT:refcombat:dreamer:eq:1

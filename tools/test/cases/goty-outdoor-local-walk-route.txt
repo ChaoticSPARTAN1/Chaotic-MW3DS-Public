@@ -1,0 +1,31 @@
+# start: Balmora
+# A local note on an outdoor path grid can be routed to from nearby loaded terrain.
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 TP:-23160:-16328:504:0
+2 0 0 0
+0.3 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:maplocal:eq:1
+2 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 TYPE:West%Road%Note
+0.3 0 0 0 0 TAP:80:116
+0.3 0 0 0 0 EXPECT:localnotes:eq:1
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 TP:-23758:-16346:504:0
+2 0 0 0
+0.3 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 EXPECT:maplocal:eq:1
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:160:114
+0.3 0 0 0 0 EXPECT:maptip:West_Road_Note
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 TAP:160:222
+0.3 0 0 0 0 EXPECT:maproutepage:eq:1
+0.3 0 0 0 0 EXPECT:mapwalkready:eq:1
+0.3 0 0 0 0 EXPECT:mapwalkpoints:ge:3
+0.3 0 0 0 0 EXPECT:mapwalkdistance:gt:500
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:maproutepage:eq:0
+0.3 0 0 0 0 SHOT

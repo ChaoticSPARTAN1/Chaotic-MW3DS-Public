@@ -1,0 +1,73 @@
+# start: Balmora
+# Continue the actual CIA weather-machine ending; inherited boosts remain.
+.3 0 0 0 0 LOAD:tribunal-walked-showpower-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:100
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:salas_valor
+2 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:10
+180 0 0 0 0 KILL:salas_valor
+2 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:90
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:100
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:you_are_the_one
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:10
+.3 0 0 0 0 TOPIC:reclaim_your_station
+1 0 0 0
+.3 0 0 0 0 TOPIC:twin_blades
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:15
+.3 0 0 0 0 TOPIC:Trueflame
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:20
+.1 0 0 0 0 EXPECT:count:bladepiece_02:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-missinghand-end

@@ -1,0 +1,36 @@
+# Default crawl, touch toggle, stopped movement, keyboard toggle and normal load recovery.
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 TP:-21500:-17700:1200:0
+0.3 0 0 0 0 EXPECT:overloadedcrawl:eq:1
+0.3 0 0 0 0 GIVE:iron_cuirass:100
+0.3 0 0 0 0 EXPECT:overencumbered:eq:1
+0.3 0 0 0 0 EXPECT:loadspeed:gt:0
+0.3 0 0 0 0 EXPECT:loadspeed:lt:0.1
+0.3 0 0 0 0 SNAP:moved
+2 0 1 0 0
+0.1 0 0 0 0 EXPECT:moved:gt:5
+0.1 0 0 0 0 EXPECT:moved:lt:70
+0.3 0 0 0 0 SCREEN:options
+0.3 0 0 0 0 SHOT
+0.1 0 0 0 0 TAP:155:191
+0.3 0 0 0 0 EXPECT:overloadedcrawl:eq:0
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 EXPECT:loadspeed:eq:0
+0.3 0 0 0 0 SNAP:moved
+2 0 1 0 0
+0.1 0 0 0 0 EXPECT:moved:lt:0.1
+0.3 0 0 0 0 SCREEN:options
+0.1 0 0 0 0 DOWN
+0.1 0 0 0 0
+0.1 0 0 0 0 DOWN
+0.1 0 0 0 0
+0.1 0 0 0 0 DOWN
+0.1 0 0 0 0
+0.1 0 0 0 0 DOWN
+0.1 0 0 0 0
+0.1 0 0 0 0 A
+0.3 0 0 0 0 EXPECT:overloadedcrawl:eq:1
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 SETITEM:iron_cuirass:0
+0.3 0 0 0 0 EXPECT:overencumbered:eq:0
+0.3 0 0 0 0 EXPECT:loadspeed:gt:0.5

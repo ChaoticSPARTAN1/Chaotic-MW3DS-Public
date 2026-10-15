@@ -1,0 +1,11 @@
+# start: Balmora
+# A Foreign Quarter walkway crosses from Vivec, Telvanni into Vivec, Arena.
+# Its floor must survive when only the Arena exterior cell fits in memory.
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 FLOAT:60
+0.3 0 0 0 0 MEMHOLD:8192
+0.3 0 0 0 0 TP:40901:-85884:2020:0
+5 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:loadedcells:le:1
+0.3 0 0 0 0 EXPECT:groundheight:gt:1900
+0.3 0 0 0 0 MEMHOLD:0

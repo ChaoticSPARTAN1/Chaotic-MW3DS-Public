@@ -1,0 +1,15 @@
+# start: Balmora
+# Requires selected compass quest icons and quest-targets.tsv in private data.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 JOURNALADD:FG_RatHunt:10
+0.3 0 0 0 0 SCREEN:journal
+0.3 0 0 0 0 TAP:184:33
+0.3 0 0 0 0 TAP:80:73
+0.3 0 0 0 0 TAP:67:222
+0.3 0 0 0 0 EXPECT:trackedquest:fg_rathunt
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GOTO:Balmora,_Drarayne_Thelas'_House
+1 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 EXPECT:maplocal:eq:1
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:mapquestartdrawn:gt:0

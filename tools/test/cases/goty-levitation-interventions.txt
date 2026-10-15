@@ -1,0 +1,85 @@
+# start: Balmora, Storage Home
+# Grant real vanilla spells/stats through the same console used on the device.
+0.1 0 0 0 0 TPIN:-192:-180:-110:3.14
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:Player->AddSpell%"levitate"
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->AddSpell%"divine%intervention"
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->AddSpell%"almsivi%intervention"
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->SetAlteration%100
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->SetMysticism%100
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->SetIntelligence%100
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->SetWillpower%100
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->SetStrength%100
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->SetAgility%100
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->SetEndurance%100
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->SetHealth%500
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->ModCurrentMagicka%10000
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:Player->ModCurrentFatigue%10000
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 SCREEN:none
+0.1 0 0 0 0 EXPECT:spell:levitate
+0.1 0 0 0 0 EXPECT:spell:divine_intervention
+0.1 0 0 0 0 EXPECT:spell:almsivi_intervention
+0.1 0 0 0 0 EXPECT:skill:alteration:eq:100
+0.1 0 0 0 0 EXPECT:skill:mysticism:eq:100
+0.1 0 0 0 0 EXPECT:healthmax:ge:500
+0.1 0 0 0 0 EXPECT:magicka:ge:100
+0.1 0 0 0 0 EXPECT:fatigue:ge:390
+0.1 0 0 0 0 EXPECT:castchance:levitate:eq:100
+0.1 0 0 0 0 EXPECT:castchance:divine_intervention:eq:100
+0.1 0 0 0 0 EXPECT:castchance:almsivi_intervention:eq:100
+0.3 0 0 0 0 SAVE:magic-ready
+0.3 0 0 0 0 LOAD:magic-ready
+3 0 0 0
+0.1 0 0 0 0 EXPECT:spell:levitate
+0.1 0 0 0 0 EXPECT:skill:alteration:eq:100
+0.1 0 0 0 0 EXPECT:healthmax:ge:500
+0.3 0 0 0 0 GOTO:Balmora
+3 0 0 0
+0.3 0 0 0 0 LEGIT
+0.1 0 0 0 0 SNAP:playerz
+0.3 0 0 0 0 CAST:levitate
+2 0 0 0
+0.1 0 0 0 0 EXPECT:levitating:eq:1
+0.1 0 0 0 0 EXPECT:effect:10:eq:10
+1 0 0 0 0 R
+0.1 0 0 0 0 EXPECT:playerz:ge:@20
+0.1 0 0 0 0 SHOT
+1 0 0 0 0 L
+31 0 0 0
+0.1 0 0 0 0 EXPECT:levitating:eq:0
+0.3 0 0 0 0 LOAD:magic-ready
+3 0 0 0
+0.3 0 0 0 0 CAST:almsivi_intervention
+4 0 0 0
+0.1 0 0 0 0 EXPECT:cell:Balmora$
+0.1 0 0 0 0 EXPECT:magicka:ge:80
+0.1 0 0 0 0 SHOT
+0.3 0 0 0 0 LOAD:magic-ready
+3 0 0 0
+0.3 0 0 0 0 CAST:divine_intervention
+4 0 0 0
+0.1 0 0 0 0 EXPECT:cell:Moonmoth_Legion_Fort
+0.1 0 0 0 0 EXPECT:magicka:ge:80
+0.1 0 0 0 0 SHOT
+0.3 0 0 0 0 SAVE:magic-tested
+0.3 0 0 0 0 LOAD:magic-tested
+3 0 0 0
+0.1 0 0 0 0 EXPECT:spell:levitate
+0.1 0 0 0 0 EXPECT:spell:divine_intervention
+0.1 0 0 0 0 EXPECT:spell:almsivi_intervention
+0.1 0 0 0 0 EXPECT:healthmax:ge:500
+0.1 0 0 0 0 EXPECT:skill:mysticism:eq:100

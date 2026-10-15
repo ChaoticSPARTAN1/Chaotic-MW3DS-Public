@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+exec python tools/repository/check_source.py --pre-push "$1" "$2"

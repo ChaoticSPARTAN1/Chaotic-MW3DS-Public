@@ -1,0 +1,20 @@
+# Small fish use slaughterfish voices; a submerged corpse has no floor impact.
+# start: Balmora
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Arrille's_Tradehouse
+0.3 0 0 0 0 PLACE:Slaughterfish_Small:100
+0.3 0 0 0 0 ALARM:Slaughterfish_Small
+3 0 0 0 0
+0.3 0 0 0 0 EXPECT:soundstarted:slaughterfish_roar:ge:1
+0.3 0 0 0 0 SOULKILL:Slaughterfish_Small
+0.3 0 0 0 0 EXPECT:soundstarted:slaughterfish_scream:ge:1
+0.3 0 0 0 0 TP:106045:171768:-180:0
+0.3 0 0 0 0 PLACE:Slaughterfish_Small:100
+0.3 0 0 0 0 ALARM:Slaughterfish_Small
+3 0 0 0 0 EXPECT:refcombat:Slaughterfish_Small:eq:1
+0.3 0 0 0 0 SNAP:soundstarted:body_fall_medium
+30 0 0 0 0 KILL:Slaughterfish_Small
+0.3 0 0 0 0 EXPECT:soundstarted:slaughterfish_scream:ge:2
+0.3 0 0 0 0 EXPECT:soundstarted:body_fall_medium:eq:@
+0.3 0 0 0 0 EXPECT:soundstarted:were_roar:eq:0
+0.3 0 0 0 0 EXPECT:soundstarted:were_scream:eq:0

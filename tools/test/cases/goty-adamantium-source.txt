@@ -1,0 +1,26 @@
+# start: Balmora, Meldor: Armorer
+# The add-on puts seven Adamantium pieces in Meldor's hidden merchant stock.
+# Buy them through his barter screen, equip the suit, and save/reload.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 GIVE:gold_001:50000
+0.3 0 0 0 0 BUY:meldor:adamantium_cuirass
+0.3 0 0 0 0 EXPECT:item:adamantium_cuirass:eq:1
+0.3 0 0 0 0 BUY:meldor:adamantium_greaves
+0.3 0 0 0 0 BUY:meldor:adamantium_pauldron_left
+0.3 0 0 0 0 BUY:meldor:adamantium_pauldron_right
+0.3 0 0 0 0 BUY:meldor:adamantium_bracer_left
+0.3 0 0 0 0 BUY:meldor:adamantium_bracer_right
+0.3 0 0 0 0 BUY:meldor:adamantium%boots
+0.3 0 0 0 0 EXPECT:item:adamantium_bracer_right:eq:1
+0.3 0 0 0 0 EQUIP:adamantium_cuirass
+0.3 0 0 0 0 EQUIP:adamantium_greaves
+0.3 0 0 0 0 EQUIP:adamantium_pauldron_left
+0.3 0 0 0 0 EQUIP:adamantium_pauldron_right
+0.3 0 0 0 0 EQUIP:adamantium_bracer_left
+0.3 0 0 0 0 EQUIP:adamantium_bracer_right
+0.3 0 0 0 0 EQUIP:adamantium%boots
+0.3 0 0 0 0 EXPECT:equipped:adamantium_cuirass:eq:1+EXPECT:equipped:adamantium_bracer_left:eq:1
+0.3 0 0 0 0 SAVE:adamantium-source
+0.3 0 0 0 0 LOAD:adamantium-source
+0.3 0 0 0 0 EXPECT:equipped:adamantium_cuirass:eq:1+EXPECT:equipped:adamantium_bracer_right:eq:1+SHOT

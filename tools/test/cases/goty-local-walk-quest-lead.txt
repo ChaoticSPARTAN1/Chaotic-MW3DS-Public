@@ -1,0 +1,25 @@
+# start: Balmora
+# Inspect an authored FG_RatHunt lead in Drarayne Thelas' House.
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 JOURNALADD:FG_RatHunt:10
+0.3 0 0 0 0 SCREEN:journal
+0.3 0 0 0 0 TAP:184:33
+0.3 0 0 0 0 TAP:80:73
+0.3 0 0 0 0 TAP:135:222
+0.3 0 0 0 0 EXPECT:questhints:eq:5
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GOTO:Balmora,_Drarayne_Thelas'_House
+2 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 EXPECT:maplocal:eq:1
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:220:92
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 TAP:160:222
+0.3 0 0 0 0 EXPECT:maproutepage:eq:1
+0.3 0 0 0 0 EXPECT:mapwalkready:eq:1
+0.3 0 0 0 0 EXPECT:mapwalkpoints:ge:3
+0.3 0 0 0 0 EXPECT:mapwalkdistance:gt:500
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 SHOT

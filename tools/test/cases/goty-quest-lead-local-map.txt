@@ -1,0 +1,20 @@
+# start: Balmora
+# Quest targets appear on the Morrowind local map once the player enters the target cell.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 JOURNALADD:FG_RatHunt:10
+0.3 0 0 0 0 SCREEN:journal
+0.3 0 0 0 0 TAP:184:33
+0.3 0 0 0 0 TAP:80:73
+0.3 0 0 0 0 TAP:135:222
+0.3 0 0 0 0 EXPECT:questhints:eq:5
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GOTO:Balmora,_Drarayne_Thelas'_House
+1 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 EXPECT:maplocal:eq:1
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:mapquestartdrawn:eq:0
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 TYPE:drarayne
+0.3 0 0 0 0 TAP:80:84
+0.3 0 0 0 0 EXPECT:maptools:eq:0
+0.3 0 0 0 0 SHOT

@@ -1,0 +1,11 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 SNAP:refx:chargen_class
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:"chargen%class"->SetPos%x%1000
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:done:_setpos
+0.3 0 0 0 0 EXPECT:refx:chargen_class:eq:1000
+0.3 0 0 0 0 TYPE:RA
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:reset_3_loaded_actors.
+0.3 0 0 0 0 EXPECT:refx:chargen_class:eq:@0

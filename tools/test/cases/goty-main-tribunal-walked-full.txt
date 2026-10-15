@@ -1,0 +1,1522 @@
+# start: Balmora
+# Continuous Tribunal route from the accepted arrival; one initial seed and survival setup.
+0.3 0 0 0 0 LOAD:tribunal-main-character-entry
+3 0 0 0 0 MSG
+# Initial seed for the authored successful matchmaking branch; never reseed after LEGIT.
+0.3 0 0 0 0 SEED:4
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:60
+120 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.3 0 0 0 0 TOPIC:matters_to_discuss
+1 0 0 0
+0.3 0 0 0 0 TOPIC:new_recruits
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:10
+0.3 0 0 0 0 TOPIC:goblin_army
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 SAVE:tribunal-walked-goblins-start
+120 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Residential_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Residential_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Residential_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_West_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_West_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_West_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Battlefield$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Battlefield$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Battlefield$
+0.5 0 0 0
+120 0 0 0 0 WALKTO:@-274,-3278,-2918
+30 0 0 0 0 HOPTO:@-582,-3780,-2598
+.1 0 0 0 0 EXPECT:playerz:ge:-2680
+30 0 0 0 0 HOPTO:@-407,-4133,-2456
+.1 0 0 0 0 EXPECT:playerz:ge:-2520
+120 0 0 0 0 WALKTO:@-159,-4419,-2507
+120 0 0 0 0 WALKTO:@176,-4568,-2499
+120 0 0 0 0 WALKTO:@67,-4831,-2390
+120 0 0 0 0 DOORTO:Old_Mournhold|_City_Gate$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_City_Gate$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_City_Gate$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Armory_Ruins$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Armory_Ruins$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Armory_Ruins$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Tears_of_Amun-Shae$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Tears_of_Amun-Shae$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Tears_of_Amun-Shae$
+0.5 0 0 0
+120 0 0 0 0 KILL:durzog_war
+120 0 0 0 0 KILL:goblin_warchief1
+120 0 0 0 0 KILL:goblin_warchief2
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:50
+0.3 0 0 0 0 SAVE:tribunal-walked-goblins-cleared
+120 0 0 0 0 DOORTO:Old_Mournhold|_Residential_Ruins$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Residential_Ruins$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Residential_Ruins$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Teran_Hall,_East_Bldg$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Teran_Hall,_East_Bldg$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Teran_Hall,_East_Bldg$
+0.5 0 0 0
+120 0 0 0 0 KILL:armion
+120 0 0 0 0 KILL:yarnar
+120 0 0 0 0 DOORTO:Old_Mournhold|_Residential_Ruins$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Residential_Ruins$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Residential_Ruins$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_City_Gate$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_City_Gate$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_City_Gate$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Battlefield$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Battlefield$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Battlefield$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_West_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_West_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_West_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Residential_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Residential_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Residential_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+0.5 0 0 0
+0.1 0 0 0 0 SNAP:gold
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:goblin_army
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:100
+0.1 0 0 0 0 EXPECT:gold:eq:@15000
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 SAVE:tribunal-walked-goblins-end
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:100
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:gavas_drin
+1 0 0 0
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:20
+0.3 0 0 0 0 TOPIC:shrine_has_been_corrupted
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Shrine_of_the_Dead
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:30
+0.3 0 0 0 0 TOPIC:must_be_cleansed
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:40
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers_East$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers_East$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers_East$
+0.5 0 0 0
+120 0 0 0 0 KILL:Black_Dart_Draren
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Gardens$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Gardens$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Gardens$
+0.5 0 0 0
+120 0 0 0 0 KILL:skeleton_warrior
+120 0 0 0 0 KILL:skeleton_champion
+120 0 0 0 0 KILL:skeleton_champion
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Shrine$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Shrine$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Shrine$
+0.5 0 0 0
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:50
+0.3 0 0 0 0 SAVE:tribunal-walked-shrine-cleared
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Gardens$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Gardens$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Gardens$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers_East$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers_East$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers_East$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:urvel_dulni
+1 0 0 0
+0.3 0 0 0 0 TOPIC:travel_together
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+60 0 0 0 0 UNTIL:refvoice:urvel_dulni:eq:0
+1 0 0 0
+0.1 0 0 0 0 EXPECT:refcommanded:urvel_dulni:eq:1
+0.3 0 0 0 0 ESCORT:urvel_dulni
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers_East$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers_East$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers_East$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Gardens$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Gardens$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Gardens$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Shrine$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Shrine$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Shrine$
+0.5 0 0 0
+120 0 0 0 0 WALKTO:@1900,-2146,-173
+30 0 0 0 0 UNTIL:reflocal:urvel_dulni,approach:ge:1
+0.1 0 0 0 0 EXPECT:reflocal:urvel_dulni,approach:ge:1
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+120 0 0 0 0 UNTIL:journal:TR_ShrineDead:ge:60
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:60
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Gardens$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Gardens$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Gardens$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers_East$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers_East$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers_East$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.5 0 0 0
+0.1 0 0 0 0 EXPECT:alive:urvel_dulni
+0.1 0 0 0 0 EXPECT:refdist:urvel_dulni:lt:800
+0.3 0 0 0 0 ESCORT:-
+120 0 0 0 0 ACTIVATE:gavas_drin
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Shrine_of_the_Dead
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:100
+0.1 0 0 0 0 EXPECT:count:ebony%spear_blessed_unique:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 SAVE:tribunal-walked-shrine-end
+.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:100
+120 0 0 0 0 ACTIVATE:gavas_drin
+1 0 0 0
+.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:10
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+.3 0 0 0 0 TOPIC:Barilzar's_Mazed_Band
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:20
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Old_Mournhold|_Abandoned_Crypt$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Abandoned_Crypt$
+.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Abandoned_Crypt$
+.5 0 0 0
+180 0 0 0 0 KILL:lich_barilzar
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+1 0 0 0
+120 0 0 0 0 LOOT:lich_barilzar:mazed_band
+1 0 0 0
+.1 0 0 0 0 EXPECT:count:mazed_band:ge:1
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:70
+180 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:gavas_drin
+1 0 0 0
+.3 0 0 0 0 TOPIC:Barilzar's_Mazed_Band
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:90
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:Barilzar's_Mazed_Band
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:100
+.1 0 0 0 0 EXPECT:count:mazed_band:eq:0
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-mazed-end
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:100
+35 0 0 0 0 SLEEP:24
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:fabattack:eq:1
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+.1 0 0 0 0 EXPECT:global:mournholdattack:eq:1
+180 0 0 0 0 KILL:fabricant_hulkin_attack
+180 0 0 0 0 KILL:fabricant_hulkin_attack
+180 0 0 0 0 KILL:fabricant_hulkin_attack
+180 0 0 0 0 KILL:fabricant_hulkin_attack
+180 0 0 0 0 KILL:fabricant_verm_attack
+180 0 0 0 0 KILL:fabricant_verm_attack
+180 0 0 0 0 KILL:fabricant_verm_attack
+180 0 0 0 0 KILL:fabricant_verm_attack
+.1 0 0 0 0 EXPECT:journal:TR_MHAttack:ge:30
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MHAttack:ge:115
+.3 0 0 0 0 TOPIC:investigate_the_disturbance
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:10
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+# Walk around the west side before approaching the ladder from the southwest.
+90 0 0 0 0 WALKTO:@-1280,1280,178
+90 0 0 0 0 WALKTO:@-1280,-768,178
+90 0 0 0 0 WALKTO:@-768,-768,384
+90 0 0 0 0 WALKTO:@-320,-320,384
+90 0 0 0 0 WALKTO:@-64,-220,384
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Hearthfire_Hall$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Hearthfire_Hall$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Hearthfire_Hall$
+.5 0 0 0
+180 0 0 0 0 WALKTO:@3688,3788,13446
+.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:50
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+.3 0 0 0 0 TOPIC:investigate_the_disturbance
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:105
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-plaza-bamz-end
+.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:105
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:task
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:10
+.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:20
+.3 0 0 0 0 TOPIC:found_dead
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:30
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:meralyn_othan
+1 0 0 0
+.3 0 0 0 0 TOPIC:Sevil
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:40
+.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:50
+.3 0 0 0 0 TOPIC:beliefs
+1 0 0 0
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:eno_romari
+1 0 0 0
+.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:55
+.3 0 0 0 0 TOPIC:the_Cleansing
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:60
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:beliefs
+1 0 0 0
+.3 0 0 0 0 TOPIC:lesson_in_power
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:70
+.3 0 0 0 0 TOPIC:Karstangz-Bcharn
+1 0 0 0
+.3 0 0 0 0 TOPIC:Ashstorms_in_Mournhold
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:80
+.1 0 0 0 0 EXPECT:count:misc_dwrv_weather:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Hearthfire_Hall$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Hearthfire_Hall$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Hearthfire_Hall$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_Whispers$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_Whispers$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_Whispers$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Radac's_Forge$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Radac's_Forge$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Radac's_Forge$
+.5 0 0 0
+120 0 0 0 0 PICKUP:key_trib_dwe02
+.1 0 0 0 0 EXPECT:count:key_trib_dwe02:ge:1
+120 0 0 0 0 WALKTO:@0,6400,13920
+120 0 0 0 0 WALKTO:@0,7936,13920
+120 0 0 0 0 WALKTO:@-768,7936,13600
+180 0 0 0 0 LOOT:dwrv_chest_satchel01:dwemer_satchel00
+1 0 0 0
+.1 0 0 0 0 EXPECT:count:dwemer_satchel00:ge:1
+180 0 0 0 0 ACTIVATE:act_dwe_cavein00
+1 0 0 0
+.3 0 0 0 0 A
+30 0 0 0 0 WALKTO:@-1940,10020,13280
+15 0 0 0 0 UNTIL:reflocal:act_dwe_cavein00,state:ge:4
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_cavein00,state:ge:4
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.5 0 0 0
+120 0 0 0 0 WALKTO:@3840,5376,12096
+120 0 0 0 0 WALKTO:@3840,4864,12096
+180 0 0 0 0 DOORTO:Bamz-Amschend,_King's_Walk$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_King's_Walk$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_King's_Walk$
+.5 0 0 0
+120 0 0 0 0 WALKTO:@5120,2048,12416
+120 0 0 0 0 WALKTO:@4864,2048,12416
+120 0 0 0 0 WALKTO:@2816,3840,11776
+120 0 0 0 0 WALKTO:@2816,4352,11776
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Skybreak_Gallery$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Skybreak_Gallery$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Skybreak_Gallery$
+.5 0 0 0
+180 0 0 0 0 ACTIVATE:act_dwe_powerbox00
+1 0 0 0
+.3 0 0 0 0 A
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:90
+.1 0 0 0 0 EXPECT:count:misc_dwrv_weather:eq:0
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_powerbox00,poweron:eq:1
+120 0 0 0 0 ACTIVATE:act_dwe_lever_a
+3 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_lever_a,state:eq:1
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_weather00,cranka:eq:1
+.1 0 0 0 0 EXPECT:global:mournweather:eq:7
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:95
+180 0 0 0 0 DOORTO:Bamz-Amschend,_King's_Walk$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_King's_Walk$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_King's_Walk$
+.5 0 0 0
+120 0 0 0 0 WALKTO:@2816,4352,11776
+120 0 0 0 0 WALKTO:@2816,3840,11776
+120 0 0 0 0 WALKTO:@4864,2048,12416
+120 0 0 0 0 WALKTO:@5120,2048,12416
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.5 0 0 0
+120 0 0 0 0 WALKTO:@3840,4864,12096
+120 0 0 0 0 WALKTO:@3840,5376,12096
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Radac's_Forge$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Radac's_Forge$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Radac's_Forge$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_Whispers$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_Whispers$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_Whispers$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Hearthfire_Hall$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Hearthfire_Hall$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Hearthfire_Hall$
+.5 0 0 0
+.3 0 0 0 0 SAVE:tribunal-walked-weather-machine-exit
+120 0 0 0 0 WALKTO:@4352,4096,12288
+.3 0 0 0 0 SNAP:count:p_levitation_q
+.3 0 0 0 0 USE:p_levitation_q
+.1 0 0 0 0 EXPECT:count:p_levitation_q:eq:@-1
+10 0 0 0 0 R+UNTIL:playerz:ge:13400
+.1 0 0 0 0 EXPECT:playerz:ge:13400
+120 0 0 0 0 WALKTO:@3072,3759,13376
+60 0 0 0 0 UNTIL:levitating:eq:0
+.1 0 0 0 0 EXPECT:levitating:eq:0
+1.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:Karstangz-Bcharn
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:100
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-showpower-end
+.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:100
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:salas_valor
+2 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:10
+180 0 0 0 0 KILL:salas_valor
+2 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:90
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:100
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:you_are_the_one
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:10
+.3 0 0 0 0 TOPIC:reclaim_your_station
+1 0 0 0
+.3 0 0 0 0 TOPIC:twin_blades
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:15
+.3 0 0 0 0 TOPIC:Trueflame
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:20
+.1 0 0 0 0 EXPECT:count:bladepiece_02:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-missinghand-end
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:20
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Barenziah's_Chambers$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Barenziah's_Chambers$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Barenziah's_Chambers$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:barenziah
+1 0 0 0
+.3 0 0 0 0 TOPIC:pieces_of_the_blade
+1 0 0 0
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace_Throne_Room$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace_Throne_Room$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace_Throne_Room$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:king_hlaalu_helseth
+1 0 0 0
+.3 0 0 0 0 TOPIC:Karrod
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:10
+.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:20
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+35 0 0 0 0 SLEEP:24
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:20
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace_Throne_Room$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace_Throne_Room$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace_Throne_Room$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:king_hlaalu_helseth
+1 0 0 0
+.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:70
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+8 0 0 0
+120 0 0 0 0 STRIKE:karrod:90
+60 0 0 0 0 UNTIL:global:karrodbeaten:ge:1
+.1 0 0 0 0 EXPECT:global:karrodbeaten:ge:1
+120 0 0 0 0 ACTIVATE:king_hlaalu_helseth
+1 0 0 0
+.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:80
+.3 0 0 0 0 TOPIC:plans_for_you
+1 0 0 0
+.3 0 0 0 0 TOPIC:recent_events
+1 0 0 0
+.3 0 0 0 0 TOPIC:learn_more_about_the_attacks
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:100
+.1 0 0 0 0 EXPECT:count:glass%dagger_symmachus_unique:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+120 0 0 0 0 ACTIVATE:karrod
+1 0 0 0
+.3 0 0 0 0 TOPIC:pieces_of_the_blade
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:35
+.1 0 0 0 0 EXPECT:count:bladepiece_01:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-champion-end
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:100
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:marena_gilnith
+1 0 0 0
+.3 0 0 0 0 TOPIC:Meet_someone_new
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:50
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Trader$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Trader$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Trader$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:sunel_hlas
+1 0 0 0
+.3 0 0 0 0 TOPIC:women
+1 0 0 0
+.3 0 0 0 0 TOPIC:foolishness
+1 0 0 0
+.3 0 0 0 0 TOPIC:women
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:7
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:MatchMakeSunel:eq:2
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:marena_gilnith
+1 0 0 0
+.3 0 0 0 0 TOPIC:Meet_someone_new
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:7
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:10
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:70
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Trader$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Trader$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Trader$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:sunel_hlas
+1 0 0 0
+.3 0 0 0 0 TOPIC:women
+1 0 0 0
+.3 0 0 0 0 TOPIC:Marena_Gilnith
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:100
+.3 0 0 0 0 TOPIC:Marena_Gilnith
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:MatchMakeSunel:eq:6
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+35 0 0 0 0 SLEEP:24
+35 0 0 0 0 SLEEP:24
+.1 0 0 0 0 EXPECT:global:MatchMakeSwitch:ge:1
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+.1 0 0 0 0 EXPECT:global:MatchMakeSwitch:ge:2
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+35 0 0 0 0 SLEEP:24
+.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:118
+.3 0 0 0 0 SAVE:tribunal-walked-date-outcome
+.1 0 0 0 0 EXPECT:global:MatchMakeSunel:eq:7
+180 0 0 0 0 DOORTO:Mournhold,_Trader$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Trader$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Trader$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:marena_gilnith
+1 0 0 0
+.3 0 0 0 0 TOPIC:Sunel_Hlas
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:120
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+120 0 0 0 0 ACTIVATE:sunel_hlas
+1 0 0 0
+.3 0 0 0 0 TOPIC:women
+1 0 0 0
+.3 0 0 0 0 TOPIC:Marena_Gilnith
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:MatchMakeSunel:eq:10
+.1 0 0 0 0 EXPECT:count:bipolar_blade:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-matchmaker-end
+.1 0 0 0 0 EXPECT:count:bipolar_blade:eq:1
+.1 0 0 0 0 EXPECT:count:glass%dagger_symmachus_unique:eq:1
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Museum_of_Artifacts$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Museum_of_Artifacts$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Museum_of_Artifacts$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:torasa_aram
+1 0 0 0
+.3 0 0 0 0 TOPIC:pieces_of_the_blade
+1 0 0 0
+.3 0 0 0 0 TOPIC:one_piece
+1 0 0 0
+.3 0 0 0 0 TOPIC:compensation
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:40
+.3 0 0 0 0 TOPIC:Dagger_of_Symmachus
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:museumdonations:eq:1
+.1 0 0 0 0 EXPECT:count:glass%dagger_symmachus_unique:eq:0
+.3 0 0 0 0 TOPIC:BiPolar_Blade
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:museumdonations:eq:2
+.1 0 0 0 0 EXPECT:count:bipolar_blade:eq:0
+.3 0 0 0 0 TOPIC:compensation
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:45
+.1 0 0 0 0 EXPECT:count:dwemer_shield_battle_unique:eq:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Craftsmen's_Hall$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Craftsmen's_Hall$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Craftsmen's_Hall$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:yagak_gro-gluk
+1 0 0 0
+.3 0 0 0 0 TOPIC:Dwemer_Battle_Shield
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:50
+.1 0 0 0 0 EXPECT:count:bladepiece_03:eq:1
+.1 0 0 0 0 EXPECT:count:dwemer_shield_battle_unique:eq:0
+.3 0 0 0 0 TOPIC:forge_the_blade
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:60
+.1 0 0 0 0 EXPECT:count:bladepiece_01:eq:0
+.1 0 0 0 0 EXPECT:count:bladepiece_02:eq:0
+.1 0 0 0 0 EXPECT:count:bladepiece_03:eq:0
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+35 0 0 0 0 SLEEP:24
+35 0 0 0 0 SLEEP:24
+180 0 0 0 0 DOORTO:Mournhold,_Craftsmen's_Hall$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Craftsmen's_Hall$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Craftsmen's_Hall$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:yagak_gro-gluk
+1 0 0 0
+.3 0 0 0 0 TOPIC:forge_the_blade
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:65
+.1 0 0 0 0 EXPECT:count:nerevarblade_01:eq:1
+.3 0 0 0 0 TOPIC:talk_to_a_Dwemer
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:70
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-forgedblade-end
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:70
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+120 0 0 0 0 WALKTO:@0,512,128
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Hearthfire_Hall$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Hearthfire_Hall$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Hearthfire_Hall$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_Whispers$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_Whispers$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_Whispers$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Radac's_Forge$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Radac's_Forge$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Radac's_Forge$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:dwarven%ghost_radac
+1 0 0 0
+.3 0 0 0 0 TOPIC:talk_to_a_Dwemer
+1 0 0 0
+.3 0 0 0 0 TOPIC:add_fire
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:75
+.3 0 0 0 0 TOPIC:Myn_Dhrur
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:77
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-radac-tar-start
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:77
+.1 0 0 0 0 EXPECT:count:dwemer_satchel00:eq:1
+120 0 0 0 0 WALKTO:@0,6400,13920
+120 0 0 0 0 WALKTO:@0,7936,13920
+120 0 0 0 0 WALKTO:@-768,7936,13600
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_the_Walker$
+180 0 0 0 0 ACTIVATE:act_dwe_cavein00
+1 0 0 0
+.3 0 0 0 0 A
+60 0 0 0 0 WALKTO:@4352,5376,12160
+15 0 0 0 0 UNTIL:reflocal:act_dwe_cavein00,state:ge:4
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_cavein00,state:ge:4
+.1 0 0 0 0 EXPECT:count:dwemer_satchel00:eq:0
+.1 0 0 0 0 EXPECT:refgroup:act_dwe_cavein00:Death1
+.3 0 0 0 0 SAVE:tribunal-walked-walker-blasted
+120 0 0 0 0 WALKTO:@3648,5888,12096
+30 0 0 0 0 HOPTO:@3648,6096,12192
+.3 0 0 0 0 SHOT
+180 0 0 0 0 DOORTO:Norenen-dur$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Norenen-dur$
+.1 0 0 0 0 EXPECT:cell:Norenen-dur$
+.1 0 0 0 0 EXPECT:levitating:eq:0
+.3 0 0 0 0 SAVE:tribunal-walked-norenen-entry
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:77
+.1 0 0 0 0 EXPECT:levitating:eq:0
+# Follow the cave corridor before approaching the ruin door.
+120 0 0 0 0 WALKTO:@1536,-2048,-369
+120 0 0 0 0 WALKTO:@1536,-1024,-192
+120 0 0 0 0 WALKTO:@1536,-512,-192
+120 0 0 0 0 WALKTO:@2048,32,-192
+180 0 0 0 0 DOORTO:Norenen-dur,_The_Teeth_that_Gnash$
+10 0 0 0 0 UNTIL:cell:Norenen-dur,_The_Teeth_that_Gnash$
+.1 0 0 0 0 EXPECT:cell:Norenen-dur,_The_Teeth_that_Gnash$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Norenen-dur,_Citadel_of_Myn_Dhrur$
+10 0 0 0 0 UNTIL:cell:Norenen-dur,_Citadel_of_Myn_Dhrur$
+.1 0 0 0 0 EXPECT:cell:Norenen-dur,_Citadel_of_Myn_Dhrur$
+.5 0 0 0
+.1 0 0 0 0 EXPECT:levitating:eq:0
+.3 0 0 0 0 SAVE:tribunal-walked-citadel-clean-entry
+.3 0 0 0 0 SHOT
+120 0 0 0 0 WALKTO:@0,1500,7
+120 0 0 0 0 WALKTO:@-500,3000,-325
+.3 0 0 0 0 SNAP:count:p_levitation_q
+.3 0 0 0 0 USE:p_levitation_q
+.1 0 0 0 0 EXPECT:count:p_levitation_q:eq:@-1
+30 0 0 0 0 R+UNTIL:playerz:ge:4100
+.1 0 0 0 0 EXPECT:playerz:ge:4100
+120 0 0 0 0 WALKTO:@-190,2250,4032
+180 0 0 0 0 DOORTO:Norenen-dur,_The_Wailingdelve$
+10 0 0 0 0 UNTIL:cell:Norenen-dur,_The_Wailingdelve$
+.1 0 0 0 0 EXPECT:cell:Norenen-dur,_The_Wailingdelve$
+.3 0 0 0 0 SAVE:tribunal-walked-wailingdelve-potion-entry
+.3 0 0 0 0 SHOT
+12 0 0 0 0 WALKTO:@3950,4100,4620
+12 0 0 0 0 WALKTO:@3900,4250,4470
+12 0 0 0 0 WALKTO:@3750,4400,4170
+12 0 0 0 0 WALKTO:@3600,4450,3370
+12 0 0 0 0 WALKTO:@3500,4450,3270
+12 0 0 0 0 WALKTO:@3450,4450,2920
+12 0 0 0 0 WALKTO:@3450,4450,1970
+12 0 0 0 0 WALKTO:@3550,4450,1870
+12 0 0 0 0 WALKTO:@3600,4450,1770
+12 0 0 0 0 WALKTO:@3600,4450,1670
+12 0 0 0 0 WALKTO:@3650,4400,1620
+.3 0 0 0 0 SNAP:count:p_levitation_c
+30 0 0 0 0 PICKUP:p_levitation_c
+.1 0 0 0 0 EXPECT:count:p_levitation_c:eq:@1
+12 0 0 0 0 WALKTO:@3650,4400,820
+12 0 0 0 0 WALKTO:@3700,4350,770
+12 0 0 0 0 WALKTO:@3700,4250,620
+12 0 0 0 0 WALKTO:@3700,4300,170
+12 0 0 0 0 WALKTO:@3800,4400,70
+12 0 0 0 0 WALKTO:@3800,4400,-130
+12 0 0 0 0 WALKTO:@3850,4450,-180
+12 0 0 0 0 WALKTO:@3850,4500,-330
+12 0 0 0 0 WALKTO:@3900,4500,-530
+12 0 0 0 0 WALKTO:@4150,4450,-780
+12 0 0 0 0 WALKTO:@4150,4450,-930
+12 0 0 0 0 WALKTO:@4100,4450,-980
+.1 0 0 0 0 EXPECT:playerz:le:-850
+45 0 0 0 0 PICKUP:pyroil_tar_unique
+.1 0 0 0 0 EXPECT:count:pyroil_tar_unique:ge:1
+.3 0 0 0 0 SAVE:tribunal-walked-tar-geometry-route
+.1 0 0 0 0 EXPECT:count:pyroil_tar_unique:ge:1
+.3 0 0 0 0 SNAP:count:p_levitation_q
+.3 0 0 0 0 USE:p_levitation_q
+.1 0 0 0 0 EXPECT:count:p_levitation_q:eq:@-1
+15 0 0 0 0 WALKTO:@4150,4450,-930
+15 0 0 0 0 WALKTO:@4150,4450,-780
+15 0 0 0 0 WALKTO:@3900,4500,-530
+15 0 0 0 0 WALKTO:@3850,4500,-330
+15 0 0 0 0 WALKTO:@3850,4450,-180
+15 0 0 0 0 WALKTO:@3800,4400,-130
+15 0 0 0 0 WALKTO:@3800,4400,70
+15 0 0 0 0 WALKTO:@3700,4300,170
+15 0 0 0 0 WALKTO:@3700,4250,620
+15 0 0 0 0 WALKTO:@3700,4350,770
+15 0 0 0 0 WALKTO:@3650,4400,820
+15 0 0 0 0 WALKTO:@3650,4400,1620
+15 0 0 0 0 WALKTO:@3600,4450,1670
+15 0 0 0 0 WALKTO:@3600,4450,1770
+15 0 0 0 0 WALKTO:@3550,4450,1870
+15 0 0 0 0 WALKTO:@3450,4450,1970
+15 0 0 0 0 WALKTO:@3450,4450,2920
+15 0 0 0 0 WALKTO:@3500,4450,3270
+15 0 0 0 0 WALKTO:@3600,4450,3370
+15 0 0 0 0 WALKTO:@3750,4400,4170
+15 0 0 0 0 WALKTO:@3900,4250,4470
+15 0 0 0 0 WALKTO:@3950,4100,4620
+15 0 0 0 0 WALKTO:@3950,3400,4620
+60 0 0 0 0 DOORTO:Norenen-dur,_Citadel_of_Myn_Dhrur$
+.1 0 0 0 0 EXPECT:cell:Norenen-dur,_Citadel_of_Myn_Dhrur$
+.3 0 0 0 0 SAVE:tribunal-walked-tar-natural-citadel-return
+30 0 0 0 0 WALKTO:@-500,3000,4100
+15 0 0 0 0 L+UNTIL:playerz:le:-200
+.1 0 0 0 0 EXPECT:playerz:le:-200
+60 0 0 0 0 DOORTO:Norenen-dur,_The_Teeth_that_Gnash$
+.1 0 0 0 0 EXPECT:cell:Norenen-dur,_The_Teeth_that_Gnash$
+60 0 0 0 0 DOORTO:Norenen-dur$
+.1 0 0 0 0 EXPECT:cell:Norenen-dur$
+.3 0 0 0 0 SAVE:tribunal-walked-tar-natural-norenen-return
+.1 0 0 0 0 EXPECT:count:pyroil_tar_unique:ge:1
+.1 0 0 0 0 EXPECT:levitating:eq:0
+60 0 0 0 0 WALKTO:@1536,0,-192
+60 0 0 0 0 WALKTO:@1536,-2048,-369
+60 0 0 0 0 WALKTO:@3489,-2277,-193
+60 0 0 0 0 WALKTO:@4145,-3769,-206
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 A
+1 0 0 0
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_the_Walker$
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Radac's_Forge$
+.3 0 0 0 0 A
+1 0 0 0
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Radac's_Forge$
+180 0 0 0 0 ACTIVATE:dwarven%ghost_radac
+1 0 0 0
+.3 0 0 0 0 TOPIC:Pyroil_Tar
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:80
+.1 0 0 0 0 EXPECT:count:nerevarblade_01_flame:ge:1
+.1 0 0 0 0 EXPECT:count:nerevarblade_01:eq:0
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-trueflame-radac
+
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_Whispers$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_Whispers$
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Hearthfire_Hall$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Hearthfire_Hall$
+120 0 0 0 0 WALKTO:@4352,4096,12288
+.3 0 0 0 0 SNAP:count:p_levitation_c
+.3 0 0 0 0 USE:p_levitation_c
+.1 0 0 0 0 EXPECT:count:p_levitation_c:eq:@-1
+10 0 0 0 0 R+UNTIL:playerz:ge:13400
+.1 0 0 0 0 EXPECT:playerz:ge:13400
+120 0 0 0 0 WALKTO:@3072,3759,13376
+60 0 0 0 0 UNTIL:levitating:eq:0
+.1 0 0 0 0 EXPECT:levitating:eq:0
+1.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:forge_the_blade
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:100
+.1 0 0 0 0 EXPECT:count:nerevarblade_01_flame:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:tribunal-walked-trueflame-almalexia
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:100
+.1 0 0 0 0 EXPECT:count:nerevarblade_01_flame:ge:1
+.3 0 0 0 0 EQUIP:nerevarblade_01_flame
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:unstable
+1 0 0 0
+.3 0 0 0 0 TOPIC:Clockwork_City
+1 0 0 0
+.3 0 0 0 0 TOPIC:his_madness
+1 0 0 0
+.3 0 0 0 0 TOPIC:man_he_once_was
+1 0 0 0
+.3 0 0 0 0 TOPIC:must_be_stopped
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:10
+.3 0 0 0 0 CHOICEVAL:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+5 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:20
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Outer_Flooded_Halls$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-entry
+
+
+
+120 0 0 0 0 ACTIVATE:act_sotha_lever1a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_pre_door1,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_pre_door1:Idle2
+60 0 0 0 0 WALKTO:@1800,-128,-64
+.1 0 0 0 0 EXPECT:playerx:ge:1650
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-gate1
+120 0 0 0 0 ACTIVATE:act_sotha_lever8a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_pre_door8,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_pre_door8:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Inner_Flooded_Halls$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Inner_Flooded_Halls$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-inner
+120 0 0 0 0 ACTIVATE:act_sotha_lever4a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_pre_door4,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_pre_door4:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Delirium$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Delirium$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-delirium
+.3 0 0 0 0 SNAP:charge:uber_fly
+120 0 0 0 0 ACTIVATE:act_sotha_lever9b
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_door9,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_door9:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Central_Gearworks$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Central_Gearworks$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-gearworks
+.1 0 0 0 0 EXPECT:levitating:eq:0
+60 0 0 0 0 WALKTO:@450,0,12320
+.3 0 0 0 0 SNAP:count:sc_icarianflight
+.3 0 0 0 0 CAST:item:sc_icarianflight
+2 0 0 0
+.1 0 0 0 0 EXPECT:count:sc_icarianflight:eq:@-1
+.3 0 0 0 0 FACE:@950,0
+.15 0 0 0 1
+.9 0 1 0 0
+2 0 0 0
+.1 0 0 0 0 EXPECT:playerz:ge:12600
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-upper-jump
+
+30 0 0 0 0 WALKTO:@800,600,12640
+30 0 0 0 0 WALKTO:@650,800,12640
+30 0 0 0 0 WALKTO:@600,950,12640
+30 0 0 0 0 WALKTO:@650,1120,12640
+60 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Theuda$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Theuda$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-theuda-walked
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Kasia$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Kasia$
+60 0 0 0 0 WALKTO:@580,865,128
+30 0 0 0 0 WALKTO:@852,721,289
+30 0 0 0 0 WALKTO:@1007,534,426
+30 0 0 0 0 WALKTO:@1106,330,541
+30 0 0 0 0 WALKTO:@1122,110,640
+30 0 0 0 0 WALKTO:@1047,-271,640
+30 0 0 0 0 WALKTO:@741,-654,640
+30 0 0 0 0 WALKTO:@343,-841,640
+30 0 0 0 0 WALKTO:@-149,-834,640
+30 0 0 0 0 WALKTO:@-574,-585,640
+30 0 0 0 0 WALKTO:@-818,-153,640
+30 0 0 0 0 WALKTO:@-841,128,640
+30 0 0 0 0 WALKTO:@-1100,128,640
+60 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Serlyn$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Serlyn$
+.1 0 0 0 0 EXPECT:levitating:eq:0
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-serlyn-natural
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SNAP:charge:uber_fly
+120 0 0 0 0 ACTIVATE:act_sotha_monster1
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_mach_door1,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_mach_door1:Idle2
+60 0 0 0 0 WALKTO:@4500,5100,12528
+120 0 0 0 0 ACTIVATE:act_sotha_monster1
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_mach_door1,state:eq:0
+120 0 0 0 0 ACTIVATE:act_sotha_monster2
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_mach_door2,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_mach_door2:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Sallaemu$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Sallaemu$
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-sallaemu
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Udok$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Udok$
+120 0 0 0 0 ACTIVATE:act_sotha_lever_bridge
+10 0 0 0 0 UNTIL:reflocal:act_sotha_oilbridge,state:eq:1
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_oilbridge,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_oilbridge:Death1
+10 0 0 0
+30 0 0 0 0 WALKTO:@4602,3504,12272
+30 0 0 0 0 WALKTO:@4323,3279,12272
+30 0 0 0 0 WALKTO:@3968,3466,12288
+30 0 0 0 0 WALKTO:@3968,4500,12288
+30 0 0 0 0 WALKTO:@3968,4800,12288
+60 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Mileitho$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Mileitho$
+120 0 0 0 0 ACTIVATE:act_sotha_lever11a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_door3,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_door3:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_the_Imperfect$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_the_Imperfect$
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-imperfect-entry
+.3 0 0 0 0 SNAP:charge:uber_fly
+60 0 0 0 0 WALKTO:@3904,4000,12288
+20 0 0 0 0 UNTIL:reflocal:Imperfect,state:eq:-1
+.1 0 0 0 0 EXPECT:reflocal:Imperfect,state:eq:-1
+300 0 0 0 0 KILL:Imperfect
+.1 0 0 0 0 EXPECT:dead:Imperfect
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Sotha_Sil$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Sotha_Sil$
+120 0 0 0 0 ACTIVATE:in_sotha_sil00
+3 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:50
+180 0 0 0 0 WALKTO:@4032,3440,12288
+180 0 0 0 0 UNTIL:journal:TR_SothaSil:ge:70
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:70
+300 0 0 0 0 KILL:almalexia_warrior
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:100
+60 0 0 0 0 LOOT:almalexia_warrior:mazed_band_end
+1 0 0 0
+.1 0 0 0 0 EXPECT:count:mazed_band_end:ge:1
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-almalexia-defeated
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:100
+.3 0 0 0 0 EQUIP:mazed_band_end
+3 0 0 0 0 MSG
+3 0 0 0 0 MSG
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:refenabled:azura_spirit_trib:eq:1
+120 0 0 0 0 WALKTO:@9,-1911,431
+180 0 0 0 0 UNTIL:journal:TR_SothaSil:ge:110
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:110
+.3 0 0 0 0 SAVE:tribunal-walked-finale-end
+.1 0 0 0 0 EXPECT:count:nerevarblade_01_flame:ge:1
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@

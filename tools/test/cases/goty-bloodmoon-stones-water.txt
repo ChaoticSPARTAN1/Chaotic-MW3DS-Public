@@ -1,0 +1,23 @@
+# start: Balmora
+# Continue the same Bloodmoon character after following the Swimmer into Stahlman's Gorge.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-swimmer-gorge
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trees:ge:100
+0.1 0 0 0 0 EXPECT:global:stones:eq:3
+0.1 0 0 0 0 EXPECT:journal:BM_Water:ge:60
+0.1 0 0 0 0 EXPECT:cell:Solstheim,_Stahlman's_Gorge
+0.3 0 0 0 0 TPIN:-2470:840:930:0
+60 0 0 0 0 PICKUP:BM_waterlife_UNIQUE1
+2 0 0 0
+0.1 0 0 0 0 EXPECT:item:BM_waterlife_UNIQUE1:ge:1
+0.1 0 0 0 0 EXPECT:journal:BM_Water:ge:70
+0.3 0 0 0 0 TP:-208040:192680:2050:180
+3 0 0 0
+60 0 0 0 0 ACTIVATE:Act_BM_stone_water_01
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Water:ge:100
+0.1 0 0 0 0 EXPECT:item:BM_waterlife_UNIQUE1:eq:0
+0.1 0 0 0 0 EXPECT:global:stones:eq:4
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 SAVE:bloodmoon-water-done

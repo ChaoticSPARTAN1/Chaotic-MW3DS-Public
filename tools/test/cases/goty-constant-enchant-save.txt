@@ -1,0 +1,24 @@
+# Constant pool bonuses must survive load without doubling; removal unwinds them.
+# start: Seyda Neen, Census and Excise Office
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SNAP:healthmax
+0.3 0 0 0 0 SNAP:magickamax
+0.3 0 0 0 0 GIVE:ebony_cuirass_soscean:1
+0.3 0 0 0 0 GIVE:hortatorbelt:1
+0.3 0 0 0 0 EXPECT:healthmax:eq:@50
+0.3 0 0 0 0 EXPECT:magickamax:eq:@20
+0.3 0 0 0 0 SNAP:health
+0.3 0 0 0 0 SNAP:magicka
+0.3 0 0 0 0 SAVE:constant-enchant-save
+0.3 0 0 0 0 LOAD:constant-enchant-save
+0.3 0 0 0 0 EXPECT:healthmax:eq:@50
+0.3 0 0 0 0 EXPECT:magickamax:eq:@20
+0.3 0 0 0 0 EXPECT:health:eq:@0
+0.3 0 0 0 0 EXPECT:magicka:eq:@0
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->RemoveItem%"ebony_cuirass_soscean"%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:player->RemoveItem%"hortatorbelt"%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:healthmax:eq:@0
+0.3 0 0 0 0 EXPECT:magickamax:eq:@0

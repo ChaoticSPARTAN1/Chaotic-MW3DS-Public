@@ -1,0 +1,18 @@
+# Marara's Ring reduces ordinary weapon blows while equipped.
+# start: Seyda Neen, Census and Excise Office
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GIVE:ring_marara_unique:1
+0.3 0 0 0 0 EXPECT:effect:98:eq:40
+0.3 0 0 0 0 SNAP:health
+0.3 0 0 0 0 TESTHIT:iron_dagger:10
+0.3 0 0 0 0 EXPECT:health:eq:@-6
+0.3 0 0 0 0 SNAP:health
+0.3 0 0 0 0 TESTHIT:silver_longsword:10
+0.3 0 0 0 0 EXPECT:health:eq:@-10
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->RemoveItem%"ring_marara_unique"%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:effect:98:eq:0
+0.3 0 0 0 0 SNAP:health
+0.3 0 0 0 0 TESTHIT:iron_dagger:10
+0.3 0 0 0 0 EXPECT:health:eq:@-10

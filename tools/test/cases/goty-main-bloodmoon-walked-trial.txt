@@ -1,0 +1,108 @@
+# start: Balmora
+# Walk from the completed rites through the wisdom trial without new grants or dialogue/position injection.
+.3 0 0 0 0 LOAD:bloodmoon-walked-stones-end+GOD:2
+2 0 0 0 0 MSG
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+.1 0 0 0 0 EXPECT:journal:BM_Stones:ge:80
+# 99 points; 25462 weighted units; 33 legs
+90 0 0 0 0 WALKTO:@-159382,200972,1359
+90 0 0 0 0 WALKTO:@-158976,201344,1488
+90 0 0 0 0 WALKTO:@-158720,201728,1496
+90 0 0 0 0 WALKTO:@-158720,202240,1488
+90 0 0 0 0 WALKTO:@-158592,202624,1488
+90 0 0 0 0 WALKTO:@-158208,203008,1408
+90 0 0 0 0 WALKTO:@-157824,203392,1368
+90 0 0 0 0 WALKTO:@-157440,203520,1287
+90 0 0 0 0 WALKTO:@-157056,203520,1239
+90 0 0 0 0 WALKTO:@-157056,203904,1440
+90 0 0 0 0 WALKTO:@-156544,203904,1392
+90 0 0 0 0 WALKTO:@-156160,204288,1560
+90 0 0 0 0 WALKTO:@-155776,204672,1560
+90 0 0 0 0 WALKTO:@-155392,205056,1680
+90 0 0 0 0 WALKTO:@-155008,205440,1832
+90 0 0 0 0 WALKTO:@-154880,205824,1952
+90 0 0 0 0 WALKTO:@-155008,206208,2136
+90 0 0 0 0 WALKTO:@-155008,206592,2256
+90 0 0 0 0 WALKTO:@-155008,207104,2392
+90 0 0 0 0 WALKTO:@-155008,207616,2480
+# The placed snow rise needs a normal jump, as on the Ristaag return.
+45 0 0 0 0 HOPTO:@-155008,208128,2488
+90 0 0 0 0 WALKTO:@-155008,208640,2600
+90 0 0 0 0 WALKTO:@-155008,209024,2752
+90 0 0 0 0 WALKTO:@-155008,209408,2888
+90 0 0 0 0 WALKTO:@-155008,209920,2928
+90 0 0 0 0 WALKTO:@-155392,210304,2968
+90 0 0 0 0 WALKTO:@-155904,210304,3000
+90 0 0 0 0 WALKTO:@-156416,210688,3026
+90 0 0 0 0 WALKTO:@-156928,211200,3050
+90 0 0 0 0 WALKTO:@-157421,211752,3008
+90 0 0 0 0 WALKTO:@-157952,212224,2948
+90 0 0 0 0 WALKTO:@-158464,212736,2928
+90 0 0 0 0 WALKTO:@-159055,212992,2956
+90 0 0 0 0 WALKTO:@-159150,213250,2920
+180 0 0 0 0 DOORTO:Skaal_Village,_The_Greathall$
+.1 0 0 0 0 EXPECT:cell:Skaal_Village,_The_Greathall$
+3 0 0 0
+120 0 0 0 0 ACTIVATE:tharsten_heart-fang
+1 0 0 0
+0.3 0 0 0 0 TOPIC:restore_the_power_of_the_Skaal
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Stones:ge:100
+0.1 0 0 0 0 EXPECT:item:BM_Mace_Aevar_UNI:ge:1
+0.3 0 0 0 0 TOPIC:prove_your_wisdom
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:10
+0.3 0 0 0 0 TOPIC:investigate_a_crime
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:20
+0.3 0 0 0 0 B
+180 0 0 0 0 DOORTO:Skaal_Village$
+180 0 0 0 0 DOORTO:Skaal_Village,_Ice-Mane's_Hut$
+3 0 0 0
+120 0 0 0 0 ACTIVATE:risi_ice-mane
+1 0 0 0
+0.3 0 0 0 0 TOPIC:investigate_a_crime
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:45
+0.3 0 0 0 0 B
+60 0 0 0 0 PICKUP:misc_uni_pillow_01
+2 0 0 0 0 MSG
+60 0 0 0 0 PICKUP:bk_BMtrial_unique
+2 0 0 0 0 MSG
+0.1 0 0 0 0 EXPECT:item:bk_BMtrial_unique:ge:1
+120 0 0 0 0 ACTIVATE:risi_ice-mane
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Rigmor_Halfhand
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:55
+0.3 0 0 0 0 B
+180 0 0 0 0 DOORTO:Skaal_Village$
+180 0 0 0 0 DOORTO:Skaal_Village,_Rigmor's_Hut$
+3 0 0 0
+120 0 0 0 0 ACTIVATE:rigmor_halfhand
+1 0 0 0
+0.3 0 0 0 0 TOPIC:investigate_a_crime
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:60
+0.3 0 0 0 0 B
+180 0 0 0 0 DOORTO:Skaal_Village$
+180 0 0 0 0 DOORTO:Skaal_Village,_The_Greathall$
+.1 0 0 0 0 EXPECT:cell:Skaal_Village,_The_Greathall$
+3 0 0 0
+120 0 0 0 0 ACTIVATE:tharsten_heart-fang
+1 0 0 0
+0.3 0 0 0 0 TOPIC:investigate_a_crime
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:70
+0.3 0 0 0 0 TOPIC:verdict_is_yours
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:100
+0.1 0 0 0 0 EXPECT:item:BM%Wolf%Helmet_heartfang:ge:1
+0.3 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-trial-end

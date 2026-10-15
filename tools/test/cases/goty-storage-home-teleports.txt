@@ -1,0 +1,214 @@
+# start: Balmora
+# Real touch drags from bag to equipment box run the original item scripts.
+# Close the inventory at each arrival and allow four unpaused seconds before the next trip;
+# the streaming monitor measures unpaused world time, so menu-only round trips resemble cell thrashing.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 GIVE:a1x_ItemTeleHome
+0.3 0 0 0 0 GIVE:a1x_itemTeleWorld
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:30:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:66:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+0.5 0 0 0
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:246:26
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Vivec,_Foreign_Quarter$
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:30:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:66:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+0.5 0 0 0
+0.3 0 0 0 0 TAP:246:48
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Ald-ruhn$
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:30:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:66:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+0.5 0 0 0
+0.3 0 0 0 0 TAP:246:70
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora$
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:30:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:66:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+0.5 0 0 0
+0.3 0 0 0 0 TAP:246:92
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Sadrith_Mora$
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:30:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:66:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+0.5 0 0 0
+0.3 0 0 0 0 TAP:246:114
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Gnisis$
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:30:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:66:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+0.5 0 0 0
+0.3 0 0 0 0 TAP:246:136
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Dagon_Fel$
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:30:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:66:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+0.5 0 0 0
+0.3 0 0 0 0 TAP:246:158
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Vos$
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:30:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:66:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+0.5 0 0 0
+0.3 0 0 0 0 TAP:246:180
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Molag_Mar$
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 B
+4 0 0 0
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:30:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 SAVE:storage-teleports
+0.3 0 0 0 0 LOAD:storage-teleports
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:66:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+0.5 0 0 0
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:246:202
+1 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 TOUCH:66:62
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0
+0.5 0 0 0
+0.3 0 0 0 0 TAP:246:26
+2 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Vivec,_Foreign_Quarter$

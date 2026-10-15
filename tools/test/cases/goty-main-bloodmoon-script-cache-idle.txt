@@ -1,0 +1,11 @@
+# start: Balmora
+.3 0 0 0 0 LOAD:bloodmoon-walked-skaal-cured
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:BM_SkaalAttack:ge:100
+15 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_SkaalAttack:ge:100
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SHOT

@@ -1,0 +1,13 @@
+# start: Balmora
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 MEMHOLD:8192
+0.3 0 0 0 0 GOTO:Caldera
+4 0 0 0 0 EXPECT:cell:Caldera
+0.3 0 0 0 0 GOTO:Balmora
+4 0 0 0 0 EXPECT:cell:Balmora
+0.3 0 0 0 0 GOTO:Caldera
+4 0 0 0 0 EXPECT:cell:Caldera
+0.3 0 0 0 0 GOTO:Balmora
+4 0 0 0 0 EXPECT:cell:Balmora
+0.3 0 0 0 0 EXPECT:linearfree:gt:1000
+0.3 0 0 0 0 MEMHOLD:0

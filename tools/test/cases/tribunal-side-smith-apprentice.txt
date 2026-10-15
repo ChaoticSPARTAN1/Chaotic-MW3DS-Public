@@ -1,0 +1,45 @@
+# start: Mournhold, Craftsmen's Hall
+# Ilnori leaves the smithy; Therdon is recruited and later appears there as the apprentice.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 TALK:ilnori_faustus
+1 0 0 0
+0.3 0 0 0 0 KNOW:become_an_adventurer
+0.3 0 0 0 0 TOPIC:become_an_adventurer
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_JobHunt:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Temple_Courtyard
+2 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Craftsmen's_Hall
+2 0 0 0
+0.3 0 0 0 0 TALK:bols_indalen
+1 0 0 0
+0.3 0 0 0 0 KNOW:Ilnori_Faustus
+0.3 0 0 0 0 TOPIC:Ilnori_Faustus
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_JobHunt:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_The_Winged_Guar
+2 0 0 0
+0.3 0 0 0 0 TALK:therdon
+1 0 0 0
+0.3 0 0 0 0 KNOW:drink_away
+0.3 0 0 0 0 TOPIC:drink_away
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_JobHunt:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Great_Bazaar
+2 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Craftsmen's_Hall
+2 0 0 0
+0.3 0 0 0 0 TALK:therdon2
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_JobHunt:ge:30
+0.1 0 0 0 0 EXPECT:item:repair_master_01:ge:2

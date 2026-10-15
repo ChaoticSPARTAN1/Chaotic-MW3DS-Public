@@ -1,0 +1,43 @@
+# start: Balmora
+# Continue the Skaal trial character through the Totem of Claw and Fang handoff.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-trial-done
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:100
+0.3 0 0 0 0 GOTO:Skaal_Village,_Shaman's_Hut
+3 0 0 0
+0.3 0 0 0 0 TALK:korst_wind-eye
+1 0 0 0
+0.3 0 0 0 0 KNOW:Ristaag
+0.3 0 0 0 0 TOPIC:Ristaag
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Ceremony1:ge:10
+0.3 0 0 0 0 KNOW:Totem_of_Claw_and_Fang
+0.3 0 0 0 0 TOPIC:Totem_of_Claw_and_Fang
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Ceremony1:ge:20
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Solstheim,_Tombs_of_Skaalara
+3 0 0 0
+0.3 0 0 0 0 TPIN:-16:-7390:-110:0
+0.3 0 0 0 0 GIVE:pick_grandmaster
+0.3 0 0 0 0 USELOCKPICK:chest_ClawFang_UNIQUE:pick_grandmaster
+120 0 0 0 0 LOOT:chest_ClawFang_UNIQUE:Misc_BM_ClawFang_UNIQUE
+0.1 0 0 0 0 EXPECT:item:Misc_BM_ClawFang_UNIQUE:ge:1
+0.1 0 0 0 0 EXPECT:journal:BM_Ceremony1:ge:30
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Skaal_Village,_Shaman's_Hut
+3 0 0 0
+0.3 0 0 0 0 TALK:korst_wind-eye
+1 0 0 0
+0.3 0 0 0 0 KNOW:Totem_of_Claw_and_Fang
+0.3 0 0 0 0 TOPIC:Totem_of_Claw_and_Fang
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Ceremony1:ge:100
+0.1 0 0 0 0 EXPECT:item:Misc_BM_ClawFang_UNIQUE:eq:0
+0.3 0 0 0 0 KNOW:Ristaag
+0.3 0 0 0 0 TOPIC:Ristaag
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:15
+0.3 0 0 0 0 B
+0.3 0 0 0 0 SAVE:bloodmoon-ristaag-start

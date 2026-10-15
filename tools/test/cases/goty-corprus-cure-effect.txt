@@ -1,0 +1,21 @@
+# start: Balmora, Guild of Mages
+# Cure Corprus effect 71 preserves daily gains too, and cannot pay them twice.
+3 0 0 0 0 MSG
+0.2 0 0 0 0 GOD:2
+0.2 0 0 0 0 SETATTR:strength:60+SETATTR:endurance:60+SETATTR:speed:60+SETATTR:intelligence:60
+0.2 0 0 0 0 SPELL:corprus
+6 0 0 0 0 MSG
+0.2 0 0 0 0 ADVANCE:2400
+6 0 0 0 0 MSG
+0.2 0 0 0 0 EXPECT:attr:strength:eq:161+EXPECT:attr:endurance:eq:161+EXPECT:attr:speed:eq:0
+0.2 0 0 0 0 ADDEFFECT:71:1:1:0:0
+0.2 0 0 0 0 MAKEITEM:expensive_ring_01:corprus_cure:use:999999
+0.2 0 0 0 0 USEMADE
+3 0 0 0 0 MSG
+0.2 0 0 0 0 EXPECT:corprus:eq:0+EXPECT:attr:strength:eq:160+EXPECT:attr:endurance:eq:160+EXPECT:attr:speed:eq:60
+0.2 0 0 0 0 USEMADE
+3 0 0 0 0 MSG
+0.2 0 0 0 0 EXPECT:attr:strength:eq:160+EXPECT:attr:endurance:eq:160
+0.2 0 0 0 0 SAVE:corprus_effect_cured
+0.2 0 0 0 0 LOAD:corprus_effect_cured
+0.2 0 0 0 0 EXPECT:corprus:eq:0+EXPECT:attr:strength:eq:160+EXPECT:attr:endurance:eq:160

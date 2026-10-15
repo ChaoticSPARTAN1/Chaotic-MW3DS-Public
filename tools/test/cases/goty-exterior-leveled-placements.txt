@@ -1,0 +1,13 @@
+# start: Balmora
+# Check two source leveled markers that sit inside or above exterior terrain.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 TP:-35936:149984:900:0
+4 0 0 0 0
+0.1 0 0 0 0 EXPECT:refabove:daedroth:gt:-8
+0.1 0 0 0 0 EXPECT:refabove:daedroth:lt:12
+0.3 0 0 0 0 TP:70336:66277:2200:0
+4 0 0 0 0
+0.1 0 0 0 0 EXPECT:refabove:rat:gt:-8
+0.1 0 0 0 0 EXPECT:refabove:rat:lt:12

@@ -1,0 +1,32 @@
+# start: Balmora
+# The additional Mods page stops and restarts PFMR without disabling other mods.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 CLASS:battlemage
+0.3 0 0 0 0 SETATTR:willpower:50
+0.3 0 0 0 0 SPELL:fire_bite
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:268:32
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:160:158
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 SAVE:pfmr-toggle-off
+0.3 0 0 0 0 LOAD:pfmr-toggle-off
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 CAST:fire%bite
+1 0 0 0 0 MSG
+0.3 0 0 0 0 SNAP:magicka
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:magicka:eq:@0
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:268:32
+0.3 0 0 0 0 TAP:160:158
+0.3 0 0 0 0 SCREEN:none
+1 0 0 0 0 MSG
+0.3 0 0 0 0 CAST:fire%bite
+1 0 0 0 0 MSG
+0.3 0 0 0 0 SNAP:magicka
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:magicka:gt:@0

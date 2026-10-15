@@ -1,0 +1,489 @@
+3 0 0 0 0 MSG
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 EFFECT:11:100:99999
+1 0 0 0 0 SAVE:bloodmoon-chain
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:CO_5:70
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 JOIN:east_empire_company:0
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assignment
+0.3 0 0 0 0 TOPIC:assignment
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_6
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Uryn_Maren
+0.3 0 0 0 0 TOPIC:Uryn_Maren
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_6
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:explanation
+0.3 0 0 0 0 TOPIC:explanation
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_6
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Uryn_Maren
+0.3 0 0 0 0 TOPIC:Uryn_Maren
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_6
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Seler_Favelnim
+0.3 0 0 0 0 TOPIC:Seler_Favelnim
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_7
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonystate:10
+0.3 0 0 0 0 SETGLOBAL:colonyside:2
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assignment
+0.3 0 0 0 0 TOPIC:assignment
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_7
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-196551:161783:1180:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Dralora_Favelnim
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:my_husband
+0.3 0 0 0 0 TOPIC:my_husband
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_7
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Raven_Rock,_Bar
+8 0 0 0
+0.3 0 0 0 0 TALK:Seler_Favelnim
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_7
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:CO_7:80
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 JOIN:east_empire_company:0
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assignment
+0.3 0 0 0 0 TOPIC:assignment
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_8
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:report
+0.3 0 0 0 0 TOPIC:report
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_9
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:carniusloc:0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Constans_Atrius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:report
+0.3 0 0 0 0 TOPIC:report
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_9
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:report
+0.3 0 0 0 0 TOPIC:report
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_9
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:report
+0.3 0 0 0 0 TOPIC:report
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_9
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:aiding_me
+0.3 0 0 0 0 TOPIC:aiding_me
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_choice
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:aiding_me
+0.3 0 0 0 0 TOPIC:aiding_me
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_choice
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:aiding_me
+0.3 0 0 0 0 TOPIC:aiding_me
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_choice
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 TP:-216957:178598:442:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Apronia_Alfena
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:go_with_you
+0.3 0 0 0 0 TOPIC:go_with_you
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_3b
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 TP:-217828:187422:1235:180
+8 0 0 0
+0.3 0 0 0 0 TALK:thormoor_gray-wave
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:that_night_at_sea
+0.3 0 0 0 0 TOPIC:that_night_at_sea
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_cursedcaptain
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:thormoor_gray-wave
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:eternal_wakefulness
+0.3 0 0 0 0 TOPIC:eternal_wakefulness
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_cursedcaptain
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOURNAL:BM_SadSeer:40
+0.3 0 0 0 0 GOTO:Solstheim,_Geilir_the_Mumbling's_Dwelling
+8 0 0 0
+0.3 0 0 0 0 TALK:geilir_the_mumbling
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:eternal_wakefulness
+0.3 0 0 0 0 TOPIC:eternal_wakefulness
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_cursedcaptain
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-217828:187422:1235:180
+8 0 0 0
+0.3 0 0 0 0 TALK:thormoor_gray-wave
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_cursedcaptain
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Solstheim,_Thirsk
+8 0 0 0
+0.3 0 0 0 0 TALK:thormoor_thirsk
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_cursedcaptain
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:BM_CursedCaptain:30
+0.3 0 0 0 0 GOTO:Solstheim,_Geilir_the_Mumbling's_Dwelling
+8 0 0 0
+0.3 0 0 0 0 SOULKILL:geilir_the_mumbling
+1 0 0 0
+0.3 0 0 0 0 TP:-217828:187422:1235:180
+8 0 0 0
+0.3 0 0 0 0 TALK:thormoor_gray-wave
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_cursedcaptain_a
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Carius'_Chambers
+8 0 0 0
+0.3 0 0 0 0 TALK:falx_carius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:edgy
+0.3 0 0 0 0 TOPIC:edgy
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_morale
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:falx_carius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:morale_has_been_low
+0.3 0 0 0 0 TOPIC:morale_has_been_low
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_morale
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:foundbooze:0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:antonius_nuncius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:shipments_stopped_arriving
+0.3 0 0 0 0 TOPIC:shipments_stopped_arriving
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_morale
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:foundbooze:1
+0.3 0 0 0 0 TALK:antonius_nuncius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:shipments_stopped_arriving
+0.3 0 0 0 0 TOPIC:shipments_stopped_arriving
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_morale
+0.3 0 0 0 0 SETGLOBAL:foundbooze:1
+0.3 0 0 0 0 CHOICEVAL:2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_morale
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Carius'_Chambers
+8 0 0 0
+0.3 0 0 0 0 TALK:falx_carius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:morale_has_been_low
+0.3 0 0 0 0 TOPIC:morale_has_been_low
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_morale
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Carius'_Chambers
+8 0 0 0
+0.3 0 0 0 0 TALK:falx_carius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:weapons_being_smuggled
+0.3 0 0 0 0 TOPIC:weapons_being_smuggled
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_smugglers
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:falx_carius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:bit_of_help
+0.3 0 0 0 0 TOPIC:bit_of_help
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_smugglers
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_General_Quarters
+8 0 0 0
+0.3 0 0 0 0 TALK:saenus_lusius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assist_you
+0.3 0 0 0 0 TOPIC:assist_you
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_smugglers
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:luciuschosen:1
+0.3 0 0 0 0 TALK:saenus_lusius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:weapons_being_smuggled
+0.3 0 0 0 0 TOPIC:weapons_being_smuggled
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_smugglers
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:artoriachosen:1
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_General_Quarters,_Upper_Level
+8 0 0 0
+0.3 0 0 0 0 TALK:gaea_artoria
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:weapons_being_smuggled
+0.3 0 0 0 0 TOPIC:weapons_being_smuggled
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_smugglers
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:artoriachosen:1
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Armory
+8 0 0 0
+0.3 0 0 0 0 TALK:zeno_faustus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:weapons_being_smuggled
+0.3 0 0 0 0 TOPIC:weapons_being_smuggled
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_smugglers
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:luciuschosen:1
+0.3 0 0 0 0 TALK:zeno_faustus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:weapons_being_smuggled
+0.3 0 0 0 0 TOPIC:weapons_being_smuggled
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_smugglers
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Solstheim,_Gandrung_Caverns
+8 0 0 0
+0.3 0 0 0 0 TALK:gualtierus_spurius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:make_a_deal
+0.3 0 0 0 0 TOPIC:make_a_deal
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_smugglers
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:gualtierus_spurius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:make_a_deal
+0.3 0 0 0 0 TOPIC:make_a_deal
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_smugglers
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0

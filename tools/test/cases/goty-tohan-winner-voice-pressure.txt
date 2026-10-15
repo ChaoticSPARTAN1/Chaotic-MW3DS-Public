@@ -1,0 +1,10 @@
+# start: Dagon Fel
+# Reserve ordinary heap during the winner's real voice load; release before drawing.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 TP:-2780:184070:130:0
+0.3 0 0 0 0 HEAPHOLD:32768:64+SAY:daris%norvayne:Vo/AIV/Dark%Elf/M/daris%norvayne/20083200091101611667.mp3:I%have%won%the%argument+HEAPHOLD:0
+0.1 0 0 0 0 EXPECT:refvoice:daris%norvayne:eq:1
+0.1 0 0 0 0 EXPECT:subtitle:I%have%won%the%argument
+1 0 0 0
+0.1 0 0 0 0 EXPECT:refvoice:daris%norvayne:eq:1

@@ -1,0 +1,38 @@
+# start: Balmora
+# Follow the first Ristaag attack from the same Bloodmoon save.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-ristaag-first-attack
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:40
+0.3 0 0 0 0 TP:-172100:195107:806:180
+3 0 0 0
+0.3 0 0 0 0 TALK:rolf_long-tooth
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:45
+0.3 0 0 0 0 ESCORT:rolf%long-tooth
+90 0 0 0 0 WALKTO:@-172100,194800,710
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172100,194450,600
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172100,194100,520
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172100,193750,470
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172091,193470,452
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+180 0 0 0 0 UNTIL:reflocal:active_bm_tracker1,state:ge:50
+0.3 0 0 0 0 TALK:rolf_long-tooth
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:50
+0.3 0 0 0 0 TP:-169822:193691:141:180
+3 0 0 0
+15 0 0 0 0 UNTIL:journal:BM_BearHunt1:ge:55
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:55
+0.3 0 0 0 0 TP:-172091:193470:452:180
+3 0 0 0
+0.3 0 0 0 0 TALK:rolf_long-tooth
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:60
+0.3 0 0 0 0 TP:-169822:193691:170:180
+3 0 0 0
+0.3 0 0 0 0 SAVE:bloodmoon-ristaag-wolves-start

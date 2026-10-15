@@ -1,0 +1,53 @@
+# start: Balmora, Guild of Mages
+# Actual spell release, zero caps, restoration and fortified save/reload.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 ATTR:willpower:0
+0.3 0 0 0 0 ATTR:luck:0
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 ADDEFFECT:22:15:15:12:0:strength
+0.3 0 0 0 0 MAKESPELL:zero_strength
+0.1 0 0 0 0 EXPECT:castchance:mw3ds_test_zero_strength:eq:100
+0.3 0 0 0 0 CAST:mw3ds_test_zero_strength
+14 0 0 0
+0.1 0 0 0 0 EXPECT:attr:strength:eq:0
+0.3 0 0 0 0 SAVE:zero-strength
+0.3 0 0 0 0 LOAD:zero-strength
+2 0 0 0
+0.1 0 0 0 0 EXPECT:attr:strength:eq:0
+0.3 0 0 0 0 SPELL:restore%strength
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 CAST:restore%strength
+32 0 0 0
+0.1 0 0 0 0 EXPECT:attr:strength:eq:100
+0.3 0 0 0 0 ADDEFFECT:79:50:50:30:0:strength
+0.3 0 0 0 0 MAKESPELL:fortified_strength
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 CAST:mw3ds_test_fortified_strength
+2 0 0 0
+0.1 0 0 0 0 EXPECT:attr:strength:eq:150
+0.3 0 0 0 0 CAST:mw3ds_test_zero_strength
+14 0 0 0
+0.1 0 0 0 0 EXPECT:attr:strength:eq:0
+0.3 0 0 0 0 SAVE:damaged-fortified-strength
+0.3 0 0 0 0 LOAD:damaged-fortified-strength
+2 0 0 0
+0.1 0 0 0 0 EXPECT:attr:strength:eq:0
+20 0 0 0
+0.1 0 0 0 0 EXPECT:attr:strength:eq:0
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 CAST:restore%strength
+32 0 0 0
+0.1 0 0 0 0 EXPECT:attr:strength:eq:100
+0.3 0 0 0 0 ADDEFFECT:26:15:15:12:0:athletics
+0.3 0 0 0 0 MAKESPELL:zero_athletics
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 CAST:mw3ds_test_zero_athletics
+14 0 0 0
+0.1 0 0 0 0 EXPECT:skill:athletics:eq:0
+0.3 0 0 0 0 ADDEFFECT:78:100:100:1:0:athletics
+0.3 0 0 0 0 MAKESPELL:restore_athletics
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 CAST:mw3ds_test_restore_athletics
+2 0 0 0
+0.1 0 0 0 0 EXPECT:skill:athletics:eq:100

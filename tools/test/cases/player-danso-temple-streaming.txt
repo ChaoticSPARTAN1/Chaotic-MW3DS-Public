@@ -1,0 +1,25 @@
+# start: Balmora
+# Diagnostic from the actual pre-fall ARM B4 checkpoint. Uses its carried flight item, with no grants.
+.3 0 0 0 0 LOAD:danso-pre-fall-source+GOD:2
+2 0 0 0 0 MSG
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+120 0 0 0 0 DOORTO:outside
+120 0 0 0 0 FLYTO:@58783,-93454,947
+.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+# Recreate the original east-to-west approach to St. Olms, exposing Temple's neighbouring actors.
+120 0 0 0 0 FLYTO:@34636,-93316,2134
+.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+20 0 0 0
+120 0 0 0 0 FLYTO:@32857,-99311,1200
+.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+.1 0 0 0 0 EXPECT:refz:danso_indules:gt:1000+EXPECT:refz:danso_indules:lt:1100
+.1 0 0 0 0 EXPECT:refhealth:danso_indules:gt:0
+120 0 0 0 0 ACTIVATE:danso_indules
+1 0 0 0
+.1 0 0 0 0 EXPECT:talking
+.3 0 0 0 0 B
+.3 0 0 0 0 SAVE:danso-temple-streaming-end

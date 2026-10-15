@@ -1,0 +1,27 @@
+# start: Balmora
+# All-place scope reveals unvisited map labels and search; it does not discover them.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 MAPPLACES:1
+0.3 0 0 0 0 EXPECT:mapplacescope:eq:1
+0.3 0 0 0 0 EXPECT:mapknown:Tel_Mora:eq:0
+0.3 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 EXPECT:mapplacescope:eq:1
+0.3 0 0 0 0 EXPECT:mapunvisiteddrawn:eq:0
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 TAP:160:183
+0.3 0 0 0 0 TAP:120:49
+0.3 0 0 0 0 EXPECT:mapplacescope:eq:0
+0.3 0 0 0 0 TAP:120:49
+0.3 0 0 0 0 EXPECT:mapplacescope:eq:2
+0.3 0 0 0 0 TAP:230:222
+0.3 0 0 0 0 TAP:260:183
+0.3 0 0 0 0 EXPECT:mapunvisiteddrawn:gt:0
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 TYPE:Tel%Mora
+0.3 0 0 0 0 TAP:80:84
+0.3 0 0 0 0 EXPECT:mapsearchresults:ge:1
+0.3 0 0 0 0 TAP:100:68
+0.3 0 0 0 0 EXPECT:maptools:eq:0
+0.3 0 0 0 0 EXPECT:mapknown:Tel_Mora:eq:0
+0.3 0 0 0 0 EXPECT:mapunvisiteddrawn:gt:0
+0.3 0 0 0 0 SHOT

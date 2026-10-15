@@ -1,0 +1,10 @@
+# start: Raven Rock
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:cell:Raven_Rock$
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:fillmap
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 SCREEN:map
+1 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:72:222
+0.7 0 0 0 0 SHOT

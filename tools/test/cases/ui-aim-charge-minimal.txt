@@ -1,0 +1,11 @@
+# The tiny aim dot remains at center; charge is a 44 x 2 line at the lower left.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GIVE:iron_dagger
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 SHOT
+0.6 0 0 0 0 X
+0.1 0 0 0 0 X+SHOT
+0.1 0 0 0 0 EXPECT:attackcharge:gt:0
+0.1 0 0 0 0
+0.3 0 0 0 0 EXPECT:attackcharge:lt:0

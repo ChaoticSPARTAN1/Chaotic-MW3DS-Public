@@ -1,0 +1,13 @@
+# start: Seyda Neen
+# The private Impact Effects pack must be selected with -Data.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Arrille's_Tradehouse
+0.3 0 0 0 0 PLACE:rat:100
+0.3 0 0 0 0 HIT:rat
+0.1 0 0 0 0 EXPECT:impactstarted:dmg1:ge:1
+0.3 0 0 0 0 GIVE:iron_dagger
+0.3 0 0 0 0 FACE:ex_nord_door_01:mid
+0.8 0 0 0 0 X
+0.8 0 0 0 0
+0.1 0 0 0 0 EXPECT:impactstarted:wood1:ge:1

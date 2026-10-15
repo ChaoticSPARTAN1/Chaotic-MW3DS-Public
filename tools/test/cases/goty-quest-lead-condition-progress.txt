@@ -1,0 +1,18 @@
+# A common next-stage kill count is displayed as progress without hiding leads.
+# start: Balmora
+3 0 0 0 0 MSG
+0.3 0 0 0 0 JOURNALADD:FG_RatHunt:50
+0.3 0 0 0 0 SCREEN:journal
+0.3 0 0 0 0 TAP:184:33
+0.3 0 0 0 0 TAP:80:73
+0.3 0 0 0 0 TAP:135:222
+0.3 0 0 0 0 EXPECT:screen:questtargets
+0.3 0 0 0 0 EXPECT:questhints:eq:5
+0.3 0 0 0 0 EXPECT:questhintstage:100:ge:1
+0.3 0 0 0 0 EXPECT:questprogressneed:rat_cave_fgrh:eq:3
+0.3 0 0 0 0 EXPECT:questprogress:rat_cave_fgrh:eq:0
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 SETDEAD:rat_cave_fgrh:2
+0.3 0 0 0 0 EXPECT:questprogress:rat_cave_fgrh:eq:2
+0.3 0 0 0 0 EXPECT:questhints:eq:5
+0.3 0 0 0 0 SHOT

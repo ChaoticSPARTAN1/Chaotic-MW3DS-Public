@@ -1,0 +1,20 @@
+# The optional world overlay can be configured from Mods and survives the menu.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:160:222
+0.3 0 0 0 0 EXPECT:screen:markers
+0.3 0 0 0 0 EXPECT:detectmarkerson:eq:1
+0.3 0 0 0 0 TAP:160:55
+0.3 0 0 0 0 EXPECT:detectmarkerson:eq:0
+0.3 0 0 0 0 TAP:160:55
+0.3 0 0 0 0 EXPECT:detectmarkerson:eq:1
+0.3 0 0 0 0 TAP:160:120
+0.3 0 0 0 0 EXPECT:detectmarkersrange:eq:2
+0.3 0 0 0 0 TAP:160:152
+0.3 0 0 0 0 EXPECT:detectpanelon:eq:0
+0.3 0 0 0 0 TAP:160:152
+0.3 0 0 0 0 EXPECT:detectpanelon:eq:1
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:160:222
+0.3 0 0 0 0 EXPECT:screen:mods

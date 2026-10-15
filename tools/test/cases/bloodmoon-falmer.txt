@@ -1,0 +1,34 @@
+# In Search of the Falmer: Athellor's research, the Snow Prince tome in
+# Jolgeirr Barrow, and the Raven Rock reward.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GOTO:Raven_Rock,_Bar
+8 0 0 0 0 TALK:athellor
+1 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 KNOW:some_research
+0.3 0 0 0 0 TOPIC:some_research
+1 0 0 0 0 EXPECT:journal:BM_Falmer:ge:10
+0.3 0 0 0 0 KNOW:absurd_notion
+0.3 0 0 0 0 TOPIC:absurd_notion
+1 0 0 0 0 EXPECT:journal:BM_Falmer:ge:20
+0.3 0 0 0 0 KNOW:Elven_ancestry
+0.3 0 0 0 0 TOPIC:Elven_ancestry
+1 0 0 0 0 EXPECT:journal:BM_Falmer:ge:30
+0.3 0 0 0 0 KNOW:hire_an_explorer
+0.3 0 0 0 0 TOPIC:hire_an_explorer
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0 0 EXPECT:journal:BM_Falmer:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Solstheim,_Jolgeirr_Barrow
+8 0 0 0 0 EXPECT:cell:Solstheim,_Jolgeirr_Barrow
+0.3 0 0 0 0 TPIN:60:-1740:-128:100
+120 0 0 0 0 PICKUP:steel_spear_snow_prince
+120 0 0 0 0 PICKUP:bk_snowprince
+1 0 0 0 0 EXPECT:item:bk_snowprince:ge:1
+1 0 0 0 0 EXPECT:journal:BM_Falmer:ge:60
+0.3 0 0 0 0 GOTO:Raven_Rock,_Bar
+8 0 0 0 0 TALK:athellor
+1 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0 0 EXPECT:journal:BM_Falmer:ge:100

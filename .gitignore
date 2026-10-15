@@ -1,0 +1,77 @@
+build/
+*.3dsx
+*.smdh
+*.elf
+*.map
+# converted game data is derived from copyrighted assets; never commit it
+data/
+out/
+__pycache__/
+*.pyc
+out/
+tools/test/cases/chain-*.txt
+.env
+tools/remote_assist/local/
+# private UI textures extracted from the user's game archive
+tools/remote_assist/theme/
+
+# test run output
+qrun-*/
+tools/test/cases/bench-*.txt
+
+# private working notes (handoffs, todo)
+internal/
+
+# tools downloaded by tools/build/setup.ps1
+.tools/
+
+# native test build crash traces (tools/test/native/native_crash.inc) and shell crash dumps
+native_crash.txt
+*.stackdump
+/sd/
+native_prof.txt
+
+# Scratch repros and probes (run by name: scratch\<case>)
+tools/test/cases/scratch/
+
+# Source-only repository: never stage private assets or generated media
+assets/
+game-files/
+*.iso
+*.rom
+*.nds
+*.3ds
+*.cia
+*.cxi
+*.bsa
+*.esm
+*.esp
+*.omwaddon
+*.omwscripts
+*.sav
+*.nif
+*.dds
+*.tga
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.wav
+*.mp3
+*.ogg
+*.bnr
+*.zip
+*.7z
+*.rar
+*.exe
+*.dll
+*.a
+*.o
+*.pem
+*.key
+.env.*
+!.env.example
+
+web-tool/local/
+web-tool/dist/
+web-tool/build/

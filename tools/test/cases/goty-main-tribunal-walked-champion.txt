@@ -1,0 +1,121 @@
+# start: Balmora
+# Connected continuation from the walked missing-Hand ending.
+.3 0 0 0 0 LOAD:tribunal-walked-missinghand-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:20
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Barenziah's_Chambers$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Barenziah's_Chambers$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Barenziah's_Chambers$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:barenziah
+1 0 0 0
+.3 0 0 0 0 TOPIC:pieces_of_the_blade
+1 0 0 0
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace_Throne_Room$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace_Throne_Room$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace_Throne_Room$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:king_hlaalu_helseth
+1 0 0 0
+.3 0 0 0 0 TOPIC:Karrod
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:10
+.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:20
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+35 0 0 0 0 SLEEP:24
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:20
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace_Throne_Room$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace_Throne_Room$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace_Throne_Room$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:king_hlaalu_helseth
+1 0 0 0
+.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:70
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+8 0 0 0
+120 0 0 0 0 STRIKE:karrod:90
+60 0 0 0 0 UNTIL:global:karrodbeaten:ge:1
+.1 0 0 0 0 EXPECT:global:karrodbeaten:ge:1
+120 0 0 0 0 ACTIVATE:king_hlaalu_helseth
+1 0 0 0
+.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:80
+.3 0 0 0 0 TOPIC:plans_for_you
+1 0 0 0
+.3 0 0 0 0 TOPIC:recent_events
+1 0 0 0
+.3 0 0 0 0 TOPIC:learn_more_about_the_attacks
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:100
+.1 0 0 0 0 EXPECT:count:glass%dagger_symmachus_unique:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+120 0 0 0 0 ACTIVATE:karrod
+1 0 0 0
+.3 0 0 0 0 TOPIC:pieces_of_the_blade
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:35
+.1 0 0 0 0 EXPECT:count:bladepiece_01:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-champion-end

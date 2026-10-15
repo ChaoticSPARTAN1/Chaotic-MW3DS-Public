@@ -1,0 +1,10 @@
+// OpenMW commands that require PC renderer or engine diagnostic views unavailable on 3DS.
+"menutest",
+"setnavmeshnumber",
+"showscenegraph", "ssg",
+"testcells", "testinteriorcells", "testmodels", "t3d",
+"togglecollisionboxes", "tcb",
+"togglecollisiongrid", "tcg",
+"togglenavmesh", "togglepathgrid", "tpg", "togglerecastmesh",
+"togglewireframe", "twf",
+"user1", "user2", "user3", "user4",

@@ -1,0 +1,53 @@
+# start: Mournhold Temple: Reception Area
+# An honest purchase of Sandas Thendas's dagger and Geon Auline's offer.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GIVE:gold_001:600
+0.3 0 0 0 0 GOTO:Mournhold,_Geon_Auline's_House
+3 0 0 0
+0.3 0 0 0 0 TALK:Geon_Auline
+1 0 0 0
+0.3 0 0 0 0 KNOW:collector
+0.3 0 0 0 0 TOPIC:collector
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_EstateSale:ge:10
+0.3 0 0 0 0 TOPIC:Droth_Dagger
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_EstateSale:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Thendas_Manor
+3 0 0 0
+0.3 0 0 0 0 TALK:Arnsa_Thendas
+1 0 0 0
+0.3 0 0 0 0 KNOW:know_my_husband
+0.3 0 0 0 0 TOPIC:know_my_husband
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_EstateSale:ge:23
+0.3 0 0 0 0 KNOW:particular_item
+0.3 0 0 0 0 TOPIC:particular_item
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_EstateSale:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Geon_Auline's_House
+3 0 0 0
+0.3 0 0 0 0 TALK:Geon_Auline
+1 0 0 0
+0.3 0 0 0 0 KNOW:Droth_Dagger
+0.3 0 0 0 0 TOPIC:Droth_Dagger
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_EstateSale:ge:70
+0.1 0 0 0 0 EXPECT:item:gold_001:ge:800
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_EstateSale:ge:80

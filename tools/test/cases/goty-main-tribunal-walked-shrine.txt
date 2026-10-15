@@ -1,0 +1,177 @@
+# start: Balmora
+# The actual CIA goblin-ending character; inherited test boosts and survival aid.
+0.3 0 0 0 0 LOAD:tribunal-walked-goblins-end
+2 0 0 0 0 MSG
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 LEGIT
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:100
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:gavas_drin
+1 0 0 0
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:20
+0.3 0 0 0 0 TOPIC:shrine_has_been_corrupted
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Shrine_of_the_Dead
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:30
+0.3 0 0 0 0 TOPIC:must_be_cleansed
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:40
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+# Clear the ordinary dungeon path before asking the vulnerable priest to follow.
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers_East$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers_East$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers_East$
+0.5 0 0 0
+# Clear the hostile ambusher before bringing the priest through this room.
+120 0 0 0 0 KILL:Black_Dart_Draren
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Gardens$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Gardens$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Gardens$
+0.5 0 0 0
+# Secure the garden before escorting Urvel through it.
+120 0 0 0 0 KILL:skeleton_warrior
+120 0 0 0 0 KILL:skeleton_champion
+120 0 0 0 0 KILL:skeleton_champion
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Shrine$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Shrine$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Shrine$
+0.5 0 0 0
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:50
+0.3 0 0 0 0 SAVE:tribunal-walked-shrine-cleared
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Gardens$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Gardens$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Gardens$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers_East$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers_East$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers_East$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:urvel_dulni
+1 0 0 0
+0.3 0 0 0 0 TOPIC:travel_together
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+# Let the voiced reply finish while the leader is still visible to the priest.
+60 0 0 0 0 UNTIL:refvoice:urvel_dulni:eq:0
+1 0 0 0
+0.1 0 0 0 0 EXPECT:refcommanded:urvel_dulni:eq:1
+0.3 0 0 0 0 ESCORT:urvel_dulni
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers_East$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers_East$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers_East$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Gardens$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Gardens$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Gardens$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Shrine$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Shrine$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Shrine$
+0.5 0 0 0
+120 0 0 0 0 WALKTO:@1900,-2146,-173
+30 0 0 0 0 UNTIL:reflocal:urvel_dulni,approach:ge:1
+0.1 0 0 0 0 EXPECT:reflocal:urvel_dulni,approach:ge:1
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+120 0 0 0 0 UNTIL:journal:TR_ShrineDead:ge:60
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:60
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Gardens$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Gardens$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Gardens$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers_East$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers_East$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers_East$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+0.5 0 0 0
+0.1 0 0 0 0 EXPECT:alive:urvel_dulni
+0.1 0 0 0 0 EXPECT:refdist:urvel_dulni:lt:800
+0.3 0 0 0 0 ESCORT:-
+120 0 0 0 0 ACTIVATE:gavas_drin
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Shrine_of_the_Dead
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:100
+0.1 0 0 0 0 EXPECT:count:ebony%spear_blessed_unique:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 SAVE:tribunal-walked-shrine-end

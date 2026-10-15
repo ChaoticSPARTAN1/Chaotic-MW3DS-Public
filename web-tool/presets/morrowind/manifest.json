@@ -1,0 +1,40 @@
+{
+  "id": "morrowind",
+  "order": 0,
+  "name": "Morrowind",
+  "transport": "legacy-reverse-v1",
+  "status": "ready",
+  "mark": "M",
+  "models": [
+    "original",
+    "new-xl"
+  ],
+  "capabilities": [
+    "console",
+    "input",
+    "screenshot",
+    "stream",
+    "audio",
+    "report",
+    "log",
+    "controller",
+    "touch",
+    "perf"
+  ],
+  "theme": {
+    "background": "#100e0b",
+    "surface": "#2c251c",
+    "surface2": "#211b14",
+    "line": "#8a7148",
+    "text": "#dfc99f",
+    "muted": "#b9aa8a",
+    "accent": "#9b7d4e",
+    "accent2": "#ead8ae",
+    "glow": "#a6894f"
+  },
+  "styleSheet": "/presets/morrowind/theme.css",
+  "style": "heritage",
+  "analogInput": true,
+  "remoteReport": true,
+  "remoteLog": true
+}

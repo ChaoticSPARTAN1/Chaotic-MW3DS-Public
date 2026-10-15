@@ -1,0 +1,69 @@
+# start: Balmora, Guild of Mages
+# Real spell release, player arms/body, NPCs and the Bloodmoon Whitewalker robe.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 GIVE:iron_dagger
+0.3 0 0 0 0 TPIN:-565.5:-243.6:-246.4:0
+0.1 0 0 0 0 X
+2 0 0 0
+0.1 0 0 0 0 EXPECT:opacity:eq:1
+0.1 0 0 0 0 SHOT
+0.3 0 0 0 0 ADDEFFECT:40:50:50:8:0
+0.3 0 0 0 0 MAKESPELL:visible_chameleon
+0.3 0 0 0 0 CAST:mw3ds_test_visible_chameleon
+3 0 0 0
+0.1 0 0 0 0 EXPECT:effect:40:eq:50
+0.1 0 0 0 0 EXPECT:opacity:eq:0.5
+0.1 0 0 0 0 SHOT
+9 0 0 0
+0.1 0 0 0 0 EXPECT:opacity:eq:1
+0.3 0 0 0 0 ADDEFFECT:39:1:1:8:0
+0.3 0 0 0 0 MAKESPELL:visible_invisibility
+0.3 0 0 0 0 CAST:mw3ds_test_visible_invisibility
+3 0 0 0
+0.1 0 0 0 0 EXPECT:opacity:eq:0.25
+0.1 0 0 0 0 SHOT
+9 0 0 0
+0.1 0 0 0 0 EXPECT:opacity:eq:1
+0.3 0 0 0 0 SELECT
+1 0 0 0
+0.1 0 0 0 0 SHOT
+0.3 0 0 0 0 CAST:mw3ds_test_visible_chameleon
+3 0 0 0
+0.1 0 0 0 0 EXPECT:opacity:eq:0.5
+0.1 0 0 0 0 SHOT
+0.3 0 0 0 0 CAST:mw3ds_test_visible_invisibility
+3 0 0 0
+0.1 0 0 0 0 EXPECT:opacity:eq:0.125
+0.1 0 0 0 0 SHOT
+9 0 0 0
+0.1 0 0 0 0 EXPECT:opacity:eq:1
+0.3 0 0 0 0 GIVE:helseth's_ring
+0.3 0 0 0 0 GIVE:bm_nordic01_robe_whitewalk
+0.1 0 0 0 0 EXPECT:effect:40:eq:50
+0.1 0 0 0 0 EXPECT:opacity:eq:0.5
+0.1 0 0 0 0 SHOT
+0.3 0 0 0 0 DROP:bm_nordic01_robe_whitewalk
+0.1 0 0 0 0 EXPECT:opacity:eq:1
+0.3 0 0 0 0 SELECT
+0.3 0 0 0 0 FACE:ranis_athrys
+0.1 0 0 0 0 SHOT
+0.3 0 0 0 0 ADDEFFECT:40:50:50:8:2
+0.3 0 0 0 0 MAKESPELL:npc_visible_chameleon
+0.3 0 0 0 0 CASTAT:ranis_athrys:mw3ds_test_npc_visible_chameleon
+3 0 0 0
+0.1 0 0 0 0 EXPECT:refeffect:ranis_athrys,40:eq:50
+0.1 0 0 0 0 EXPECT:refopacity:ranis_athrys:eq:0.5
+0.1 0 0 0 0 SHOT
+9 0 0 0
+0.1 0 0 0 0 EXPECT:refopacity:ranis_athrys:eq:1
+0.3 0 0 0 0 ADDEFFECT:39:1:1:8:2
+0.3 0 0 0 0 MAKESPELL:npc_visible_invisibility
+0.3 0 0 0 0 CASTAT:ranis_athrys:mw3ds_test_npc_visible_invisibility
+3 0 0 0
+0.1 0 0 0 0 EXPECT:refopacity:ranis_athrys:eq:0.05
+0.1 0 0 0 0 SHOT
+9 0 0 0
+0.1 0 0 0 0 EXPECT:refopacity:ranis_athrys:eq:1
+0.1 0 0 0 0 SHOT

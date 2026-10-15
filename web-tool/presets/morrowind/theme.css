@@ -1,0 +1,49 @@
+/* Original code-drawn parchment/bronze theme; no game artwork. */body[data-theme="morrowind"]{color:#dfc99f;background:#100e0b;--line:#796544;--surface:#211b14;--muted:#b3a688;--accent:#dfc99f}
+body[data-theme="morrowind"]{background:radial-gradient(circle at 20% -10%,#3a3020 0,transparent 40%),#100e0b}
+body[data-theme="morrowind"] .topbar{border-color:#796544}
+body[data-theme="morrowind"] .brand-mark{border-radius:2px;background:#5d4a2c linear-gradient(135deg,#6b5635,#2c251c) center/auto 100%;color:#ebddb9;box-shadow:0 0 15px #c6a36a55}
+body[data-theme="morrowind"] .eyebrow,body[data-theme="morrowind"] .video-status,body[data-theme="morrowind"] .advanced summary{color:#dfc99f}
+body[data-theme="morrowind"] .panel,body[data-theme="morrowind"] dialog{border:6px solid #8a7148;border-image-source:linear-gradient(135deg,#6b5635,#2c251c);border-image-slice:2;border-image-width:6px;border-image-repeat:stretch;background:linear-gradient(155deg,#2c251c,#18140f 75%);border-radius:0;color:#dfc99f}
+body[data-theme="morrowind"] .section-heading{padding-bottom:7px;border-bottom:4px solid #8e734a;border-image-source:linear-gradient(135deg,#6b5635,#2c251c);border-image-slice:0 0 4 0;border-image-repeat:repeat}
+body[data-theme="morrowind"] .status,body[data-theme="morrowind"] .pill,body[data-theme="morrowind"] .video-status,body[data-theme="morrowind"] .task,body[data-theme="morrowind"] .enable-line,body[data-theme="morrowind"] .pad-preview{background:#211b14;border-color:#695638;color:#dfc99f;border-radius:3px}
+body[data-theme="morrowind"] .connect-bar{background:linear-gradient(110deg,#30271b,#1e1913 75%);border-color:#9a7b4e;border-radius:2px}
+body[data-theme="morrowind"] .connect-copy p:last-child,body[data-theme="morrowind"] .muted,body[data-theme="morrowind"] .micro,body[data-theme="morrowind"] .note,body[data-theme="morrowind"] .latency,body[data-theme="morrowind"] .task .result{color:#b9aa8a}
+body[data-theme="morrowind"] .connect-button,body[data-theme="morrowind"] .primary{background:#9b7d4e;border-color:#dfc99f;color:#19140d;box-shadow:0 6px 20px #a6894f44;border-radius:2px}
+body[data-theme="morrowind"] .connect-button:hover,body[data-theme="morrowind"] .primary:hover{background:#c6a66b}
+body[data-theme="morrowind"] .connect-button.connected{background:#443a2b;border-color:#8a754f;color:#e6d5ae}
+body[data-theme="morrowind"] button,body[data-theme="morrowind"] .secondary{background:#423729;color:#dfc99f;border-color:#88714b;border-radius:2px}
+body[data-theme="morrowind"] button:hover,body[data-theme="morrowind"] .secondary:hover{background:#5a4830}
+body[data-theme="morrowind"] button:focus-visible,body[data-theme="morrowind"] input:focus-visible,body[data-theme="morrowind"] summary:focus-visible{outline-color:#dfc99f}
+body[data-theme="morrowind"] .switch-line input,body[data-theme="morrowind"] .enable-line input{accent-color:#bd9a5e}
+body[data-theme="morrowind"] .model-picker select,body[data-theme="morrowind"] .capture-actions select,body[data-theme="morrowind"] input[type=number],body[data-theme="morrowind"] .console-form input{background:#1c1711;color:#e8d5ad;border-color:#8a7048;border-radius:2px}
+body[data-theme="morrowind"] .task .state{color:#d8bd87}
+body[data-theme="morrowind"] .feedback{color:#dfc99f}
+body[data-theme="morrowind"] .pad-buttons span.active,body[data-theme="morrowind"] .face-pad span.active{background:#a9874e;color:#21170b;border-color:#e1c790;box-shadow:0 0 9px #d4ad6f88}
+body[data-theme="morrowind"] .device{filter:drop-shadow(0 17px 23px #000b)}
+body[data-theme="morrowind"] .connect-button.connected:hover{background:#5a4932;color:#f1dfb9}
+body[data-theme="morrowind"] .dpad span.active,body[data-theme="morrowind"] .device-footer [data-visual].active,body[data-theme="morrowind"] .shoulder-zl.active,body[data-theme="morrowind"] .shoulder-zr.active{color:#f2d597;text-shadow:0 0 11px #deb66b;filter:brightness(1.3)}
+body[data-theme="morrowind"] .status.connected i,body[data-theme="morrowind"] .network-indicator.connected{background:#63ed9e;color:#63ed9e;box-shadow:0 0 8px #63ed9e,0 0 19px #45cd85aa}
+body[data-theme="morrowind"] .status.waiting i,body[data-theme="morrowind"] .network-indicator.waiting{background:#f0bd66;color:#f0bd66;box-shadow:0 0 8px #f0bd66,0 0 18px #df9f48aa}
+body[data-theme="morrowind"] .status.off i,body[data-theme="morrowind"] .network-indicator.off{background:#e58c64;color:#e58c64;box-shadow:0 0 8px #e58c64,0 0 18px #cd6a4c99}
+body[data-theme="morrowind"] .status.error i,body[data-theme="morrowind"] .network-indicator.error{background:#f17373;color:#f17373;box-shadow:0 0 8px #f17373,0 0 18px #d8545499}
+body[data-theme="morrowind"] .controller-indicator.detected{background:#74bad7;color:#74bad7;box-shadow:0 0 8px #74bad7,0 0 17px #4b9bc488}
+body[data-theme="morrowind"] .controller-indicator.active,body[data-theme="morrowind"] .pill.active{border-color:#7bdfff;color:#a5eaff;box-shadow:0 0 8px #61caf0,0 0 17px #45a9dc88}
+body[data-theme="morrowind"] .status{border-width:2px;font-weight:800;letter-spacing:.025em}
+body[data-theme="morrowind"] .status i{width:10px;height:10px;margin-right:9px}
+body[data-theme="morrowind"] .status.connected{color:#a9ffd0;border-color:#52d994;background:#153528;box-shadow:inset 0 0 12px #42c98144,0 0 10px #42c98199,0 0 24px #42c98155}
+body[data-theme="morrowind"] .status.waiting{color:#ffe0a0;border-color:#e6ae55;background:#3a2a15;box-shadow:inset 0 0 12px #e6ae5544,0 0 10px #e6ae5599,0 0 24px #e6ae5555}
+body[data-theme="morrowind"] .status.off{color:#ffbd9b;border-color:#df8259;background:#392219;box-shadow:inset 0 0 12px #df825944,0 0 10px #df825999,0 0 24px #df825955}
+body[data-theme="morrowind"] .status.error{color:#ffb6b6;border-color:#ed6969;background:#3a1d1d;box-shadow:inset 0 0 12px #ed696944,0 0 10px #ed696999,0 0 24px #ed696955}
+body[data-theme="morrowind"] .network-indicator,body[data-theme="morrowind"] .controller-indicator{border-color:currentColor}
+body[data-theme="morrowind"] .stick-group{color:#d7c093}
+body[data-theme="morrowind"] .stick{border-color:#a58a5e;background:#352a1c;box-shadow:inset 0 4px 10px #100d09,0 0 0 1px #514029}
+body[data-theme="morrowind"] .stick i{background:radial-gradient(circle at 36% 28%,#e2cc9d,#a68450 68%,#6e532f);border-color:#ead8ae;box-shadow:inset 0 1px 3px #fff5,0 0 7px #b8985c88}
+body[data-theme="morrowind"] .pad-buttons span{border-color:#8f764e;color:#dfc99f;background:#2b241a;border-radius:2px}
+body[data-theme="morrowind"],body[data-theme="morrowind"],body[data-theme="morrowind"] .tasks,body[data-theme="morrowind"] dialog{scrollbar-color:#b4935b #211b14}
+
+/* User colors overlay the source palette without replacing its private trim textures. */
+body[data-theme="morrowind"] {color:var(--rp-text);background:radial-gradient(circle at 20% -10%,#3a3020 0,transparent 40%),var(--rp-background)}
+body[data-theme="morrowind"] .panel,body[data-theme="morrowind"] dialog {color:var(--rp-text);background:linear-gradient(155deg,var(--rp-surface),var(--rp-background) 75%);border-color:var(--rp-line)}
+body[data-theme="morrowind"] .muted,body[data-theme="morrowind"] .micro,body[data-theme="morrowind"] .note {color:var(--rp-muted)}
+body[data-theme="morrowind"] .connect-button,body[data-theme="morrowind"] .primary {background:var(--rp-accent);border-color:var(--rp-text)}
+body[data-theme="morrowind"] .eyebrow,body[data-theme="morrowind"] .video-status {color:var(--rp-text)}

@@ -1,0 +1,11 @@
+1 0 0 0 0 MSG
+3 0 0 0
+0.3 0 0 0 0 SCREEN:pclink
+0.3 0 0 0 0 EXPECT:screen:pclink
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 DOWN
+0.3 0 0 0 0 A
+0.3 0 0 0 0 EXPECT:screen:pclink
+0.3 0 0 0 0 A
+0.3 0 0 0 0 EXPECT:screen:none
+1 0 0 0

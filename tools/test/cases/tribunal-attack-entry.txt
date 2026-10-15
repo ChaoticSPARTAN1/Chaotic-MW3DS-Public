@@ -1,0 +1,47 @@
+# start: Balmora
+# Tribunal's live startup script interrupts rest, then the player obtains passage to Mournhold.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 LEVEL:30
+0.1 0 0 0 0 EXPECT:scriptlocal:marktrstartscript,doonce:eq:1
+0.1 0 0 0 0 EXPECT:scriptlocal:dbattackscript,attackonce:eq:0
+30 0 0 0 0 SLEEPUNTIL:6
+3 0 0 0
+0.1 0 0 0 0 EXPECT:scriptlocal:dbattackscript,attackonce:ge:1
+0.1 0 0 0 0 EXPECT:global:dbattack:eq:1
+0.3 0 0 0 0 GOTO:Ebonheart,_Grand_Council_Chambers
+3 0 0 0
+0.3 0 0 0 0 TALK:Duke's_Guard
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:13613:-100424:1200:0
+3 0 0 0
+0.3 0 0 0 0 TALK:apelles_matius
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Dark_Brotherhood
+1 0 0 0
+0.3 0 0 0 0 TOPIC:the_mainland
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Asciene_Rane
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Ebonheart,_Grand_Council_Chambers
+3 0 0 0
+0.3 0 0 0 0 TALK:asciene_rane
+1 0 0 0
+0.3 0 0 0 0 TOPIC:transport_to_Mournhold
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:60
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace:_Reception_Area

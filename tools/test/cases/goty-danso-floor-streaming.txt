@@ -1,0 +1,15 @@
+# start: Seyda Neen
+0.3 0 0 0 0 LOAD:uber-main-quest-b4
+0.3 0 0 0 0 GOTO:Omani_Manor
+120 0 0 0 0 DOORTO:outside
+5 0 0 0
+120 0 0 0 0 FLYTO:@34636,-93316,2134
+0.3 0 0 0 0 EXPECT:cell:Vivec,_St._Olms
+0.3 0 0 0 0 EXPECT:refhealth:danso_indules:gt:0
+0.3 0 0 0 0 EXPECT:refz:danso_indules:ge:1000
+0.3 0 0 0 0 EXPECT:refz:danso_indules:le:1100
+# Load the neighboring support and check ordinary ground contact resumes.
+0.3 0 0 0 0 GOTO:Vivec,_Temple
+4 0 0 0
+0.3 0 0 0 0 EXPECT:refabove:danso_indules:ge:-8
+0.3 0 0 0 0 EXPECT:refabove:danso_indules:le:8

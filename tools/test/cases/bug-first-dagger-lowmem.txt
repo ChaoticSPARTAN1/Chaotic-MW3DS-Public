@@ -1,0 +1,8 @@
+# start: Seyda Neen, Census and Excise Office
+# Keep world allocations near the graphics memory limit, then draw the starter dagger.
+0.3 0 0 0 0 GOD
+1.0 0 0 0 0 MEMHOLD:32000
+0.3 0 0 0 0 EQUIP:iron_dagger
+0.2 0 0 0 0 X
+1.2 0 0 0 0 EXPECT:weapondrawn:eq:1+EXPECT:vmmeshes:gt:12+EXPECT:untextured:eq:0+SHOT
+0.3 0 0 0 0 MEMHOLD:0

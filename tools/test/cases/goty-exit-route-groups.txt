@@ -1,0 +1,21 @@
+# start: Balmora
+# Two outdoor destinations in Storage Home share the Exit Guide touch list.
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 GOTO:Balmora,_Storage_Home
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:exitroutes:eq:2
+0.3 0 0 0 0 EXPECT:exitgroups:eq:2
+0.3 0 0 0 0 TAP:240:183
+0.3 0 0 0 0 EXPECT:screen:exits
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:80:67
+0.3 0 0 0 0 EXPECT:exitselected:eq:1
+0.3 0 0 0 0 TAP:240:183
+0.3 0 0 0 0 EXPECT:screen:exits
+0.3 0 0 0 0 TAP:160:222
+0.3 0 0 0 0 EXPECT:exitselected:eq:0
+0.7 0 0 0 0 MSG
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:exitlong:eq:1
+0.3 0 0 0 0 TAP:260:222
+0.3 0 0 0 0 EXPECT:screen:none

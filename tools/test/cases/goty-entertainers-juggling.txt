@@ -1,0 +1,31 @@
+# start: Balmora, Eight Plates
+# Entertainers: each egg and bowl quantity opens its authored juggling branch.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SETITEM:gold_001:0
+0.3 0 0 0 0 BOOST:200
+0.3 0 0 0 0 KNOW:entertain%the%patrons
+0.3 0 0 0 0 GIVE:food_kwama_egg_01:3
+0.3 0 0 0 0 TALK:dulnea_ralaal
+0.3 0 0 0 0 TOPIC:entertain%the%patrons
+0.3 0 0 0 0 CHOICE:5
+0.3 0 0 0 0 EXPECT:item:gold_001:eq:10
+0.3 0 0 0 0 B
+0.3 0 0 0 0 ADVANCE:24
+1 0 0 0 0 MSG
+0.3 0 0 0 0 ADVANCE:24
+1 0 0 0 0 MSG
+0.3 0 0 0 0 GIVE:food_kwama_egg_02:4
+0.3 0 0 0 0 TALK:dulnea_ralaal
+0.3 0 0 0 0 TOPIC:entertain%the%patrons
+0.3 0 0 0 0 CHOICE:6
+0.3 0 0 0 0 EXPECT:item:gold_001:eq:60
+0.3 0 0 0 0 B
+0.3 0 0 0 0 ADVANCE:24
+1 0 0 0 0 MSG
+0.3 0 0 0 0 ADVANCE:24
+1 0 0 0 0 MSG
+0.3 0 0 0 0 GIVE:misc_de_bowl_orange_green_01:5
+0.3 0 0 0 0 TALK:dulnea_ralaal
+0.3 0 0 0 0 TOPIC:entertain%the%patrons
+0.3 0 0 0 0 CHOICE:7
+0.3 0 0 0 0 EXPECT:item:gold_001:eq:160

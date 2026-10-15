@@ -1,0 +1,35 @@
+# start: Balmora
+# Continue the same Bloodmoon character; reclaim the First Trees' seeds and plant them.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-earth-done
+3 0 0 0
+0.3 0 0 0 0 GOD:2
+0.1 0 0 0 0 EXPECT:journal:BM_Earth:ge:100
+0.1 0 0 0 0 EXPECT:global:stones:eq:2
+0.3 0 0 0 0 TP:-178382:173720:1550:0
+3 0 0 0
+60 0 0 0 0 ACTIVATE:Act_BM_stone_tree_01
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trees:ge:10
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 TP:-171650:175488:950:0
+3 0 0 0
+120 0 0 0 0 KILL:BM_riekling_st_UNIQUE
+120 0 0 0 0 LOOT:BM_riekling_st_UNIQUE:BM_Seeds_UNIQUE
+0.1 0 0 0 0 EXPECT:item:BM_Seeds_UNIQUE:ge:1
+0.1 0 0 0 0 EXPECT:journal:BM_Trees:ge:30
+10 0 0 0 0
+0.3 0 0 0 0 TP:-179910:174100:1450:0
+3 0 0 0
+0.3 0 0 0 0 MSG
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trees:ge:40
+0.1 0 0 0 0 EXPECT:item:BM_Seeds_UNIQUE:eq:0
+0.3 0 0 0 0 TP:-178382:173720:1550:0
+3 0 0 0
+60 0 0 0 0 ACTIVATE:Act_BM_stone_tree_01
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trees:ge:100
+0.1 0 0 0 0 EXPECT:global:stones:eq:3
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 SAVE:bloodmoon-trees-done

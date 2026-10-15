@@ -1,0 +1,473 @@
+# start: Balmora
+# Connected Tribunal entry through Helseth's champion duel on one save. Starting character is test-boosted; distant cells use GOTO.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 LEVEL:30
+0.1 0 0 0 0 EXPECT:global:museumdonations:eq:0
+0.1 0 0 0 0 EXPECT:global:mournweather:eq:0
+0.1 0 0 0 0 EXPECT:scriptlocal:marktrstartscript,doonce:eq:1
+0.1 0 0 0 0 EXPECT:scriptlocal:dbattackscript,attackonce:eq:0
+30 0 0 0 0 SLEEPUNTIL:6
+3 0 0 0
+0.1 0 0 0 0 EXPECT:scriptlocal:dbattackscript,attackonce:ge:1
+0.1 0 0 0 0 EXPECT:global:dbattack:eq:1
+0.3 0 0 0 0 GOTO:Ebonheart,_Grand_Council_Chambers
+3 0 0 0
+0.3 0 0 0 0 TALK:Duke's_Guard
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:13613:-100424:1200:0
+3 0 0 0
+0.3 0 0 0 0 TALK:apelles_matius
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Dark_Brotherhood
+1 0 0 0
+0.3 0 0 0 0 TOPIC:the_mainland
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Asciene_Rane
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Ebonheart,_Grand_Council_Chambers
+3 0 0 0
+0.3 0 0 0 0 TALK:asciene_rane
+1 0 0 0
+0.3 0 0 0 0 TOPIC:transport_to_Mournhold
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:60
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace:_Reception_Area
+0.3 0 0 0 0 SAVE:tribunal-entry-goblins
+0.5 0 0 0 0 LOAD:tribunal-entry-goblins
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+3 0 0 0 0 MSG
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:60
+0.3 0 0 0 0 GIVE:daedric_longsword
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 KNOW:new_recruits
+0.3 0 0 0 0 TALK:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.3 0 0 0 0 TOPIC:new_recruits
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:10
+0.3 0 0 0 0 TOPIC:goblin_army
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Tears_of_Amun-Shae
+3 0 0 0
+120 0 0 0 0 KILL:durzog_war
+1 0 0 0
+# Keep the reachable combat position: the old test teleport overlapped a column.
+120 0 0 0 0 KILL:goblin_warchief1
+1 0 0 0
+120 0 0 0 0 KILL:goblin_warchief2
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:50
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Teran_Hall,_East_Bldg
+3 0 0 0
+120 0 0 0 0 KILL:armion
+1 0 0 0
+120 0 0 0 0 KILL:yarnar
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+3 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:goblin_army
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:100
+0.1 0 0 0 0 EXPECT:item:gold_001:ge:15000
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Office_of_the_Lord_Archcanon
+3 0 0 0
+0.3 0 0 0 0 TALK:gavas_drin
+1 0 0 0
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:20
+0.3 0 0 0 0 TOPIC:shrine_has_been_corrupted
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Shrine_of_the_Dead
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:30
+0.3 0 0 0 0 TOPIC:must_be_cleansed
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:40
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:urvel_dulni
+1 0 0 0
+0.3 0 0 0 0 TOPIC:travel_together
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Temple_Gardens
+3 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold:_Temple_Shrine
+3 0 0 0
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+120 0 0 0 0 KILL:lich_profane_unique
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:50
+0.3 0 0 0 0 ESCORT:urvel_dulni
+# Lead Urvel to the authored lower approach (PGRD point 61). His script's
+# approach local proves the ritual greeting was triggered, whether it opened
+# during combat or while walking here.
+120 0 0 0 0 WALKTO:@1900,-2146,-173
+30 0 0 0 0 UNTIL:reflocal:urvel_dulni,approach:ge:1
+0.1 0 0 0 0 EXPECT:reflocal:urvel_dulni,approach:ge:1
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+120 0 0 0 0 UNTIL:journal:TR_ShrineDead:ge:60
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:60
+0.3 0 0 0 0 ESCORT:-
+120 0 0 0 0 WALKTO:urvel_dulni
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Office_of_the_Lord_Archcanon
+3 0 0 0
+0.1 0 0 0 0 EXPECT:refdist:urvel_dulni:lt:800
+0.3 0 0 0 0 TALK:gavas_drin
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Shrine_of_the_Dead
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:100
+0.1 0 0 0 0 EXPECT:item:ebony%spear_blessed_unique:ge:1
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+3 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Barilzar's_Mazed_Band
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Abandoned_Crypt
+3 0 0 0
+# The representative entry is above the crypt. Use its real trapdoor down.
+120 0 0 0 0 DOORTO:Old_Mournhold:_Abandoned_Crypt
+3 0 0 0
+120 0 0 0 0 KILL:lich_barilzar
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+120 0 0 0 0 LOOT:lich_barilzar:mazed_band
+1 0 0 0
+0.1 0 0 0 0 EXPECT:item:mazed_band:ge:1
+0.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:70
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Office_of_the_Lord_Archcanon
+3 0 0 0
+0.3 0 0 0 0 TALK:gavas_drin
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Barilzar's_Mazed_Band
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:90
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+3 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Barilzar's_Mazed_Band
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:100
+0.1 0 0 0 0 EXPECT:item:mazed_band:eq:0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+30 0 0 0 0 SLEEPUNTIL:6
+3 0 0 0
+0.1 0 0 0 0 EXPECT:global:fabattack:eq:1
+0.3 0 0 0 0 GOTO:Mournhold,_Plaza_Brindisi_Dorom
+3 0 0 0
+0.1 0 0 0 0 EXPECT:global:mournholdattack:eq:1
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+0.1 0 0 0 0 EXPECT:journal:TR_MHAttack:ge:30
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+3 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MHAttack:ge:115
+0.3 0 0 0 0 TOPIC:investigate_the_disturbance
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+# Follow the quest entrance from the plaza to the upper observation ledge.
+# A generic Hall entry uses its lower dungeon door, over 1100 units below it.
+0.3 0 0 0 0 GOTO:Mournhold,_Plaza_Brindisi_Dorom
+3 0 0 0
+120 0 0 0 0 DOORTO:Bamz-Amschend,_Hearthfire_Hall
+3 0 0 0
+120 0 0 0 0 WALKTO:@3688,3788,13446
+0.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:50
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+3 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:investigate_the_disturbance
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:105
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+3 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:task
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:10
+0.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:20
+0.3 0 0 0 0 TOPIC:found_dead
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Great_Bazaar
+3 0 0 0
+0.3 0 0 0 0 TALK:meralyn_othan
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Sevil
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:40
+0.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:50
+0.3 0 0 0 0 TOPIC:beliefs
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+0.3 0 0 0 0 TALK:eno_romari
+1 0 0 0
+0.3 0 0 0 0 TOPIC:End_of_Times
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:55
+0.3 0 0 0 0 TOPIC:the_Cleansing
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:60
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+3 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:beliefs
+1 0 0 0
+0.3 0 0 0 0 TOPIC:lesson_in_power
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:70
+0.3 0 0 0 0 TOPIC:Karstangz-Bcharn
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Ashstorms_in_Mournhold
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:80
+0.1 0 0 0 0 EXPECT:item:misc_dwrv_weather:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Bamz-Amschend,_Skybreak_Gallery
+3 0 0 0
+0.3 0 0 0 0 TPIN:4222:3533:12392:0
+1 0 0 0
+120 0 0 0 0 ACTIVATE:act_dwe_powerbox00
+1 0 0 0
+0.3 0 0 0 0 A
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:90
+0.1 0 0 0 0 EXPECT:item:misc_dwrv_weather:eq:0
+0.1 0 0 0 0 EXPECT:reflocal:act_dwe_powerbox00,poweron:eq:1
+0.3 0 0 0 0 TPIN:4264:3800:12320:0
+1 0 0 0
+120 0 0 0 0 ACTIVATE:act_dwe_lever_a
+3 0 0 0
+0.1 0 0 0 0 EXPECT:reflocal:act_dwe_lever_a,state:eq:1
+0.1 0 0 0 0 EXPECT:reflocal:act_dwe_weather00,cranka:eq:1
+0.1 0 0 0 0 EXPECT:global:mournweather:eq:7
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:95
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+3 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Karstangz-Bcharn
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_ShowPower:ge:100
+0.3 0 0 0 0 KNOW:missing_Hand
+0.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+# Lich damage to Strength persists after combat. Restore it before the Hand's
+# armor and the later champion duel; boosting base stats does not cure damage.
+0.3 0 0 0 0 SPELL:restore%strength
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 CAST:restore%strength
+32 0 0 0
+0.1 0 0 0 0 EXPECT:attr:strength:eq:100
+0.3 0 0 0 0 GIVE:daedric_warhammer
+0.3 0 0 0 0 EQUIP:daedric_warhammer
+0.3 0 0 0 0 SETFATIGUE:1
+0.3 0 0 0 0 TALK:salas_valor
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:10
+120 0 0 0 0 KILL:salas_valor
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:90
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+3 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:100
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:you_are_the_one
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:10
+0.3 0 0 0 0 KNOW:twin_blades
+0.3 0 0 0 0 TOPIC:twin_blades
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:15
+0.3 0 0 0 0 TOPIC:Trueflame
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:20
+0.1 0 0 0 0 EXPECT:item:bladepiece_02:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+3 0 0 0
+0.3 0 0 0 0 TALK:king_hlaalu_helseth
+1 0 0 0
+0.3 0 0 0 0 KNOW:Karrod
+0.3 0 0 0 0 TOPIC:Karrod
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:10
+0.3 0 0 0 0 KNOW:fight_my_champion
+0.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_The_Winged_Guar
+3 0 0 0
+0.3 0 0 0 0 TALK:ra'tesh
+1 0 0 0
+0.3 0 0 0 0 KNOW:losing_a_new_customer
+0.3 0 0 0 0 TOPIC:losing_a_new_customer
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:40
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:50
+0.1 0 0 0 0 EXPECT:global:karrodbribe:eq:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+30 0 0 0 0 SLEEPUNTIL:6
+3 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+3 0 0 0
+0.3 0 0 0 0 TALK:king_hlaalu_helseth
+1 0 0 0
+0.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:70
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TPIN:300:0:-101:0
+0.3 0 0 0 0 BOOST:200
+8 0 0 0
+120 0 0 0 0 STRIKE:karrod:90
+60 0 0 0 0 UNTIL:global:karrodbeaten:ge:1
+0.1 0 0 0 0 EXPECT:global:karrodbeaten:ge:1
+0.3 0 0 0 0 TALK:king_hlaalu_helseth
+1 0 0 0
+0.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:80
+0.3 0 0 0 0 KNOW:learn_more_about_the_attacks
+0.3 0 0 0 0 TOPIC:learn_more_about_the_attacks
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:100
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:karrod
+1 0 0 0
+0.3 0 0 0 0 TOPIC:pieces_of_the_blade
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:35
+0.1 0 0 0 0 EXPECT:item:bladepiece_01:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SAVE:tribunal-champion

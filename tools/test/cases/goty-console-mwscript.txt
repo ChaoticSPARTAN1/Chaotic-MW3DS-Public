@@ -1,0 +1,37 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->SetStrength%90
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:attr:strength:eq:90
+0.3 0 0 0 0 TYPE:player->SetLongBlade%70
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:skill:longblade:eq:70
+0.3 0 0 0 0 TYPE:player->SetLevel%12
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:level:eq:12
+0.3 0 0 0 0 TYPE:misc_com_broom_01->Disable
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:refenabled:misc_com_broom_01:eq:0
+0.3 0 0 0 0 TYPE:misc_com_broom_01->Enable
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:refenabled:misc_com_broom_01:eq:1
+# Both brooms in this cell share an ID. Keep addressing the same disabled instance.
+0.3 0 0 0 0 TYPE:misc_com_broom_01->Disable
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:refenabled:misc_com_broom_01:eq:0
+0.3 0 0 0 0 SAVE:console-disabled-reference
+0.3 0 0 0 0 LOAD:console-disabled-reference
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:misc_com_broom_01->GetDisabled
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getdisabled
+0.3 0 0 0 0 TYPE:misc_com_broom_01->Enable
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:refenabled:misc_com_broom_01:eq:1
+0.3 0 0 0 0 TYPE:player->GetPos%x
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:ori%misc_com_broom_01
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:help%3
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 SHOT

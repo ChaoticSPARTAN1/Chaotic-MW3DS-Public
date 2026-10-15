@@ -1,0 +1,17 @@
+# start: Balmora
+# Return the spirit bear's heart to Wind-Eye after the Ristaag.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-ristaag-heart
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:80
+0.1 0 0 0 0 EXPECT:item:BM_bearheart_UNIQUE:ge:1
+0.3 0 0 0 0 GOTO:Skaal_Village,_Shaman's_Hut
+3 0 0 0
+0.3 0 0 0 0 TALK:korst_wind-eye
+1 0 0 0
+0.3 0 0 0 0 KNOW:Ristaag
+0.3 0 0 0 0 TOPIC:Ristaag
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:100
+0.1 0 0 0 0 EXPECT:item:BM_bearheart_UNIQUE:eq:0
+0.3 0 0 0 0 SAVE:bloodmoon-ristaag-done

@@ -1,0 +1,21 @@
+# start: Balmora
+# Fork the connected Hunt checkpoint and enter the glacier in werewolf form.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-hunt-before-sleep
+3 0 0 0
+0.3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:15
+0.3 0 0 0 0 EXPECT:journal:BM_WildHunt:lt:20
+0.3 0 0 0 0 GOTO:Raven_Rock
+3 0 0 0 0 EXPECT:cell:Raven_Rock
+0.3 0 0 0 0 SLEEP:8:2
+0.3 0 0 0 0 WEREWOLF:1
+0.3 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:1
+20 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:cell:Solstheim,_Mortrag_Glacier:_Entry
+0.3 0 0 0 0 EXPECT:journal:BM_WildHunt:lt:20
+90 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:30
+0.3 0 0 0 0 SAVE:bloodmoon-hunt-werewolf-entry
+0.5 0 0 0 0 LOAD:bloodmoon-hunt-werewolf-entry
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:30
+0.3 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:1

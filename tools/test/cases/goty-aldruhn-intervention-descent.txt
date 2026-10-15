@@ -1,0 +1,20 @@
+# start: Seyda Neen
+0.3 0 0 0 0 LOAD:uber-main-quest-b6
+0.3 0 0 0 0 GOTO:Tel_Mora,_Upper_Tower
+0.5 0 0 0
+0.3 0 0 0 0 LEGIT
+# Baladas (Gnisis): Almsivi Intervention (Ald-ruhn), the Mages Guild guide to Gnisis, the locked summoning-room door
+120 0 0 0 0 DOORTO:outside
+5 0 0 0
+0.3 0 0 0 0 CAST:item:sc_almsiviintervention
+10 0 0 0 0 UNTIL:cell:Ald-ruhn
+0.5 0 0 0
+120 0 0 0 0 WALKTO:@-17550,54770,2775
+0.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+120 0 0 0 0 ACTIVATE:navam_veran
+1.5 0 0 0
+0.3 0 0 0 0 TRAVEL:navam_veran:Gnisis
+10 0 0 0 0 UNTIL:cell:Gnisis
+0.5 0 0 0
+0.1 0 0 0 0 EXPECT:cell:Gnisis

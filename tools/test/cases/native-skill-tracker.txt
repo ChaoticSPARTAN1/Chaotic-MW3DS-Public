@@ -1,0 +1,14 @@
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 SCREEN:stats
+0.3 0 0 0 0 EXPECT:skilltrackready:eq:1
+0.3 0 0 0 0 EXPECT:statstracker:eq:0
+0.3 0 0 0 0 TAP:240:222
+0.3 0 0 0 0 EXPECT:statstracker:eq:1
+0.3 0 0 0 0 SAVE:native-skill-tracker
+0.3 0 0 0 0 LOAD:native-skill-tracker
+0.3 0 0 0 0 EXPECT:skilltrackready:eq:1
+0.3 0 0 0 0 SCREEN:stats
+0.3 0 0 0 0 EXPECT:statstracker:eq:0
+0.3 0 0 0 0 TAP:240:222
+0.3 0 0 0 0 EXPECT:statstracker:eq:1

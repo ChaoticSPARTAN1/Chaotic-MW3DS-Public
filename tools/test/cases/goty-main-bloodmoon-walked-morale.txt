@@ -1,0 +1,180 @@
+# start: Balmora
+# Continue the actual CIA morale opening; no new boosts or levels.
+# Buy the guard a drink using normal transport; investigate the desk and report.
+# Khuul rises use normal jumps; Carius tower follows the spiral stairs.
+.3 0 0 0 0 LOAD:bloodmoon-walked-morale-start
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_General_Quarters$
+180 0 0 0 0 DOORTO:Fort_Frostmoth$
+240 0 0 0 0 ACTIVATE:basks_in_the_sun
+1 0 0 0
+.3 0 0 0 0 SNAP:gold
+.3 0 0 0 0 TRAVEL:basks_in_the_sun:Khuul
+.1 0 0 0 0 EXPECT:cell:Khuul$
+.1 0 0 0 0 EXPECT:gold:lt:@
+120 0 0 0 0 WALKTO:@-68736,140416,8
+120 0 0 0 0 WALKTO:@-67584,138880,208
+45 0 0 0 0 HOPTO:@-67072,138368,336
+.1 0 0 0 0 EXPECT:playerz:ge:300
+120 0 0 0 0 WALKTO:@-66048,137344,640
+45 0 0 0 0 HOPTO:@-65792,136320,760
+.1 0 0 0 0 EXPECT:playerz:ge:700
+120 0 0 0 0 WALKTO:@-65792,135808,952
+300 0 0 0 0 ACTIVATE:seldus_nerendus
+1 0 0 0
+.3 0 0 0 0 TRAVEL:seldus_nerendus:Ald-ruhn
+.1 0 0 0 0 EXPECT:cell:Ald-ruhn$
+240 0 0 0 0 DOORTO:Ald-ruhn,_Ald_Skar_Inn$
+.1 0 0 0 0 EXPECT:cell:Ald-ruhn,_Ald_Skar_Inn$
+120 0 0 0 0 ACTIVATE:boderi_farano
+1 0 0 0
+.3 0 0 0 0 SNAP:gold
+.3 0 0 0 0 BUY:boderi_farano:Potion_Cyro_Whiskey_01
+.1 0 0 0 0 EXPECT:count:potion_cyro_whiskey_01:eq:1
+.1 0 0 0 0 EXPECT:gold:lt:@
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Ald-ruhn$
+240 0 0 0 0 ACTIVATE:navam_veran
+1 0 0 0
+.3 0 0 0 0 TRAVEL:navam_veran:Khuul
+.1 0 0 0 0 EXPECT:cell:Khuul$
+240 0 0 0 0 ACTIVATE:s'virr
+1 0 0 0
+.3 0 0 0 0 TRAVEL:s'virr:Fort_Frostmoth
+.1 0 0 0 0 EXPECT:cell:Fort_Frostmoth$
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_General_Quarters$
+120 0 0 0 0 ACTIVATE:BM_Imperial_Guard
+1 0 0 0
+.3 0 0 0 0 TOPIC:booze
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:7
+1 0 0 0
+.1 0 0 0 0 EXPECT:count:potion_cyro_whiskey_01:eq:0
+.1 0 0 0 0 EXPECT:journal:BM_Morale:ge:30
+.3 0 0 0 0 TOPIC:dry_fort
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Morale:ge:40
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+90 0 0 0 0 WALKTO:@-1977,483,-128
+90 0 0 0 0 WALKTO:@-1793,564,-59
+90 0 0 0 0 WALKTO:@-1787,719,7
+90 0 0 0 0 WALKTO:@-1972,795,86
+90 0 0 0 0 WALKTO:@-2082,656,140
+90 0 0 0 0 WALKTO:@-1967,481,128
+90 0 0 0 0 WALKTO:@-1773,581,213
+90 0 0 0 0 WALKTO:@-1785,737,260
+90 0 0 0 0 WALKTO:@-1969,795,337
+90 0 0 0 0 WALKTO:@-2079,669,392
+90 0 0 0 0 WALKTO:@-1984,475,384
+90 0 0 0 0 WALKTO:@-1762,591,477
+90 0 0 0 0 WALKTO:@-1787,735,520
+90 0 0 0 0 WALKTO:@-1961,791,592
+90 0 0 0 0 WALKTO:@-2076,678,646
+90 0 0 0 0 WALKTO:@-1989,477,640
+.1 0 0 0 0 EXPECT:playerz:ge:600
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_Carius'_Chambers$
+120 0 0 0 0 ACTIVATE:falx_carius
+1 0 0 0
+.3 0 0 0 0 TOPIC:morale_has_been_low
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Morale:ge:50
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_General_Quarters$
+120 0 0 0 0 ACTIVATE:BM_Imperial_Guard
+1 0 0 0
+.3 0 0 0 0 TOPIC:Antonius_Nuncius
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Morale:ge:60
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-morale-priest-lead
+
+180 0 0 0 0 DOORTO:Fort_Frostmoth$
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_Imperial_Cult_Shrine$
+.1 0 0 0 0 EXPECT:cell:Fort_Frostmoth,_Imperial_Cult_Shrine$
+120 0 0 0 0 ACTIVATE:antonius_nuncius
+1 0 0 0
+.3 0 0 0 0 TOPIC:Antonius_Nuncius
+1 0 0 0
+.3 0 0 0 0 TOPIC:dry_fort
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+.3 0 0 0 0 TOPIC:shipments_stopped_arriving
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Morale:ge:70
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Fort_Frostmoth$
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_Armory$
+.1 0 0 0 0 EXPECT:cell:Fort_Frostmoth,_Armory$
+180 0 0 0 0 WALKTO:de_p_desk_nuncius
+.3 0 0 0 0 USELOCKPICK:de_p_desk_nuncius:pick_grandmaster
+.1 0 0 0 0 EXPECT:reflock:de_p_desk_nuncius:le:0
+120 0 0 0 0 ACTIVATE:de_p_desk_nuncius
+.1 0 0 0 0 EXPECT:global:FoundBooze:eq:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+120 0 0 0 0 WALKTO:@-318,7,-124
+.1 0 0 0 0 EXPECT:playerz:le:0
+180 0 0 0 0 DOORTO:Fort_Frostmoth$
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_Imperial_Cult_Shrine$
+120 0 0 0 0 ACTIVATE:antonius_nuncius
+1 0 0 0
+.3 0 0 0 0 TOPIC:shipments_stopped_arriving
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Morale:ge:90
+.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Morale:ge:95
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Fort_Frostmoth$
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_General_Quarters$
+120 0 0 0 0 ACTIVATE:BM_Imperial_Guard
+1 0 0 0
+90 0 0 0 0 WALKTO:@-1977,483,-128
+90 0 0 0 0 WALKTO:@-1793,564,-59
+90 0 0 0 0 WALKTO:@-1787,719,7
+90 0 0 0 0 WALKTO:@-1972,795,86
+90 0 0 0 0 WALKTO:@-2082,656,140
+90 0 0 0 0 WALKTO:@-1967,481,128
+90 0 0 0 0 WALKTO:@-1773,581,213
+90 0 0 0 0 WALKTO:@-1785,737,260
+90 0 0 0 0 WALKTO:@-1969,795,337
+90 0 0 0 0 WALKTO:@-2079,669,392
+90 0 0 0 0 WALKTO:@-1984,475,384
+90 0 0 0 0 WALKTO:@-1762,591,477
+90 0 0 0 0 WALKTO:@-1787,735,520
+90 0 0 0 0 WALKTO:@-1961,791,592
+90 0 0 0 0 WALKTO:@-2076,678,646
+90 0 0 0 0 WALKTO:@-1989,477,640
+.1 0 0 0 0 EXPECT:playerz:ge:600
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_Carius'_Chambers$
+.1 0 0 0 0 EXPECT:bounty:eq:0
+120 0 0 0 0 ACTIVATE:falx_carius
+1 0 0 0
+.3 0 0 0 0 SNAP:count:p_cure_common_s
+.3 0 0 0 0 TOPIC:morale_has_been_low
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Morale:ge:100
+.1 0 0 0 0 EXPECT:count:p_cure_common_s:eq:@3
+.1 0 0 0 0 EXPECT:count:silver%sparkblade:ge:1
+.3 0 0 0 0 TOPIC:Fort_business
+1 0 0 0
+.3 0 0 0 0 TOPIC:weapons_being_smuggled
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Smugglers:ge:10
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:bloodmoon-walked-morale-end

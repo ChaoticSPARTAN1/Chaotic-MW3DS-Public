@@ -1,0 +1,12 @@
+# The revised Thirsk history is given to a player who became chieftain.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 JOURNAL:BM_Trial:100
+0.3 0 0 0 0 JOURNAL:BM_MeadHall:100
+0.3 0 0 0 0 TP:-154983:190000:1900:180
+2 0 0 0 0 EXPECT:cell:Thirsk
+0.3 0 0 0 0 GOTO:Solstheim,_Thirsk
+8 0 0 0 0 TALK:bereditte_jastal
+1 0 0 0 0 EXPECT:talking
+1 0 0 0 0 EXPECT:journal:BM_MeadHall_a:ge:10
+1 0 0 0 0 EXPECT:item:bk_ThirskHistory_revised_m:ge:1

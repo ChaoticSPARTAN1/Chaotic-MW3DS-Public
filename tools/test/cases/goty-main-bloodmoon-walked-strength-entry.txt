@@ -1,0 +1,26 @@
+# start: Balmora
+# Swim through the actual ice opening to the submerged Fjalding cave door.
+.3 0 0 0 0 LOAD:bloodmoon-walked-strength-shore
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+90 0 0 0 0 WALKTO:@-159000,195000,-76
+90 0 0 0 0 WALKTO:@-160000,194500,3
+90 0 0 0 0 WALKTO:@-161000,194000,3
+90 0 0 0 0 WALKTO:@-161800,193800,3
+90 0 0 0 0 WALKTO:@-162600,193800,3
+90 0 0 0 0 WALKTO:@-163200,193200,3
+90 0 0 0 0 WALKTO:@-163400,192900,-100:dive
+90 0 0 0 0 WALKTO:@-163400,192700,-500:dive
+90 0 0 0 0 WALKTO:@-163300,193000,-900:dive
+90 0 0 0 0 WALKTO:@-163450,193050,-1100:dive
+90 0 0 0 0 WALKTO:@-163550,193400,-1040:dive
+90 0 0 0 0 WALKTO:@-163350,193350,-1040:dive
+180 0 0 0 0 DOORTO:Solstheim,_Caves_of_Fjalding$
+.1 0 0 0 0 EXPECT:cell:Solstheim,_Caves_of_Fjalding$
+.1 0 0 0 0 EXPECT:journal:BM_Draugr:eq:50
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-strength-cave-entry

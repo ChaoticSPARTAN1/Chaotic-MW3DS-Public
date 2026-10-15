@@ -1,0 +1,43 @@
+# start: Balmora
+# Focused diagnosis from the actual ARM pre-wave checkpoint; not a full Ristaag gate.
+.3 0 0 0 0 LOAD:ristaag-wolves-ground-loot-source+GOD:2
+2 0 0 0 0 MSG
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+# bloodmoon-walked-ristaag-wolves
+.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:60
+0.3 0 0 0 0 ESCORT:rolf%long-tooth
+90 0 0 0 0 WALKTO:@-172180,193100,450
+90 0 0 0 0 WALKTO:@-172270,192750,480
+90 0 0 0 0 WALKTO:@-172360,192400,550
+90 0 0 0 0 WALKTO:@-172420,192200,600
+90 0 0 0 0 WALKTO:@-172485,192000,650
+90 0 0 0 0 WALKTO:@-172550,191800,710
+90 0 0 0 0 WALKTO:@-172620,191600,770
+90 0 0 0 0 WALKTO:@-172690,191400,820
+90 0 0 0 0 WALKTO:@-172770,191200,880
+90 0 0 0 0 WALKTO:@-172855,191164,902
+180 0 0 0 0 UNTIL:reflocal:active_bm_tracker1,state:ge:80
+0.1 0 0 0 0 EXPECT:reflocal:active_bm_tracker1,state:ge:80
+
+180 0 0 0 0 KILL:werewolf_bearhunt
+180 0 0 0 0 KILL:werewolf_bearhunt
+180 0 0 0 0 KILL:werewolf_bearhunt
+30 0 0 0 0 UNTIL:journal:BM_BearHunt1:ge:70
+.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:70
+180 0 0 0 0 KILL:BM_bear_SPR_UNIQUE
+# Approach from the open west side; the north side can aim into holly foliage.
+90 0 0 0 0 WALKTO:@-172112,189600,720
+90 0 0 0 0 WALKTO:@-172112,189520,720
+120 0 0 0 0 LOOT:BM_bear_SPR_UNIQUE:BM_bearheart_UNIQUE
+.3 0 0 0 0 B
+180 0 0 0 0 WALKTO:rolf_long-tooth
+30 0 0 0 0 UNTIL:journal:BM_BearHunt1:ge:80
+.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:80
+.1 0 0 0 0 EXPECT:item:BM_bearheart_UNIQUE:ge:1
+.1 0 0 0 0 EXPECT:refhealth:rolf_long-tooth:gt:0
+.3 0 0 0 0 ESCORT:off
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:ristaag-ground-loot-end

@@ -1,0 +1,90 @@
+# start: Mournhold Temple: Reception Area
+# Repair Ignatius's robots, trigger their arena fight, and open the subsequent runaway-bots quest.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 GIVE:ingred_scrap_metal_01:10
+0.3 0 0 0 0 GIVE:misc_dwrv_gear00:3
+0.3 0 0 0 0 GOTO:Mournhold,_Ignatius_Flaccus'_House
+3 0 0 0
+0.3 0 0 0 0 TALK:ignatius_flaccus
+1 0 0 0
+0.3 0 0 0 0 KNOW:repair_my_bots
+0.3 0 0 0 0 TOPIC:repair_my_bots
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BattleBots1:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TALK:ignatius_flaccus
+1 0 0 0
+0.3 0 0 0 0 TOPIC:repair_my_bots
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BattleBots1:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TALK:ignatius_flaccus
+1 0 0 0
+0.3 0 0 0 0 TOPIC:repair_my_bots
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:5
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BattleBots1:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Great_Bazaar
+2 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Ignatius_Flaccus'_House
+3 0 0 0
+0.1 0 0 0 0 EXPECT:reflocal:ignatius_flaccus,botfix:ge:1
+0.3 0 0 0 0 TALK:ignatius_flaccus
+1 0 0 0
+0.3 0 0 0 0 KNOW:friendly_wager
+0.3 0 0 0 0 TOPIC:friendly_wager
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.1 0 0 0 0 EXPECT:journal:MS_BattleBots1:ge:90
+600 0 0 0 0 UNTIL:reflocal:ignatius_flaccus,botdead:ge:1
+0.1 0 0 0 0 EXPECT:reflocal:ignatius_flaccus,botdead:ge:1
+0.3 0 0 0 0 TALK:ignatius_flaccus
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BattleBots1:ge:90
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+0.3 0 0 0 0 TALK:venasa_sarano
+1 0 0 0
+0.3 0 0 0 0 KNOW:Robot_Arena
+0.3 0 0 0 0 TOPIC:Robot_Arena
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BattleBots2:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Ignatius_Flaccus'_House
+3 0 0 0
+0.3 0 0 0 0 TALK:ignatius_flaccus2
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BattleBots2:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+120 0 0 0 0 KILL:centurion_spider_bbot3
+120 0 0 0 0 KILL:centurion_steam_bbot4
+120 0 0 0 0 KILL:centurion_steam_bbot2
+120 0 0 0 0 KILL:centurion_sphere_bbot1
+120 0 0 0 0 KILL:centurion_sphere_bbot5
+120 0 0 0 0 KILL:centurion_sphere_bbot6
+120 0 0 0 0 KILL:centurion_spider_bbot7
+120 0 0 0 0 KILL:centurion_steam_bbot8
+10 0 0 0 0 UNTIL:reflocal:ignatius_flaccus2,disabledbots:ge:1
+0.1 0 0 0 0 EXPECT:reflocal:ignatius_flaccus2,disabledbots:ge:1
+0.3 0 0 0 0 TALK:ignatius_flaccus2
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BattleBots2:ge:20
+0.1 0 0 0 0 EXPECT:item:gold_001:ge:1000

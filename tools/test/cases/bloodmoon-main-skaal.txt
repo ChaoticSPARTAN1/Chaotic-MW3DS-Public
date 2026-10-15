@@ -1,0 +1,36 @@
+# start: Skaal Village, The Greathall
+# The Fort Frostmoth lead has supplied the Skaal skull and directions. Follow
+# the actual Heart-Fang and Wind-Eye dialogue into the Test of Loyalty.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 JOURNAL:BM_CariusGone:25
+0.3 0 0 0 0 GIVE:misc_Skull_Skaal
+0.3 0 0 0 0 EXPECT:cell:Skaal_Village,_The_Greathall
+30 0 0 0 0 ACTIVATE:tharsten_heart-fang
+1 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 KNOW:attack_on_the_Imperial_fort
+0.3 0 0 0 0 TOPIC:attack_on_the_Imperial_fort
+1 0 0 0 0 EXPECT:journal:BM_CariusGone:ge:100
+0.3 0 0 0 0 KNOW:your_business_here
+0.3 0 0 0 0 TOPIC:your_business_here
+1 0 0 0 0 EXPECT:journal:BM_Stones:ge:10
+1 0 0 0 0 EXPECT:item:misc_Skull_Skaal:eq:0
+0.3 0 0 0 0 KNOW:much_to_atone_for
+0.3 0 0 0 0 TOPIC:much_to_atone_for
+1 0 0 0 0 EXPECT:journal:BM_Stones:ge:20
+0.3 0 0 0 0 KNOW:restore_the_power_of_the_Skaal
+0.3 0 0 0 0 TOPIC:restore_the_power_of_the_Skaal
+1 0 0 0 0 EXPECT:journal:BM_Stones:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Skaal_Village,_Shaman's_Hut
+3 0 0 0 0 EXPECT:cell:Skaal_Village,_Shaman's_Hut
+30 0 0 0 0 ACTIVATE:korst_wind-eye
+1 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 KNOW:restore_the_power_of_the_Skaal
+0.3 0 0 0 0 TOPIC:restore_the_power_of_the_Skaal
+1 0 0 0 0 EXPECT:journal:BM_Stones:ge:40
+0.3 0 0 0 0 KNOW:Ritual_of_the_Gifts
+0.3 0 0 0 0 TOPIC:Ritual_of_the_Gifts
+1 0 0 0 0 EXPECT:journal:BM_Stones:ge:50
+1 0 0 0 0 EXPECT:item:bk_BM_StoneMap:ge:1

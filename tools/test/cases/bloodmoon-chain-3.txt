@@ -1,0 +1,550 @@
+3 0 0 0 0 MSG
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 EFFECT:11:100:99999
+1 0 0 0 0 SAVE:bloodmoon-chain
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:BM_Smugglers:100
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_General_Quarters
+8 0 0 0
+0.3 0 0 0 0 TALK:saenus_lusius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:find_the_Captain
+0.3 0 0 0 0 TOPIC:find_the_Captain
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_cariusgone
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_General_Quarters,_Upper_Level
+8 0 0 0
+0.3 0 0 0 0 TALK:gaea_artoria
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Nord_village
+0.3 0 0 0 0 TOPIC:Nord_village
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_cariusgone
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Skaal_Village,_The_Greathall
+8 0 0 0
+0.3 0 0 0 0 TALK:tharsten_heart-fang
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:attack_on_the_Imperial_fort
+0.3 0 0 0 0 TOPIC:attack_on_the_Imperial_fort
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_cariusgone
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_General_Quarters
+8 0 0 0
+0.3 0 0 0 0 TALK:saenus_lusius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:find_the_Captain
+0.3 0 0 0 0 TOPIC:find_the_Captain
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_cariusgone
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:jeleen
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Mirisa_never_returned
+0.3 0 0 0 0 TOPIC:Mirisa_never_returned
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_missionary
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-166528:201238:390:180
+8 0 0 0
+0.3 0 0 0 0 TALK:brandr
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Mirisa_never_returned
+0.3 0 0 0 0 TOPIC:Mirisa_never_returned
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_missionary
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Solstheim,_Thirsk
+8 0 0 0
+0.3 0 0 0 0 TALK:erich_the_unworthy
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Mirisa_never_returned
+0.3 0 0 0 0 TOPIC:Mirisa_never_returned
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_missionary
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Solstheim,_Thirsk
+8 0 0 0
+0.3 0 0 0 0 TALK:mirisa
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:held_prisoner
+0.3 0 0 0 0 TOPIC:held_prisoner
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_missionary
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETLOCAL:mirisa:follownow:1
+0.3 0 0 0 0 TALK:mirisa
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:travel_together
+0.3 0 0 0 0 TOPIC:travel_together
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_missionary
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assignment
+0.3 0 0 0 0 TOPIC:assignment
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOIN:east_empire_company:0
+0.3 0 0 0 0 TP:-174437:139003:683:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Gidar_Verothan
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:ready_to_go
+0.3 0 0 0 0 TOPIC:ready_to_go
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:CO_9a:90
+0.3 0 0 0 0 SETGLOBAL:colonyside:2
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Spriggans
+0.3 0 0 0 0 TOPIC:Spriggans
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOURNAL:CO_9:60
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Spriggans
+0.3 0 0 0 0 TOPIC:Spriggans
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Raven_Rock,_Bar
+8 0 0 0
+0.3 0 0 0 0 TALK:Unel_Lloran
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:grove
+0.3 0 0 0 0 TOPIC:grove
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 SETGLOBAL:colonyside:2
+0.3 0 0 0 0 JOURNAL:CO_10:110
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:hire_guards
+0.3 0 0 0 0 TOPIC:hire_guards
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_11
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 JOURNAL:CO_10:100
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:hire_guards
+0.3 0 0 0 0 TOPIC:hire_guards
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_11
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOURNAL:CO_10:10
+0.3 0 0 0 0 GOTO:Raven_Rock,_Bar
+8 0 0 0
+0.3 0 0 0 0 TALK:Afer_Flaccus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:hire_guards
+0.3 0 0 0 0 TOPIC:hire_guards
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_11
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Raven_Rock,_Mine
+8 0 0 0
+0.3 0 0 0 0 TALK:Gratian_Caerellius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:hire_guards
+0.3 0 0 0 0 TOPIC:hire_guards
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_11
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-193566:159358:1239:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Garnas_Uvalen
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:hire_guards
+0.3 0 0 0 0 TOPIC:hire_guards
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_11
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 SETGLOBAL:aferguard:1
+0.3 0 0 0 0 SETGLOBAL:gratianguard:1
+0.3 0 0 0 0 SETGLOBAL:garnasguard:1
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:hire_guards
+0.3 0 0 0 0 TOPIC:hire_guards
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_11
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:2
+0.3 0 0 0 0 SETGLOBAL:aferguard:1
+0.3 0 0 0 0 SETGLOBAL:gratianguard:1
+0.3 0 0 0 0 SETGLOBAL:garnasguard:1
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:hire_guards
+0.3 0 0 0 0 TOPIC:hire_guards
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:10
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:12
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_11
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 SETGLOBAL:colonyside:2
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assassinated
+0.3 0 0 0 0 TOPIC:assassinated
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_12a
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:2
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Baslod
+0.3 0 0 0 0 TOPIC:Baslod
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_12a
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:drastic_measures
+0.3 0 0 0 0 TOPIC:drastic_measures
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_13a
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:2
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:slaughter
+0.3 0 0 0 0 TOPIC:slaughter
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_13a
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-156743:144686:507:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Toralf
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:equipment
+0.3 0 0 0 0 TOPIC:equipment
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_13a
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 SETGLOBAL:colonystate:2
+0.3 0 0 0 0 JOIN:east_empire_company:0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assignment
+0.3 0 0 0 0 TOPIC:assignment
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_2
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:get_rid_of_him
+0.3 0 0 0 0 TOPIC:get_rid_of_him
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_2
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-197900:160734:1200:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Hroldar_the_Strange
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_2
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:get_rid_of_him
+0.3 0 0 0 0 TOPIC:get_rid_of_him
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_2
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-197900:160734:1200:180
+8 0 0 0
+0.3 0 0 0 0 SETLOCAL:Hroldar_the_Strange:hroldarbeaten:1
+0.3 0 0 0 0 TALK:Hroldar_the_Strange
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_2
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:get_rid_of_him
+0.3 0 0 0 0 TOPIC:get_rid_of_him
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_2
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOIN:east_empire_company:0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assignment
+0.3 0 0 0 0 TOPIC:assignment
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_2
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 SETGLOBAL:colonystate:3
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assignment
+0.3 0 0 0 0 TOPIC:assignment
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_3
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOIN:east_empire_company:0
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assignment
+0.3 0 0 0 0 TOPIC:assignment
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_3
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-174390:138890:701:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Gamin_Girith
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:seen_anything
+0.3 0 0 0 0 TOPIC:seen_anything
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_3
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:seen_anything
+0.3 0 0 0 0 TOPIC:seen_anything
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_3
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 SETGLOBAL:colonyside:2
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:decision
+0.3 0 0 0 0 TOPIC:decision
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_4
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:decision
+0.3 0 0 0 0 TOPIC:decision
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:4
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_4
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:decision
+0.3 0 0 0 0 TOPIC:decision
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_4
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0

@@ -1,0 +1,56 @@
+{
+  "id": "halo",
+  "order": 1,
+  "name": "Halo",
+  "transport": "python-v1",
+  "status": "hardware-validation-needed",
+  "mark": "H",
+  "styleSheet": "/presets/halo/theme.css",
+  "models": [
+    "original",
+    "new-xl"
+  ],
+  "capabilities": [
+    "console",
+    "input",
+    "controller",
+    "touch",
+    "screenshot",
+    "stream",
+    "audio",
+    "report",
+    "log",
+    "perf",
+    "catalog",
+    "preview"
+  ],
+  "theme": {
+    "background": "#050c19",
+    "surface": "#102347",
+    "surface2": "#09162f",
+    "line": "#3474ab",
+    "text": "#d4f2ff",
+    "muted": "#8db9d5",
+    "accent": "#37a9ff",
+    "accent2": "#8ee6ff",
+    "glow": "#087bd9"
+  },
+  "analogInput": false,
+  "controllerOriginalFull": true,
+  "remoteReport": true,
+  "remoteLog": true,
+  "inputButtons": [
+    "A",
+    "B",
+    "X",
+    "Y",
+    "UP",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "L",
+    "R",
+    "ZL",
+    "ZR"
+  ]
+}

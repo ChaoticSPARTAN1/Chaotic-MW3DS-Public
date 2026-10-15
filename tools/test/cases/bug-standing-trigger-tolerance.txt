@@ -1,0 +1,9 @@
+# start: Fort Frostmoth, Imperial Cult Shrine
+# The ColonyRugTrap script stays idle on the room's ordinary floor, then fires on its rug.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 JOURNAL:CO_9:20
+0.3 0 0 0 0 EXPECT:reflocal:ac_furn_rug_colony,doonce:eq:0
+0.3 0 0 0 0 TPIN:3707:4097:16442:0
+4 0 0 0
+0.1 0 0 0 0 EXPECT:reflocal:ac_furn_rug_colony,doonce:eq:1

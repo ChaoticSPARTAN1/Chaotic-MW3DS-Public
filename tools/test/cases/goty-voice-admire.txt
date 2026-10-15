@@ -1,0 +1,7 @@
+# start: Cavern of the Incarnate
+3 0 0 0 0 MSG
+0.3 0 0 0 0 ENABLE:ghost_npc_peakstar
+0.3 0 0 0 0 TALK:ghost_npc_peakstar
+0.3 0 0 0 0 ROLL:0+PERSUADE:0
+0.3 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 EXPECT:soundstarted:vo\aiv\dark%elf\f\ghost_npc_peakstar\31285201491548314627.mp3:eq:1

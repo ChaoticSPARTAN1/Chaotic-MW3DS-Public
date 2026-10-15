@@ -1,0 +1,13 @@
+# start: Mournhold, Godsreach
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+0.3 0 0 0 0 EXPECT:item:p_restore_health_c:eq:0
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->AddItem%p_restore_health_c%3
+0.3 0 0 0 0 TAP:50:222
+0.6 0 0 0 0 EXPECT:item:p_restore_health_c:eq:3
+0.3 0 0 0 0 TYPE:coc%Mournhold,%Great%Bazaar
+0.3 0 0 0 0 TAP:50:222
+4 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+0.3 0 0 0 0 SHOT

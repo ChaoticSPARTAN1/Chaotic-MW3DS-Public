@@ -1,0 +1,12 @@
+# Manual Completionist marks belong to the character's save.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:completionist
+0.3 0 0 0 0 EXPECT:completionquests:eq:475
+0.3 0 0 0 0 TAP:80:75
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 EXPECT:completionmanual:eq:1
+0.3 0 0 0 0 SAVE:completionist-mark
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 EXPECT:completionmanual:eq:0
+0.3 0 0 0 0 LOAD:completionist-mark
+0.3 0 0 0 0 EXPECT:completionmanual:eq:1

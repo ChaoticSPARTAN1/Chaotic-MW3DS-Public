@@ -1,0 +1,22 @@
+# start: Seyda Neen, Census and Excise Office
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 EXPECT:maplocal:eq:1
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 TYPE:Office%Cache
+0.3 0 0 0 0 TAP:80:116
+0.3 0 0 0 0 EXPECT:localnotes:eq:1
+0.3 0 0 0 0 EXPECT:visiblenotes:eq:1
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GOTO:Balmora,_Storage_Home
+2 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home$
+0.3 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 EXPECT:maplocal:eq:1
+0.3 0 0 0 0 EXPECT:visiblenotes:eq:0
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Census_and_Excise_Office
+2 0 0 0 0 EXPECT:cell:Seyda_Neen,_Census_and_Excise_Office$
+0.3 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 EXPECT:visiblenotes:eq:1
+0.3 0 0 0 0 SHOT

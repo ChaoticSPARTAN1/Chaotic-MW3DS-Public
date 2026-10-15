@@ -1,0 +1,35 @@
+# Betrayal at Brodir Grove. The book is supplied as travel setup; all quest
+# journals must advance through dialogue, Ulfgar's death, and the ghost.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 GOTO:Solstheim,_Ulfgar_the_Unending's_Dwelling
+8 0 0 0 0 EXPECT:cell:Solstheim,_Ulfgar_the_Unending's_Dwelling
+0.3 0 0 0 0 TALK:ulfgar_the_unending
+1 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 KNOW:barbarian's_sad_tale
+0.3 0 0 0 0 TOPIC:barbarian's_sad_tale
+1 0 0 0 0 EXPECT:journal:BM_BrodirGrove:ge:10
+0.3 0 0 0 0 KNOW:failed_in_our_quest
+0.3 0 0 0 0 TOPIC:failed_in_our_quest
+1 0 0 0 0 EXPECT:journal:BM_BrodirGrove:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GIVE:bk_Sovngarde:1
+0.3 0 0 0 0 EQUIP:bk_Sovngarde
+1 0 0 0 0 EXPECT:journal:BM_BrodirGrove:ge:30
+0.3 0 0 0 0 B
+0.3 0 0 0 0 TALK:ulfgar_the_unending
+1 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0 0 EXPECT:journal:BM_BrodirGrove:ge:40
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0 0 EXPECT:journal:BM_BrodirGrove:ge:60
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+90 0 0 0 0 KILL:ulfgar_the_unending
+3 0 0 0 0 EXPECT:journal:BM_BrodirGrove:ge:90
+0.3 0 0 0 0 TP:-184272:168278:1318:180
+20 0 0 0 0 TALK:ulfgar_ghost
+1 0 0 0 0 EXPECT:talking
+1 0 0 0 0 EXPECT:journal:BM_BrodirGrove:ge:100

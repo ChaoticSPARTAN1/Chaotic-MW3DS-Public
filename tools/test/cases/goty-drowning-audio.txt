@@ -1,0 +1,25 @@
+# Water Breathing suppresses breath loss and sound; real drowning repeats the original cue.
+# start: Balmora
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SETHEALTH:300
+0.3 0 0 0 0 SETSKILL:alteration:100
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 TP:106045:171768:-180:0
+0.3 0 0 0 0 ADDEFFECT:0:10:10:6:0
+0.3 0 0 0 0 MAKESPELL:water_breath
+0.3 0 0 0 0 CAST:mw3ds_test_water_breath
+1.5 0 0 0 0
+3 0 0 0 0 EXPECT:breath:lt:0
+0.3 0 0 0 0 EXPECT:soundstarted:drown:eq:0
+4 0 0 0 0
+0.3 0 0 0 0 EXPECT:breath:gt:0
+0.3 0 0 0 0 EXPECT:soundstarted:drown:eq:0
+0.3 0 0 0 0 SNAP:health
+23 0 0 0 0
+0.3 0 0 0 0 EXPECT:breath:eq:0
+0.3 0 0 0 0 EXPECT:health:lt:@
+0.3 0 0 0 0 EXPECT:soundstarted:drown:ge:2
+0.3 0 0 0 0 SNAP:soundstarted:drown
+0.3 0 0 0 0 TP:106045:171768:120:0
+0.1 0 0 0 0 EXPECT:breath:lt:0
+0.1 0 0 0 0 EXPECT:soundstarted:drown:eq:@

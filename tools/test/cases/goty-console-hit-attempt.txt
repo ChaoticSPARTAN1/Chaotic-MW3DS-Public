@@ -1,0 +1,19 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GIVE:iron_dagger
+0.3 0 0 0 0 EQUIP:iron_dagger
+0.3 0 0 0 0 PLACE:scamp:200
+0.3 0 0 0 0 HIT:scamp
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:scamp->HitAttemptOnMe%"iron%dagger"
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:hitattemptonme|_1
+0.3 0 0 0 0 TYPE:scamp->HitAttemptOnMe%"iron%dagger"
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:hitattemptonme|_0
+0.3 0 0 0 0 TYPE:scamp->HitOnMe%"iron%dagger"
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:hitonme|_1
+0.3 0 0 0 0 TYPE:scamp->RepairedOnMe%"iron%dagger"
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:repairedonme|_0

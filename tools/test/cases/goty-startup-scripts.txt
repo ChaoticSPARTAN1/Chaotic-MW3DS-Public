@@ -1,0 +1,8 @@
+# TES3 SSCR records must launch the DLC scripts on a new game.
+# start: Mournhold, Godsreach
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:scriptlocal:tribunalmain,disablestate:ge:0
+0.3 0 0 0 0 EXPECT:scriptlocal:marktrstartscript,doonce:eq:1
+0.3 0 0 0 0 EXPECT:scriptlocal:tribfabattackcheck,state:ge:0
+0.3 0 0 0 0 EXPECT:scriptlocal:werecheckscript,currentday:ge:0
+0.3 0 0 0 0 EXPECT:scriptlocal:bloodmoonscript,doonce:ge:0

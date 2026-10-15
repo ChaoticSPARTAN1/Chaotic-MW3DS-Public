@@ -1,0 +1,15 @@
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:options
+0.3 0 0 0 0 EXPECT:musicvolume:eq:100
+0.3 0 0 0 0 TOUCH:20:140
+0.3 0 0 0 0 EXPECT:musicvolume:eq:0
+0.3 0 0 0 0 TOUCH:300:140
+0.3 0 0 0 0 EXPECT:musicvolume:eq:150
+0.3 0 0 0 0 SCREEN:controls
+0.3 0 0 0 0 EXPECT:controlfaceswap:eq:0
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:158:222
+0.3 0 0 0 0 EXPECT:controlfaceswap:eq:1
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:158:222
+0.3 0 0 0 0 EXPECT:controlfaceswap:eq:0

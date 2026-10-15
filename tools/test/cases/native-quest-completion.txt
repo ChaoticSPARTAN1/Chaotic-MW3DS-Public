@@ -1,0 +1,17 @@
+# start: Mournhold, Godsreach
+3 0 0 0 0 MSG
+0.3 0 0 0 0 JOURNALADD:FG_RatHunt:10
+0.3 0 0 0 0 SCREEN:journal
+0.3 0 0 0 0 TAP:184:33
+0.3 0 0 0 0 TAP:80:73
+0.3 0 0 0 0 TAP:67:222
+0.3 0 0 0 0 EXPECT:trackedquest:fg_rathunt
+0.3 0 0 0 0 JOURNALADD:FG_RatHunt:105
+0.3 0 0 0 0 EXPECT:questfinished:fg_rathunt:eq:1
+0.3 0 0 0 0 EXPECT:trackedquest:none
+0.3 0 0 0 0 TAP:180:222
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 SAVE:native-quest-completion
+0.3 0 0 0 0 LOAD:native-quest-completion
+0.3 0 0 0 0 EXPECT:questfinished:fg_rathunt:eq:1
+0.3 0 0 0 0 EXPECT:trackedquest:none

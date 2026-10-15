@@ -1,0 +1,6 @@
+numpy
+pillow
+miniaudio
+imageio-ffmpeg
+PyYAML>=6.0,<7.0
+audioop-lts; python_version >= "3.13"

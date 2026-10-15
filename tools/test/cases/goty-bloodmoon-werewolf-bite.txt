@@ -1,0 +1,9 @@
+# A diseased Bloodmoon werewolf's melee blow should transfer Sanies Lupinus.
+# start: Balmora
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 SEED:7
+0.3 0 0 0 0 HOUR:22
+0.3 0 0 0 0 PLACE:bm_werewolf_wild01:110
+300 0 0 0 0 UNTIL:spell:werewolf_blood
+0.3 0 0 0 0 EXPECT:spell:werewolf_blood

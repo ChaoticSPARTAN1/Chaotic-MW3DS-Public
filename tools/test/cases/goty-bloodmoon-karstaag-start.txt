@@ -1,0 +1,18 @@
+# start: Balmora
+# Continue the Ristaag character into the horker-deaths investigation.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-ristaag-done
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:100
+0.3 0 0 0 0 TALK:korst_wind-eye
+1 0 0 0
+0.3 0 0 0 0 KNOW:ominous_signs
+0.3 0 0 0 0 TOPIC:ominous_signs
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:10
+0.3 0 0 0 0 KNOW:Castle_Karstaag
+0.3 0 0 0 0 TOPIC:Castle_Karstaag
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:30
+0.3 0 0 0 0 B
+0.3 0 0 0 0 SAVE:bloodmoon-karstaag-start

@@ -1,0 +1,9 @@
+# start: Balmora
+# Cliff racer pursuit near the Ashlands cell from the connected main story.
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 TP:48872:110600:10000:0
+4 0 0 0 0 EXPECT:refz:cliff%racer:gt:0
+0.3 0 0 0 0 EXPECT:playerz:gt:0
+2 0 0 0 0 EXPECT:refcombat:cliff%racer:eq:1
+6 0 0 0 0 EXPECT:refz:cliff%racer:gt:0
+0.3 0 0 0 0 EXPECT:refy:cliff%racer:lt:110750

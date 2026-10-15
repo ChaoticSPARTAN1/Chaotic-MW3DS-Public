@@ -1,0 +1,15 @@
+# start: Balmora, Storage Home
+# The compact texture profile should retain several real street cells after
+# exiting Storage Home while leaving memory for the next stream.
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 TPIN:-192:-180:-110:3.14
+60 0 0 0 0 DOORTO:Balmora
+0.3 0 0 0 0 EXPECT:cell:Balmora
+0.3 0 0 0 0 EXPECT:loadedcell:-3:-2
+0.3 0 0 0 0 EXPECT:distantcell:-3:-1
+8 0 0 0 0 MSG
+0.3 0 0 0 0 SHOT
+12 0 0 0 0 EXPECT:loadedcells:ge:3
+0.3 0 0 0 0 EXPECT:linearfree:gt:14000
+0.3 0 0 0 0 SHOT

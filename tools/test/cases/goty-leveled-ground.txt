@@ -1,0 +1,13 @@
+# start: Balmora
+# The Grazelands leveled marker at (67316, 111512) starts below LAND in the source data.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LEVEL:20
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 TP:67316:111512:1510:0
+4 0 0 0 0
+0.3 0 0 0 0 EXPECT:refabove:Rat:lt:50
+0.3 0 0 0 0 EXPECT:refz:Rat:gt:1400
+0.3 0 0 0 0 TP:67146:114825:1980:0
+4 0 0 0 0
+0.3 0 0 0 0 TP:85221:95383:1500:0
+4 0 0 0 0

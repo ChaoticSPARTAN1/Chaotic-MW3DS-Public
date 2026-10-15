@@ -1,0 +1,9 @@
+# start: Seyda Neen, Census and Excise Office
+# Disabling native loose-item physics leaves a melee-struck broom placed.
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 PHYS:off
+0.3 0 0 0 0 TPIN:29:-360:220:180
+0.3 0 0 0 0 FACE:misc_com_broom_01:mid
+0.5 0 0 0 0 X
+0.5 0 0 0 0
+0.3 0 0 0 0 EXPECT:refphys:misc_com_broom_01:eq:0

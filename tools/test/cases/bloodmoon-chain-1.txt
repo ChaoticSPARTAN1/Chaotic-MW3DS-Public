@@ -1,0 +1,416 @@
+3 0 0 0 0 MSG
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 EFFECT:11:100:99999
+1 0 0 0 0 SAVE:bloodmoon-chain
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 TP:-14916:53336:2510:180
+8 0 0 0
+0.3 0 0 0 0 TALK:louis_beauchamp
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:my_airship
+0.3 0 0 0 0 TOPIC:my_airship
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_airship
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:louis_beauchamp
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:crew_has_failed_me
+0.3 0 0 0 0 TOPIC:crew_has_failed_me
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_airship
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_airship
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:amulet_of_infectious_charm:1
+0.3 0 0 0 0 GIVE:bk_Airship_Captains_Journal:1
+0.3 0 0 0 0 TALK:louis_beauchamp
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:4
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_airship
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:amulet_of_infectious_charm:1
+0.3 0 0 0 0 GIVE:bk_Airship_Captains_Journal:1
+0.3 0 0 0 0 TALK:louis_beauchamp
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:4
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_airship
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:BM_Airship_a:10
+0.3 0 0 0 0 TP:-14916:53336:2510:180
+8 0 0 0
+0.3 0 0 0 0 TALK:louis_beauchamp
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_airship_c
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOURNAL:BM_Airship_a:10
+0.3 0 0 0 0 TP:-155027:190224:2113:180
+8 0 0 0
+0.3 0 0 0 0 TALK:svenja_outside
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_airship_c
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 TP:-153022:191467:2218:180
+8 0 0 0
+0.3 0 0 0 0 TALK:brynjolfr
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:snow_bears
+0.3 0 0 0 0 TOPIC:snow_bears
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_furarmor
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:brynjolfr
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:snow_wolves
+0.3 0 0 0 0 TOPIC:snow_wolves
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_furarmor
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:brynjolfr
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:snow_wolf_armor
+0.3 0 0 0 0 TOPIC:snow_wolf_armor
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_furarmor
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 TP:-159702:167954:1241:180
+8 0 0 0
+0.3 0 0 0 0 TALK:ingmar
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Valbrandr_draugr
+0.3 0 0 0 0 TOPIC:Valbrandr_draugr
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_ingmar
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_ingmar
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 TP:-174333:137060:620:180
+8 0 0 0
+0.3 0 0 0 0 TALK:basks_in_the_sun
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_rumors
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 TP:-175147:143675:1242:180
+8 0 0 0
+0.3 0 0 0 0 TALK:severia_gratius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:moon_sugar_investigation
+0.3 0 0 0 0 TOPIC:moon_sugar_investigation
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_moonsugar
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:severia_gratius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Imperial_matter
+0.3 0 0 0 0 TOPIC:Imperial_matter
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_moonsugar
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:severia_gratius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Imperial_matter
+0.3 0 0 0 0 TOPIC:Imperial_matter
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_moonsugar
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:jeleen
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:silly_song
+0.3 0 0 0 0 TOPIC:silly_song
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_moonsugar
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Solstheim,_Uncle_Sweetshare's_Workshop
+8 0 0 0
+0.3 0 0 0 0 TALK:uncle_sweetshare
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Uncle_Sweetshare
+0.3 0 0 0 0 TOPIC:Uncle_Sweetshare
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_moonsugar
+0.3 0 0 0 0 CHOICEVAL:2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_moonsugar
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:fur_colovian_helm_white:1
+0.3 0 0 0 0 TP:-175147:143675:1242:180
+8 0 0 0
+0.3 0 0 0 0 TALK:severia_gratius
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_moonsugar
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 TP:-183819:193964:2301:180
+8 0 0 0
+0.3 0 0 0 0 TALK:glenmoril_raven
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_wolfgiver
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Solstheim,_Gloomy_Cave
+8 0 0 0
+0.3 0 0 0 0 TALK:glenmoril_witch_cave
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_wolfgiver
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Solstheim,_Gloomy_Cave
+8 0 0 0
+0.3 0 0 0 0 TALK:glenmoril_witch_cave_2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_wolfgiver
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Solstheim,_Gloomy_Cave
+8 0 0 0
+0.3 0 0 0 0 TALK:glenmoril_witch_cave_3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_wolfgiver
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:ingred_wolfsbane_01:1
+0.3 0 0 0 0 JOURNAL:BM_WolfGiver_a:10
+0.3 0 0 0 0 GOTO:Solstheim,_Gloomy_Cave
+8 0 0 0
+0.3 0 0 0 0 TALK:glenmoril_witch_cave_2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_wolfgiver
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOURNAL:BM_WolfGiver_a:10
+0.3 0 0 0 0 GOTO:Solstheim,_Gloomy_Cave
+8 0 0 0
+0.3 0 0 0 0 TALK:glenmoril_witch_cave
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_wolfgiver
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-183700:193927:2318:180
+8 0 0 0
+0.3 0 0 0 0 TALK:glenmoril_witch_altar_2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_wolfgiver
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:ingred_innocent_heart:1
+0.3 0 0 0 0 TALK:glenmoril_witch_altar_2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_wolfgiver
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assassinated
+0.3 0 0 0 0 TOPIC:assassinated
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_12
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 SETGLOBAL:colonystate:21
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_13
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonystate:21
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Constans_Atrius
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_13
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonystate:21
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Skaal_attack
+0.3 0 0 0 0 TOPIC:Skaal_attack
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_13
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonynord:10
+0.3 0 0 0 0 GIVE:bk_colony_Toralf:1
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Skaal_attack
+0.3 0 0 0 0 TOPIC:Skaal_attack
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_13
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 JOIN:east_empire_company:0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_13
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:colonyside:1
+0.3 0 0 0 0 GOTO:Fort_Frostmoth,_Imperial_Cult_Shrine
+8 0 0 0
+0.3 0 0 0 0 TALK:Carnius_Magius
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Skaal_attack
+0.3 0 0 0 0 TOPIC:Skaal_attack
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_13
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 TP:-197321:160551:1168:180
+8 0 0 0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:pick_axes
+0.3 0 0 0 0 TOPIC:pick_axes
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_3a
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:miner's_pick:6
+0.3 0 0 0 0 SETLOCAL:Falco_Galenus:picks:0
+0.3 0 0 0 0 TALK:Falco_Galenus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:pick_axes
+0.3 0 0 0 0 TOPIC:pick_axes
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:co_3a
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0

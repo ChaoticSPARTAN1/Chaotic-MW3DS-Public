@@ -1,0 +1,22 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:GetPCVisionBonus
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getpcvisionbonus|_0
+0.3 0 0 0 0 TYPE:SetPCVisionBonus%30
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:effect:43:eq:30
+0.3 0 0 0 0 TYPE:ModPCVisionBonus%15
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:effect:43:eq:45
+0.3 0 0 0 0 TYPE:ModPCVisionBonus%bad
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:argument_1_for_modpcvisionbonus_must_be_a_finite_number.
+0.3 0 0 0 0 EXPECT:effect:43:eq:45
+0.3 0 0 0 0 SAVE:goty-console-vision-bonus
+0.5 0 0 0 0 LOAD:goty-console-vision-bonus
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:GetPCVisionBonus
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getpcvisionbonus|_45
+0.3 0 0 0 0 EXPECT:effect:43:eq:45

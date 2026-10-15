@@ -1,0 +1,21 @@
+# Whitewalker's worn curse damages health until the robe is removed.
+# start: Seyda Neen, Census and Excise Office
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SETHEALTH:1.0
+0.3 0 0 0 0 GIVE:BM_Nordic01_Robe_whitewalk:1
+0.3 0 0 0 0 EXPECT:effect:16:gt:0
+0.3 0 0 0 0 EXPECT:effect:18:gt:0
+1 0 0 0 0 UNTIL:effect:16:gt:5
+0.3 0 0 0 0 EXPECT:effect:16:ge:5
+0.3 0 0 0 0 EXPECT:effect:16:le:10
+0.3 0 0 0 0 SNAP:health
+2 0 0 0 0
+0.3 0 0 0 0 EXPECT:health:lt:@-5
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->RemoveItem%"BM_Nordic01_Robe_whitewalk"%1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:effect:16:eq:0
+0.3 0 0 0 0 SETHEALTH:1.0
+0.3 0 0 0 0 SNAP:health
+2 0 0 0 0
+0.3 0 0 0 0 EXPECT:health:eq:@0

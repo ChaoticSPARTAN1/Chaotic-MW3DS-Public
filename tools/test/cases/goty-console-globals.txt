@@ -1,0 +1,15 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:set%timescale%to%10
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:global:timescale:eq:10
+0.3 0 0 0 0 TYPE:show%timescale
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:timescale|_10
+0.3 0 0 0 0 TYPE:set%timescale%to%nope
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:value_must_be_a_finite_number.
+0.3 0 0 0 0 EXPECT:global:timescale:eq:10
+0.3 0 0 0 0 TYPE:set%timescale%to%30
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:global:timescale:eq:30

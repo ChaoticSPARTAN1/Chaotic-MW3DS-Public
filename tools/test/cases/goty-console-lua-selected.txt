@@ -1,0 +1,27 @@
+# start: Seyda Neen
+# Azahar or the optional native Lua build (MW3DS_NATIVE_LUA_DIR).
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 PLACE:rat:100
+0.3 0 0 0 0 FACE:rat:mid
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:luas
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:Lua_selected_context
+0.3 0 0 0 0 TYPE:return%2*2
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:=_4
+0.3 0 0 0 0 TYPE:return%require("openmw.self").recordId
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:=_rat
+0.3 0 0 0 0 TYPE:return%type(require("openmw.self").position.x)
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:=_number
+0.3 0 0 0 0 TYPE:return%require("openmw.self").isValid()
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:=_true
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Arrille's_Tradehouse
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:return%require("openmw.self").isValid()
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:=_false

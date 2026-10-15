@@ -1,0 +1,125 @@
+# start: Balmora
+# Continue the Morrowind-ending character from the connected Tribunal champion checkpoint.
+# One museum artifact is supplied for this acquisition route.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:tribunal-main-character-champion
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:35
+0.1 0 0 0 0 EXPECT:item:bladepiece_01:ge:1
+0.1 0 0 0 0 EXPECT:item:bladepiece_02:ge:1
+0.1 0 0 0 0 EXPECT:item:glass%dagger_symmachus_unique:ge:1
+0.1 0 0 0 0 EXPECT:global:museumdonations:eq:0
+0.3 0 0 0 0 GOTO:Mournhold,_Temple_Courtyard
+2 0 0 0
+0.1 0 0 0 0 EXPECT:refenabled:azura_spirit_trib:eq:0
+0.3 0 0 0 0 GOTO:Mournhold,_Museum_of_Artifacts
+3 0 0 0
+0.3 0 0 0 0 TALK:torasa_aram
+1 0 0 0
+0.3 0 0 0 0 KNOW:pieces_of_the_blade
+0.3 0 0 0 0 TOPIC:pieces_of_the_blade
+1 0 0 0
+0.3 0 0 0 0 KNOW:compensation
+0.3 0 0 0 0 TOPIC:compensation
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:40
+0.3 0 0 0 0 KNOW:Dagger_of_Symmachus
+0.3 0 0 0 0 TOPIC:Dagger_of_Symmachus
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+0.1 0 0 0 0 EXPECT:global:museumdonations:ge:1
+0.1 0 0 0 0 EXPECT:item:glass%dagger_symmachus_unique:eq:0
+0.3 0 0 0 0 GIVE:boots_of_blinding_speed[unique]
+0.1 0 0 0 0 EXPECT:item:boots%of%blinding%speed[unique]:ge:1
+0.3 0 0 0 0 KNOW:Boots_of_Blinding_Speed
+0.3 0 0 0 0 TOPIC:Boots_of_Blinding_Speed
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+0.1 0 0 0 0 EXPECT:global:museumdonations:ge:2
+0.1 0 0 0 0 EXPECT:item:boots%of%blinding%speed[unique]:eq:0
+0.3 0 0 0 0 TOPIC:compensation
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:45
+0.1 0 0 0 0 EXPECT:item:dwemer_shield_battle_unique:ge:1
+0.3 0 0 0 0 GOTO:Mournhold,_Craftsmen's_Hall
+2 0 0 0
+0.3 0 0 0 0 TALK:yagak_gro-gluk
+1 0 0 0
+0.3 0 0 0 0 KNOW:Dwemer_Battle_Shield
+0.3 0 0 0 0 TOPIC:Dwemer_Battle_Shield
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:50
+0.1 0 0 0 0 EXPECT:item:bladepiece_03:ge:1
+0.1 0 0 0 0 EXPECT:item:dwemer_shield_battle_unique:eq:0
+0.3 0 0 0 0 KNOW:forge_the_blade
+0.3 0 0 0 0 TOPIC:forge_the_blade
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:60
+0.1 0 0 0 0 EXPECT:item:bladepiece_01:eq:0
+0.1 0 0 0 0 EXPECT:item:bladepiece_02:eq:0
+0.1 0 0 0 0 EXPECT:item:bladepiece_03:eq:0
+0.3 0 0 0 0 B
+0.3 0 0 0 0 ADVANCE:24
+1 0 0 0
+0.3 0 0 0 0 ADVANCE:24
+1 0 0 0
+0.3 0 0 0 0 TALK:yagak_gro-gluk
+1 0 0 0
+0.3 0 0 0 0 TOPIC:forge_the_blade
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:65
+0.1 0 0 0 0 EXPECT:item:nerevarblade_01:ge:1
+0.3 0 0 0 0 KNOW:talk_to_a_Dwemer
+0.3 0 0 0 0 TOPIC:talk_to_a_Dwemer
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:70
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Bamz-Amschend,_Radac's_Forge
+2 0 0 0
+0.3 0 0 0 0 TPIN:-2400:6300:13935:0
+1 0 0 0
+0.3 0 0 0 0 TALK:dwarven%ghost_radac
+1 0 0 0
+0.3 0 0 0 0 KNOW:talk_to_a_Dwemer
+0.3 0 0 0 0 TOPIC:talk_to_a_Dwemer
+1 0 0 0
+0.3 0 0 0 0 KNOW:add_fire
+0.3 0 0 0 0 TOPIC:add_fire
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:75
+0.3 0 0 0 0 KNOW:Myn_Dhrur
+0.3 0 0 0 0 TOPIC:Myn_Dhrur
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:77
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Norenen-dur,_The_Wailingdelve
+2 0 0 0
+0.3 0 0 0 0 TPIN:3580:4390:-950:0
+120 0 0 0 0 PICKUP:pyroil_tar_unique
+1 0 0 0
+0.1 0 0 0 0 EXPECT:item:pyroil_tar_unique:ge:1
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Bamz-Amschend,_Radac's_Forge
+2 0 0 0
+0.3 0 0 0 0 TPIN:-2400:6300:13935:0
+1 0 0 0
+0.3 0 0 0 0 TALK:dwarven%ghost_radac
+1 0 0 0
+0.3 0 0 0 0 KNOW:Pyroil_Tar
+0.3 0 0 0 0 TOPIC:Pyroil_Tar
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:80
+0.1 0 0 0 0 EXPECT:item:nerevarblade_01_flame:ge:1
+0.1 0 0 0 0 EXPECT:item:nerevarblade_01:eq:0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+2 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 KNOW:forge_the_blade
+0.3 0 0 0 0 TOPIC:forge_the_blade
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:100
+0.3 0 0 0 0 B
+0.3 0 0 0 0 SAVE:tribunal-main-character-trueflame

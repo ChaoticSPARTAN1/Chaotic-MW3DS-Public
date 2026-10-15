@@ -1,0 +1,47 @@
+# start: Balmora, Guild of Mages
+# Real Storage Home boots, the Royal Signet Ring, and saved constant effects.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SETATTR:speed:40
+0.3 0 0 0 0 GIVE:a1x_bobs
+0.1 0 0 0 0 EXPECT:attr:speed:eq:240
+0.1 0 0 0 0 EXPECT:effect:47:ge:99
+3 0 0 0
+0.1 0 0 0 0 SHOT
+0.1 0 0 0 0 SCREEN:inventory
+0.1 0 0 0 0 SHOT
+0.1 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->RemoveItem%"a1x_bobs"%1
+0.3 0 0 0 0 TAP:50:222
+0.1 0 0 0 0 SCREEN:none
+0.1 0 0 0 0 EXPECT:effect:47:eq:0
+0.1 0 0 0 0 EXPECT:attr:speed:eq:40
+0.1 0 0 0 0 GIVE:helseth's_ring
+0.1 0 0 0 0 EXPECT:effect:93:ge:100
+0.3 0 0 0 0 GIVE:a1x_bobs
+0.1 0 0 0 0 EXPECT:effect:47:eq:0
+0.1 0 0 0 0 EXPECT:attr:speed:eq:240
+0.1 0 0 0 0 SHOT
+0.1 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->RemoveItem%"helseth's%ring"%1
+0.3 0 0 0 0 TAP:50:222
+0.1 0 0 0 0 SCREEN:none
+0.1 0 0 0 0 EXPECT:effect:93:eq:0
+0.1 0 0 0 0 EXPECT:effect:47:eq:0
+0.3 0 0 0 0 SAVE:boots-resisted
+0.3 0 0 0 0 LOAD:boots-resisted
+3 0 0 0
+0.1 0 0 0 0 EXPECT:effect:47:eq:0
+0.1 0 0 0 0 EXPECT:attr:speed:eq:240
+0.1 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->RemoveItem%"a1x_bobs"%1
+0.3 0 0 0 0 TAP:50:222
+0.1 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GIVE:a1x_bobs
+0.1 0 0 0 0 EXPECT:effect:47:ge:99
+0.1 0 0 0 0 EXPECT:attr:speed:eq:240
+0.3 0 0 0 0 SAVE:boots-blind
+0.3 0 0 0 0 LOAD:boots-blind
+3 0 0 0
+0.1 0 0 0 0 EXPECT:effect:47:ge:99
+0.1 0 0 0 0 EXPECT:attr:speed:eq:240
+0.1 0 0 0 0 SHOT

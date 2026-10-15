@@ -1,0 +1,9 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:"chargen%class"->PlayGroup%WalkForward
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:refgroup:chargen_class:WalkForward
+0.3 0 0 0 0 TYPE:"chargen%class"->SkipAnim
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:animation_skipped.
+0.3 0 0 0 0 EXPECT:refgroup:chargen_class:Idle

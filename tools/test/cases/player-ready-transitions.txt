@@ -1,0 +1,46 @@
+# Weapon draw/sheathing, magic readiness and casting use real controller input in both views.
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 BOOST:100
+.3 0 0 0 0 SEED:36
+.3 0 0 0 0 GIVE:iron_sparksword
+.3 0 0 0 0 EQUIP:iron_sparksword
+.3 0 0 0 0 GIVE:extravagant_robe_01_t
+.3 0 0 0 0 EQUIP:extravagant_robe_01_t
+.3 0 0 0 0 SPELL:fireball
+.3 0 0 0 0 QUICKSET:0:magic:fireball
+.1 0 0 0 0 SELECT
+.5 0 0 0
+.1 0 0 0 0 X
+.03 0 0 0 0 EXPECT:bodygroup:1hEq+SHOT
+1 0 0 0
+.1 0 0 0 0 EXPECT:weapondrawn:eq:1
+.05 0 0 0 0 ZL+X
+.03 0 0 0 0 EXPECT:bodygroup:1hUneq+SHOT
+1 0 0 0
+.1 0 0 0 0 EXPECT:weapondrawn:eq:0
+.05 0 0 0 0 ZL+UP
+.03 0 0 0 0 EXPECT:bodygroup:SpellEq+SHOT
+.5 0 0 0
+.1 0 0 0 0 EXPECT:bodygroup:IdleSpell+SHOT
+.1 0 0 0 0 SNAP:casts
+.05 0 0 0 0 Y
+.2 0 0 0 0 EXPECT:bodygroup:CastTarget+SHOT
+3 0 0 0
+.1 0 0 0 0 EXPECT:casts:eq:@1+EXPECT:bodygroup:IdleSpell+SHOT
+.05 0 0 0 0 ZL+X
+.03 0 0 0 0 EXPECT:bodygroup:SpellUneq+SHOT
+.6 0 0 0
+.1 0 0 0 0 EXPECT:bodygroup:Idle
+.1 0 0 0 0 SELECT
+.05 0 0 0 0 ZL+UP
+.6 0 0 0
+.1 0 0 0 0 EXPECT:vmvisible:eq:1+EXPECT:untextured:eq:0+SHOT
+.1 0 0 0 0 SNAP:casts
+.05 0 0 0 0 Y
+.2 0 0 0 0 SHOT
+3 0 0 0
+.1 0 0 0 0 EXPECT:casts:eq:@1+EXPECT:vmvisible:eq:1+SHOT
+.05 0 0 0 0 ZL+X
+.6 0 0 0
+.1 0 0 0 0 EXPECT:vmvisible:eq:0

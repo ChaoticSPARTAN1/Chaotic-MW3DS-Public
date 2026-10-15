@@ -1,0 +1,37 @@
+# start: Mournhold, Godsreach
+# Thrud follows into the Residential Sewers; ransom Dilborn and collect Thrud's book there.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 GIVE:Gold_001:3000
+0.3 0 0 0 0 TALK:thrud
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BarbarianBook:ge:10
+0.3 0 0 0 0 TOPIC:Dilborn
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BarbarianBook:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Residential_Sewers
+3 0 0 0
+0.3 0 0 0 0 TALK:drathas_nerus
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BarbarianBook:ge:30
+0.3 0 0 0 0 KNOW:owe_me_money
+0.3 0 0 0 0 TOPIC:owe_me_money
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BarbarianBook:ge:40
+0.3 0 0 0 0 CHOICEVAL:4
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BarbarianBook:ge:110
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.1 0 0 0 0 CHECK:thrud
+0.3 0 0 0 0 TALK:thrud
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BarbarianBook:ge:200
+0.1 0 0 0 0 EXPECT:item:bookskill_sneak4:ge:1

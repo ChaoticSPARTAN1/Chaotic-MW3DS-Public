@@ -1,0 +1,26 @@
+# start: Balmora
+# Ask Dulk about the slaughtered horkers and report to Wind-Eye.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-karstaag-throne
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:80
+0.3 0 0 0 0 GOTO:Solstheim,_Castle_Karstaag,_Throne_Room
+3 0 0 0
+0.3 0 0 0 0 TALK:BM_riekling_Dulk_UNIQUE
+1 0 0 0
+0.3 0 0 0 0 KNOW:death_of_the_horkers
+0.3 0 0 0 0 TOPIC:death_of_the_horkers
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:90
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Skaal_Village,_Shaman's_Hut
+3 0 0 0
+0.3 0 0 0 0 TALK:korst_wind-eye
+1 0 0 0
+0.3 0 0 0 0 KNOW:death_of_the_horkers
+0.3 0 0 0 0 TOPIC:death_of_the_horkers
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:100
+0.1 0 0 0 0 EXPECT:item:BM%ice%longsword_FG_Unique:ge:1
+0.3 0 0 0 0 B
+0.3 0 0 0 0 SAVE:bloodmoon-karstaag-done

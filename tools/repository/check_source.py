@@ -1,0 +1,81 @@
+"""Check tracked source packaging and enforce repository policy before a push."""
+import argparse
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+DENIED = {'.iso','.rom','.nds','.3ds','.cia','.cxi','.3dsx','.elf','.smdh','.bsa',
+          '.esm','.esp','.omwaddon','.omwscripts','.sav','.nif','.dds','.tga',
+          '.png','.jpg','.jpeg','.bmp','.wav','.mp3','.ogg','.bnr','.zip','.7z',
+          '.rar','.exe','.dll','.a','.o','.pem','.key','.p12','.pfx'}
+DIRECTORIES = {'build','out','data','game-files','assets','.tools','.venv','local','internal','sd'}
+
+
+def run(*args):
+    return subprocess.check_output(args,cwd=ROOT,text=True).strip()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pre-push',nargs=2,metavar=('REMOTE','URL'))
+    args = parser.parse_args()
+    policy = json.loads((ROOT/'REPOSITORY_POLICY.json').read_text())
+    files = run('git','ls-files','-z').split('\0')
+    # Read the index in one Git process, including staged bytes, rather than
+    # starting a subprocess for every file on Windows.
+    files = list(filter(None,files))
+    batch = subprocess.run(['git','cat-file','--batch'],cwd=ROOT,
+                           input=''.join(':'+name+'\n' for name in files).encode(),
+                           stdout=subprocess.PIPE,check=True)
+    stream = io.BytesIO(batch.stdout)
+    blobs = {}
+    for name in files:
+        header=stream.readline().split()
+        if len(header)!=3 or header[1]!=b'blob':
+            raise ValueError('Cannot inspect staged file: '+name)
+        blobs[name]=stream.read(int(header[2]))
+        if stream.read(1)!=b'\n':raise ValueError('Invalid Git batch framing')
+    errors = []
+    for name in filter(None,files):
+        p = Path(name)
+        if p.suffix.lower() in DENIED or p.parts[0] in DIRECTORIES or (p.parts[0]=='web-tool' and any(v in {'local','dist','build','__pycache__'} for v in p.parts[1:])) or (p.name.startswith('.env') and p.name!='.env.example'):
+            errors.append(f'Forbidden tracked path: {name}')
+            continue
+        data = blobs[name]
+        if b'\0' in data or len(data)>800000:
+            errors.append(f'Binary or oversized tracked file: {name}')
+        try:data.decode('utf-8-sig')
+        except UnicodeDecodeError:errors.append(f'Non-text tracked file: {name}')
+    for name in ('LICENSE','NOTICE.md','SECURITY.md','VISIBILITY_POLICY.md','AGENTS.md','third_party/LuaJIT-COPYRIGHT.txt'):
+        if name not in files:errors.append(f'Missing license/policy: {name}')
+    if args.pre_push:
+        remote,url = args.pre_push
+        repo = policy['github_repository']
+        allowed = {f'https://github.com/{repo}',f'https://github.com/{repo}.git',f'git@github.com:{repo}.git'}
+        if remote!='origin' or url not in allowed:errors.append('Push destination differs from the authorized repository')
+        # Fail closed if gh cannot verify current visibility/ownership.
+        try:
+            state = json.loads(run('gh','repo','view',repo,'--json','visibility,owner'))
+            if state['visibility']!='PRIVATE' or state['owner']['login']!=policy['owner']:
+                errors.append('Repository must remain private under its named owner')
+            if policy['permanently_private']:
+                collaborators=json.loads(run('gh','api',f'repos/{repo}/collaborators'))
+                if any(c['login']!=policy['owner'] for c in collaborators):errors.append('Personal-only repository has additional collaborators')
+        except (subprocess.SubprocessError,ValueError,KeyError):errors.append('Could not verify remote repository policy')
+        scanner = shutil.which('gitleaks') or str(ROOT/'.tools/gitleaks.exe')
+        if not Path(scanner).is_file():errors.append('Install Gitleaks locally before pushing')
+        elif subprocess.run([scanner,'git','--no-banner','--redact','--log-level','error'],cwd=ROOT).returncode:
+            errors.append('Gitleaks rejected this history')
+    if errors:
+        print('\n'.join(errors),file=sys.stderr)
+        return 1
+    print(f'Source-only policy PASS: {len(files)} tracked files; {policy["display_name"]}')
+    return 0
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

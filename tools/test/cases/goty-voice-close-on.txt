@@ -1,0 +1,12 @@
+# start: Seyda Neen
+# The option ends the line when dialogue closes.
+0.3 0 0 0 0 SCREEN:voice
+0.3 0 0 0 0 DOWN
+0.3 0 0 0 0 DOWN
+0.3 0 0 0 0 DOWN
+0.3 0 0 0 0 A
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 TALK:fargoth
+0.1 0 0 0 0 EXPECT:refvoice:fargoth:eq:1
+0.1 0 0 0 0 B
+0.1 0 0 0 0 EXPECT:refvoice:fargoth:eq:0

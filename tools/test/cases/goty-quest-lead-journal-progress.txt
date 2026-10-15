@@ -1,0 +1,17 @@
+# A shared other-quest journal prerequisite updates without removing the lead.
+# start: Balmora
+3 0 0 0 0 MSG
+0.3 0 0 0 0 JOURNALADD:A1_7HuleeyaInformant:1
+0.3 0 0 0 0 SCREEN:journal
+0.3 0 0 0 0 TAP:184:33
+0.3 0 0 0 0 TAP:80:73
+0.3 0 0 0 0 TAP:135:222
+0.3 0 0 0 0 EXPECT:screen:questtargets
+0.3 0 0 0 0 EXPECT:questhintstage:2:ge:1
+0.3 0 0 0 0 EXPECT:questprogressneed:a1_v_vivecinformants:eq:1
+0.3 0 0 0 0 EXPECT:questprogress:a1_v_vivecinformants:eq:0
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 JOURNALADD:A1_V_VivecInformants:1
+0.3 0 0 0 0 EXPECT:questprogress:a1_v_vivecinformants:eq:1
+0.3 0 0 0 0 EXPECT:questhintstage:2:ge:1
+0.3 0 0 0 0 SHOT

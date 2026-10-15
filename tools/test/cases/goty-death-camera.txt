@@ -1,0 +1,19 @@
+# A fatal weapon blow switches to the full-body death camera before the retry menu.
+# start: Seyda Neen, Census and Excise Office
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:0
+0.3 0 0 0 0 GIVE:Helseth's_Ring:1
+0.3 0 0 0 0 TESTHIT:silver_longsword:100000
+0.1 0 0 0 0 EXPECT:health:eq:0
+0.1 0 0 0 0 EXPECT:thirdperson:eq:1
+0.1 0 0 0 0 EXPECT:bodygroup:Death
+0.1 0 0 0 0 EXPECT:screen:none
+0.8 0 0 0 0 SHOT
+1.0 0 0 0 0 SHOT
+0.5 0 0 0 0
+0.1 0 0 0 0 EXPECT:screen:death
+0.1 0 0 0 0 EXPECT:health:eq:0
+0.1 0 0 0 0 TAP:240:222
+0.1 0 0 0 0 EXPECT:screen:none
+0.1 0 0 0 0 EXPECT:thirdperson:eq:0
+0.1 0 0 0 0 EXPECT:health:gt:0

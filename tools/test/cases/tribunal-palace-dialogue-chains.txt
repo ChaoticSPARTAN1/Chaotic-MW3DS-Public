@@ -1,0 +1,384 @@
+# Fourteen Tribunal palace and temple dialogue paths, each from journal 0 with its own checkpoint.
+# Story prerequisites are set where needed; this tests dialogue progression, not dungeon traversal.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 EFFECT:11:100:99999
+1 0 0 0 0 SAVE:tribunal-main-chain
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:TR09_Journalist:1
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+8 0 0 0
+0.3 0 0 0 0 TALK:Granny_Varis
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Trels_Varis
+0.3 0 0 0 0 TOPIC:Trels_Varis
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr09_granny:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOURNAL:TR09_Journalist:1
+0.3 0 0 0 0 JOURNAL:TR09_Gee-Pop:10
+0.3 0 0 0 0 TALK:Granny_Varis
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Trels_Varis
+0.3 0 0 0 0 TOPIC:Trels_Varis
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr09_granny:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:TR09_Journalist:1
+0.3 0 0 0 0 JOURNAL:TR09_Gee-Pop:10
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+8 0 0 0
+0.3 0 0 0 0 TALK:Granny_Varis
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Trels_Varis
+0.3 0 0 0 0 TOPIC:Trels_Varis
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr09_varis:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+8 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:investigate_the_disturbance
+0.3 0 0 0 0 TOPIC:investigate_the_disturbance
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr_bamz:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+8 0 0 0
+0.3 0 0 0 0 TALK:Tienius_Delitian
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr_bamz:ge:12
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+8 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:new_recruits
+0.3 0 0 0 0 TOPIC:new_recruits
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr_killgoblins:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:goblin_army
+0.3 0 0 0 0 TOPIC:goblin_army
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr_killgoblins:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Altmer_trainers
+0.3 0 0 0 0 TOPIC:Altmer_trainers
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr_killgoblins:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:TR08_Hlaalu:70
+0.3 0 0 0 0 GOTO:Mournhold,_Bookseller
+8 0 0 0
+0.3 0 0 0 0 TALK:Bedal_Alen
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:evidence_of_conspiracy
+0.3 0 0 0 0 TOPIC:evidence_of_conspiracy
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr08_hlaalu_alen:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+8 0 0 0
+0.3 0 0 0 0 TALK:Salas_Valor
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:splendid_armor
+0.3 0 0 0 0 TOPIC:splendid_armor
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr_missinghand_01:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:Salas_Valor
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Her_Hands
+0.3 0 0 0 0 TOPIC:Her_Hands
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr_missinghand_01:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Llethan_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Ravani_Llethan
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:King_Llethan's_death
+0.3 0 0 0 0 TOPIC:King_Llethan's_death
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr05_people_ravani:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GIVE:bk_dbcontract:1
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+8 0 0 0
+0.3 0 0 0 0 TALK:Tienius_Delitian
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:official_matter
+0.3 0 0 0 0 TOPIC:official_matter
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:5
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:4
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr05_people:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Llethan_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Donus_Serethi
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:King_Llethan's_death
+0.3 0 0 0 0 TOPIC:King_Llethan's_death
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr05_people:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOURNAL:TR05_People_Ravani:1
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+8 0 0 0
+0.3 0 0 0 0 TALK:Tienius_Delitian
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:King_Llethan's_death
+0.3 0 0 0 0 TOPIC:King_Llethan's_death
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr05_people:ge:100
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:bk_commontongue_irano:1
+0.3 0 0 0 0 JOURNAL:TR06_Temple:1
+0.3 0 0 0 0 TALK:Tienius_Delitian
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:King_Llethan's_death
+0.3 0 0 0 0 TOPIC:King_Llethan's_death
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr05_people:ge:110
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+8 0 0 0
+0.3 0 0 0 0 TALK:Tienius_Delitian
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Temple_informant
+0.3 0 0 0 0 TOPIC:Temple_informant
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr06_temple:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 JOURNAL:A1_10_MehraMilo:50
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Infirmary
+8 0 0 0
+0.3 0 0 0 0 TALK:Galsa_Andrano
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:discontent_in_the_Temple
+0.3 0 0 0 0 TOPIC:discontent_in_the_Temple
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr06_temple:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+8 0 0 0
+0.3 0 0 0 0 TALK:Tienius_Delitian
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Temple_informant
+0.3 0 0 0 0 TOPIC:Temple_informant
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr06_temple:ge:100
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+8 0 0 0
+0.3 0 0 0 0 TALK:Tienius_Delitian
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:disloyalty_among_the_Guards
+0.3 0 0 0 0 TOPIC:disloyalty_among_the_Guards
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr07_guard:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+8 0 0 0
+0.3 0 0 0 0 TALK:Ivulen_Irano
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:join_the_Royal_Guards
+0.3 0 0 0 0 TOPIC:join_the_Royal_Guards
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr07_guard:ge:5
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+8 0 0 0
+0.3 0 0 0 0 TALK:Tienius_Delitian
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:evidence_of_conspiracy
+0.3 0 0 0 0 TOPIC:evidence_of_conspiracy
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr08_hlaalu:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+8 0 0 0
+0.3 0 0 0 0 TALK:Tienius_Delitian
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:evidence_of_conspiracy
+0.3 0 0 0 0 TOPIC:evidence_of_conspiracy
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr08_hlaalu_a:ge:5
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:TR08_Hlaalu:70
+0.3 0 0 0 0 GOTO:Mournhold,_Temple_Courtyard
+8 0 0 0
+0.3 0 0 0 0 TALK:Forven_Berano
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:evidence_of_conspiracy
+0.3 0 0 0 0 TOPIC:evidence_of_conspiracy
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr08_hlaalu_berano:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-main-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:TR08_Hlaalu:70
+0.3 0 0 0 0 GOTO:Old_Mournhold:_West_Sewers
+8 0 0 0
+0.3 0 0 0 0 TALK:Hloggar_the_Bloody
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:evidence_of_conspiracy
+0.3 0 0 0 0 TOPIC:evidence_of_conspiracy
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:tr08_hlaalu_hloggar:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0

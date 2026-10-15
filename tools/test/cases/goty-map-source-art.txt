@@ -1,0 +1,16 @@
+# start: Balmora
+# Requires the selected compass pack's private icon textures staged in data/art/compass.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOTO:Seyda_Neen
+3 0 0 0 0 EXPECT:cell:Seyda_Neen
+0.3 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:mapartdrawn:gt:0
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GOTO:Balmora
+0.3 0 0 0 0 SCREEN:map
+3 0 0 0 0 EXPECT:maplocal:eq:0
+0.3 0 0 0 0 EXPECT:mapstyles:ge:70
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:mapstyledrawn:gt:0
+0.3 0 0 0 0 EXPECT:mapartdrawn:gt:0

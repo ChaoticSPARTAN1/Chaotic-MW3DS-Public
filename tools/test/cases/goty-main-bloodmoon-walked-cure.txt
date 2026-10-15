@@ -1,0 +1,23 @@
+# start: Balmora
+# Use a carried cure potion after Korst's diagnosis, then receive the human-path invitation.
+.3 0 0 0 0 LOAD:bloodmoon-walked-skaal-attack-end+GOD:2
+2 0 0 0 0 MSG
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+.1 0 0 0 0 EXPECT:journal:BM_SkaalAttack:eq:50
+.1 0 0 0 0 EXPECT:spell:werewolf_blood
+.1 0 0 0 0 SNAP:count:p_cure_common_s
+.3 0 0 0 0 EQUIP:p_cure_common_s
+1 0 0 0
+.1 0 0 0 0 EXPECT:count:p_cure_common_s:eq:@-1
+.1 0 0 0 0 EXPECT:spellnot:werewolf_blood
+120 0 0 0 0 ACTIVATE:korst_wind-eye
+1 0 0 0
+.3 0 0 0 0 TOPIC:been_infected
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_SkaalAttack:ge:100
+.1 0 0 0 0 EXPECT:global:pcwerewolf:eq:0
+.3 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-skaal-cured

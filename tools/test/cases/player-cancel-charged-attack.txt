@@ -1,0 +1,32 @@
+# Sheathing a raised melee attack cancels it without releasing a strike, in both views.
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 BOOST:100
+.3 0 0 0 0 GIVE:iron_sparksword
+.3 0 0 0 0 EQUIP:iron_sparksword
+.1 0 0 0 0 X
+.8 0 0 0
+.1 0 0 0 0 SNAP:swings
+1.2 0 0 0 0 X
+.1 0 0 0 0 X+EXPECT:attackcharge:gt:0.5
+.05 0 0 0 0 ZL+X
+.1 0 0 0 0 EXPECT:weapondrawn:eq:0+EXPECT:attackcharge:lt:0+EXPECT:swings:eq:@0
+.7 0 0 0
+.1 0 0 0 0 EXPECT:vmvisible:eq:0+SHOT
+.1 0 0 0 0 SELECT
+.5 0 0 0
+.1 0 0 0 0 EXPECT:thirdperson:eq:1
+.1 0 0 0 0 X
+.8 0 0 0
+.1 0 0 0 0 SNAP:swings
+1.2 0 0 0 0 X
+.1 0 0 0 0 X+EXPECT:attackcharge:gt:0.5
+.05 0 0 0 0 ZL+X
+.1 0 0 0 0 EXPECT:weapondrawn:eq:0+EXPECT:attackcharge:lt:0+EXPECT:swings:eq:@0
+.7 0 0 0
+.1 0 0 0 0 EXPECT:bodygroup:Idle+SHOT
+.1 0 0 0 0 X
+.8 0 0 0
+1.2 0 0 0 0 X
+.3 0 0 0
+.1 0 0 0 0 EXPECT:swings:eq:@1+EXPECT:weapondrawn:eq:1

@@ -1,0 +1,21 @@
+# start: Balmora, Eight Plates
+# Entertainers: four drums and a lute use their authored performance branches.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SETITEM:gold_001:0
+0.3 0 0 0 0 BOOST:200
+0.3 0 0 0 0 KNOW:entertain%the%patrons
+0.3 0 0 0 0 GIVE:misc_de_drum_01:4
+0.3 0 0 0 0 TALK:dulnea_ralaal
+0.3 0 0 0 0 TOPIC:entertain%the%patrons
+0.3 0 0 0 0 CHOICE:3
+0.3 0 0 0 0 EXPECT:item:gold_001:eq:100
+0.3 0 0 0 0 B
+0.3 0 0 0 0 ADVANCE:24
+1 0 0 0 0 MSG
+0.3 0 0 0 0 ADVANCE:24
+1 0 0 0 0 MSG
+0.3 0 0 0 0 GIVE:misc_de_lute_01:1
+0.3 0 0 0 0 TALK:dulnea_ralaal
+0.3 0 0 0 0 TOPIC:entertain%the%patrons
+0.3 0 0 0 0 CHOICE:4
+0.3 0 0 0 0 EXPECT:item:gold_001:eq:200

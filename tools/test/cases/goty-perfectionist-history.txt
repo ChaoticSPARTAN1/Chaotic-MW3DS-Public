@@ -1,0 +1,33 @@
+# Perfectionist records a level's gains and choices, then restores them from a save.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:perfectionist
+0.1 0 0 0 0 EXPECT:levelhistory:eq:0
+0.3 0 0 0 0 SETSKILL:athletics:60
+0.3 0 0 0 0 ATTRUPS:speed:5
+0.3 0 0 0 0 SCREEN:levelup
+0.3 0 0 0 0 LEVELUP:speed:strength:endurance
+0.1 0 0 0 0 EXPECT:levelhistory:eq:1
+0.1 0 0 0 0 EXPECT:levelhistlast:eq:2
+0.1 0 0 0 0 EXPECT:levelhistgain:athletics:gt:0
+0.1 0 0 0 0 EXPECT:levelhistattrups:speed:eq:5
+0.1 0 0 0 0 EXPECT:levelhistbonus:speed:eq:3
+0.3 0 0 0 0 SCREEN:perfectionist
+0.3 0 0 0 0 TAP:54:222
+0.1 0 0 0 0 EXPECT:perfhistorypage:eq:1
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:72:61
+1 0 0 0 0
+0.1 0 0 0 0 EXPECT:screen:perfectionist
+0.1 0 0 0 0 EXPECT:perfhistorypage:eq:1
+0.1 0 0 0 0 EXPECT:perfhistoryselected:eq:0
+0.1 0 0 0 0 EXPECT:levelhistory:eq:1
+0.3 0 0 0 0 SHOT
+2 0 0 0 0
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 SAVE:perfectionist-history
+0.3 0 0 0 0 LOAD:perfectionist-history
+0.1 0 0 0 0 EXPECT:levelhistory:eq:1
+0.1 0 0 0 0 EXPECT:levelhistlast:eq:2
+0.1 0 0 0 0 EXPECT:levelhistgain:athletics:gt:0
+0.1 0 0 0 0 EXPECT:levelhistattrups:speed:eq:5
+0.1 0 0 0 0 EXPECT:levelhistbonus:speed:eq:3

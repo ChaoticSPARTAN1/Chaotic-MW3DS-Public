@@ -1,0 +1,11 @@
+# The Mods page opens the converted data pack selector.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:260:182
+0.3 0 0 0 0 EXPECT:screen:packs
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:160:72
+0.3 0 0 0 0 EXPECT:screen:packs
+0.3 0 0 0 0 TAP:260:222
+0.3 0 0 0 0 EXPECT:screen:mods

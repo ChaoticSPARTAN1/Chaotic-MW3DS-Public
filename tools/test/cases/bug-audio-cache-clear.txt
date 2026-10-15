@@ -1,0 +1,15 @@
+# start: Mournhold, Great Bazaar
+# Loading a save frees decoded sounds and resets the cache's byte accounting.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 TALK:rerlas_mon
+1 0 0 0
+0.3 0 0 0 0 KNOW:selling_off
+0.3 0 0 0 0 TOPIC:selling_off
+2 0 0 0
+0.1 0 0 0 0 EXPECT:audiocache:ge:1000
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 SAVE:audio-cache-clear
+0.5 0 0 0 0 LOAD:audio-cache-clear
+3 0 0 0
+0.1 0 0 0 0 EXPECT:audiocache:lt:800

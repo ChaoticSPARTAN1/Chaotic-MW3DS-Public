@@ -1,0 +1,48 @@
+# start: Mournhold, Great Bazaar
+# Become Tarvus's understudy, return the script, and step onto the stage.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 GIVE:daedric_longsword
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 TALK:meryn_othralas
+1 0 0 0
+0.3 0 0 0 0 KNOW:looks_like_Tarvus
+0.3 0 0 0 0 TOPIC:looks_like_Tarvus
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Performers:ge:10
+0.1 0 0 0 0 EXPECT:item:bk_playscript:ge:1
+0.3 0 0 0 0 TALK:meryn_othralas
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Performers:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TPIN:-1689:12:116:0
+120 0 0 0 0 UNTIL:reflocal:script_playscript,control:ge:1
+0.1 0 0 0 0 EXPECT:reflocal:script_playscript,control:ge:1
+30 0 0 0 0 MSG
+30 0 0 0 0 MSG
+30 0 0 0 0 MSG
+30 0 0 0 0 MSG
+30 0 0 0 0 MSG
+30 0 0 0 0 MSG
+30 0 0 0 0 MSG
+30 0 0 0 0 MSG
+30 0 0 0 0 MSG
+0.1 0 0 0 0 EXPECT:reflocal:script_playscript,control:ge:18
+120 0 0 0 0 KILL:dravil_indrano
+3 0 0 0 0 UNTIL:journal:MS_Performers:ge:50
+0.1 0 0 0 0 EXPECT:journal:MS_Performers:ge:50
+0.3 0 0 0 0 TALK:meryn_othralas
+1 0 0 0
+0.3 0 0 0 0 KNOW:assassin_would_attack
+0.3 0 0 0 0 TOPIC:assassin_would_attack
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:5
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Performers:ge:120
+0.1 0 0 0 0 EXPECT:item:gold_001:ge:100

@@ -1,0 +1,1351 @@
+// The character: journal, stats, character creation, level progress, death and the end
+#include <algorithm>
+#include <cctype>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <set>
+#include "audio.h"
+#include "linear.h"
+#include "log.h"
+#include "renderer.h"
+#include "screens.h"
+#include "session.h"
+
+// The questlines the journal's entries can be narrowed to, told apart by the start of the quest's id (A1_ / B5_ / C3_
+// main quest, MG_ Mages Guild ...); every other quest is "Other"
+static const struct { const char* name; const char* prefixes; } kQuestLines[] = {
+	{ "Main Quest", "a1_ a2_ b1_ b2_ b2a b2b b2c b3_ b4_ b5_ b6_ b7_ b8_ c0_ c2_ c3_ cx_" },
+	{ "Blades", "blades_" }, { "Fighters Guild", "fg_" }, { "Mages Guild", "mg_" }, { "Thieves Guild", "tg_" },
+	{ "Morag Tong", "mt_" }, { "Imperial Legion", "il_" }, { "Imperial Cult", "ic" }, { "Tribunal Temple", "tt_" },
+	{ "House Hlaalu", "hh_" }, { "House Redoran", "hr_" }, { "House Telvanni", "ht_" }, { "Daedric Quests", "da_" },
+	{ "Vampires", "va_" }, { "Tribunal", "tr_" }, { "Bloodmoon", "bm_" }, { "Other", "" },
+};
+static const int kQuestLineCount = (int)(sizeof(kQuestLines) / sizeof(kQuestLines[0]));
+static const int kJournalPageEntries = 10;
+
+// The questline of a quest (lowercase id): the index in kQuestLines
+static int questLine(const std::string& quest)
+{
+	for (int i = 0; i < kQuestLineCount - 1; i++)
+	{
+		const char* p = kQuestLines[i].prefixes;
+		while (*p)
+		{
+			const char* e = strchr(p, ' ');
+			size_t n = e ? (size_t)(e - p) : strlen(p);
+			// ("ic" is followed by the quest's number: IC0_ ... IC30_)
+			if (quest.compare(0, n, p, n) == 0 && (n != 2 || (quest.size() > 2 && (isdigit((u8)quest[2]) || quest[2] == '_'))))
+				return i;
+			p += n;
+			while (*p == ' ')
+				p++;
+		}
+	}
+	return kQuestLineCount - 1;
+}
+
+void Session::drawJournal()
+{
+	header(w.game.gmst("sjournal", "Journal"));
+	// Entries / Topics / Quests (L / R or tap), and Search
+	const UiInput& in = uiIn();
+	int tab = journalTab;
+	if ((in.down & KEY_L) && !journalPicking) tab = (tab + 2) % 3;
+	if ((in.down & KEY_R) && !journalPicking) tab = (tab + 1) % 3;
+	if (uiButton(4, 24, 72, 18, "Entries", tab == 0) && !journalPicking) tab = 0;
+	if (uiButton(78, 24, 72, 18, w.game.gmst("stopics", "Topics"), tab == 1) && !journalPicking) tab = 1;
+	if (uiButton(152, 24, 72, 18, "Quests", tab == 2) && !journalPicking) tab = 2;
+	// Search (tap: the system keyboard): the topics whose name holds the text, the entries that do
+	// (A belongs to the text's links and the topic index, so neither the tabs nor Search answer it)
+	bool searching = !journalSearch.empty();
+	if (uiButton(226, 24, searching ? 70 : 90, 18, searching ? journalSearch : "Search", searching) && !(in.down & KEY_A)
+		&& !journalPicking)
+	{
+		playSound(-1, "Menu Click");
+		wantText = TEXT_SEARCH;
+	}
+	// one tap on the X empties the search again
+	if (searching && uiButton(298, 24, 18, 18, "", false) && !journalPicking)
+	{
+		playSound(-1, "Menu Click");
+		journalSearch.clear();
+	}
+	if (searching)       // (the letter drawn by hand: the glyph sits a pixel right of a centred X)
+		uiText(298 + (18 - uiTextWidth("X", 0.5f)) / 2 - 1.0f, 24 + (18 - uiLineHeight(0.5f)) / 2, 0.5f, col::text, "X");
+	if (tab != journalTab)
+	{
+		journalTab = tab;
+		list2 = UiList();
+		journalTopic.clear();
+		journalQuest.clear();
+		journalShownKey = -1;
+		journalQuestKey = -1;
+	}
+	std::string find = lower(journalSearch);
+	auto found = [&](const std::string& text) { return find.empty() || lower(text).find(find) != std::string::npos; };
+	// The topics the journal has are links in its text, and open that topic (OpenMW's JournalBooks); the page is
+	// built and laid out again only when what it shows changes
+	std::vector<std::string> topics, topicKeys;
+	for (auto& t : w.topicLog)
+	{
+		topics.push_back(t.first);
+		topicKeys.push_back(lower(t.first));
+	}
+	auto page = [&](const std::string& key, auto build, size_t skip) {
+		long rev = (long)(std::hash<std::string>()(key + "|" + std::to_string(w.journal.size()) + "|"
+			+ std::to_string(w.topicLog.size())) & 0x7fffffff);
+		std::string text;
+		std::vector<UiLink> links;
+		if (rev != journalText.revision)
+		{
+			text = build();
+			for (auto& m : dialogueFindKeywords(text, topicKeys))
+				if (m.begin >= skip)
+					links.push_back({ m.begin, m.end, m.keyword });
+		}
+		uiPanel(4, 44, 312, 160);
+		int hit = uiLinkTextBox(journalText, rev, 6, 46, 308, 156, text, links, 0.5f, !journalPicking);
+		if (hit >= 0 && hit < (int)topics.size() && !journalPicking)
+		{
+			playSound(-1, "Menu Click");
+			journalTab = 1;
+			journalTopic = topics[hit];
+			list2 = UiList();
+			logf("journal: link to %s", journalTopic.c_str());
+		}
+	};
+	auto entryText = [&](const JournalLine& l) {
+		auto j = w.game.journals.find(l.quest);
+		// the quest's name (its "quest name" INFO); Morrowind.esm has none, and the id is no title
+		std::string title = j != w.game.journals.end() ? j->second.title : "";
+		return (title.empty() ? "" : title + "\n") + dialogueSubstitute(w, l.text, -1);
+	};
+	int pages = 1;
+	if (journalTab == 0)
+	{
+		// ZL / ZR: the questline before / after, past those with no entries (here, before the list below is
+		// built, so the page shows the new one at once)
+		if (!journalPicking && journalCatCount.size() == (size_t)kQuestLineCount + 1 && (in.down & (KEY_ZL | KEY_ZR)))
+		{
+			do
+				journalCat = (journalCat + ((in.down & KEY_ZR) ? 1 : kQuestLineCount)) % (kQuestLineCount + 1);
+			while (journalCat != 0 && journalCatCount[journalCat] == 0);
+			journalPage = 0;
+		}
+		// The entries in the questline and the search, newest first, worked out again only when one of them changes
+		long key = (long)(std::hash<std::string>()(std::to_string(journalCat) + "|" + find + "|"
+			+ std::to_string(w.journal.size())) & 0x7fffffff);
+		if (key != journalShownKey)
+		{
+			journalShownKey = key;
+			journalShown.clear();
+			journalCatCount.assign(kQuestLineCount + 1, 0);
+			for (int i = (int)w.journal.size() - 1; i >= 0; i--)
+			{
+				int line = questLine(lower(w.journal[i].quest));
+				if (!find.empty() && !found(entryText(w.journal[i])))
+					continue;
+				journalCatCount[0]++;
+				journalCatCount[line + 1]++;
+				if (journalCat == 0 || journalCat == line + 1)
+					journalShown.push_back(i);
+			}
+		}
+		pages = std::max(1, ((int)journalShown.size() + kJournalPageEntries - 1) / kJournalPageEntries);
+		// Y / X: the page before / after (the D-pad belongs to the text's links)
+		if (!journalPicking && (in.down & KEY_Y) && journalPage > 0)
+			journalPage--;
+		if (!journalPicking && (in.down & KEY_X) && journalPage < pages - 1)
+			journalPage++;
+		journalPage = std::max(0, std::min(journalPage, pages - 1));
+		page("entries|" + std::to_string(journalCat) + "|" + std::to_string(journalPage) + "|" + find, [&]() {
+			std::string text;
+			for (int k = journalPage * kJournalPageEntries; k < (int)journalShown.size() && k < (journalPage + 1) * kJournalPageEntries; k++)
+				text += entryText(w.journal[journalShown[k]]) + "\n\n";
+			if (text.empty())
+				text = !find.empty() ? "Nothing found." : w.journal.empty() ? "No entries yet." : "No entries for this questline.";
+			return text;
+		}, 0);
+	}
+	else if (journalTab == 2)
+	{
+		// The normal checklist shows discovered quests. The Catalog button explicitly reveals the full
+		// pack's journal titles; it never reveals future stages or entry text. A quest's finished flag
+		// comes from the save, not its numeric stage (quests may restart).
+		std::set<std::string> seen;
+		for (const auto& l : w.journal) seen.insert(l.quest);
+		for (const auto& q : w.journalIndex)
+			if (q.second > 0 && w.game.journals.count(q.first)) seen.insert(q.first);
+		auto title = [&](const std::string& id) {
+			auto it = w.game.journals.find(id);
+			return it != w.game.journals.end() && !it->second.title.empty() ? it->second.title : id;
+		};
+		auto rank = [&](const std::string& id) { return w.questFinished.count(id) ? 2 : seen.count(id) ? 0 : 1; };
+		// Only rebuild rows when quest state, search or filters change. Sorting and allocating the
+		// full GOTY catalog on every draw pushed Azahar below 7 fps.
+		size_t revision = std::hash<std::string>()(find + "|" + std::to_string(journalCat) + "|"
+			+ std::to_string(journalAllQuests) + "|" + w.trackedQuest + "|" + std::to_string(w.journal.size()));
+		for (const auto& q : w.journalIndex)
+			revision ^= std::hash<std::string>()(q.first + "=" + std::to_string(q.second));
+		for (const auto& q : w.questFinished)
+			revision ^= std::hash<std::string>()("done:" + q);
+		long key = (long)(revision & 0x7fffffff);
+		if (key != journalQuestKey)
+		{
+			journalQuestKey = key;
+			journalQuestRows.clear();
+			journalQuestIds.clear();
+			journalQuestSeenCount = (int)seen.size();
+			journalQuestDoneCount = 0;
+			for (const auto& q : w.questFinished) if (w.game.journals.count(q)) journalQuestDoneCount++;
+			journalCatCount.assign(kQuestLineCount + 1, 0);
+			std::vector<std::string> quests(seen.begin(), seen.end());
+			if (journalAllQuests)
+				for (const auto& j : w.game.journals)
+					if (!j.second.entries.empty() && !seen.count(j.first)) quests.push_back(j.first);
+			std::sort(quests.begin(), quests.end(), [&](const std::string& a, const std::string& b) {
+				if (rank(a) != rank(b)) return rank(a) < rank(b);
+				return lower(title(a)) < lower(title(b));
+			});
+			for (const auto& q : quests)
+				if (found(title(q)) || found(q))
+				{
+					int group = questLine(q);
+					journalCatCount[0]++;
+					journalCatCount[group + 1]++;
+					if (journalCat == 0 || journalCat == group + 1)
+					{
+						journalQuestRows.push_back(std::string(rank(q) == 2 ? "[Done] " : rank(q) == 1 ? "[New] " : "[Active] ")
+							+ title(q) + (w.trackedQuest == q ? "  *" : ""));
+						journalQuestIds.push_back(q);
+					}
+				}
+		}
+		if (journalQuest.empty())
+		{
+			uiText(8, 47, 0.36f, col::textDim, "Seen " + std::to_string(journalQuestSeenCount) + " / "
+				+ std::to_string(w.game.journals.size()) + "    Complete " + std::to_string(journalQuestDoneCount));
+			if (journalQuestRows.empty())
+				uiTextCentered(160, 110, 0.45f, col::textDim, seen.empty() && !journalAllQuests ? "No quests yet." : "Nothing found.");
+			int pick = uiList(list2, 4, 61, 312, 143, journalQuestRows, 0.45f, !journalPicking);
+			if (pick >= 0 && pick < (int)journalQuestIds.size()) journalQuest = journalQuestIds[pick];
+		}
+		else
+		{
+			std::string q = journalQuest;
+			page("quest|" + q + "|" + std::to_string(w.getJournal(q)), [&]() {
+				std::string text = title(q) + "\n";
+				if (!seen.count(q)) return text + "Not started. Journal details are hidden.\n";
+				text += std::string(w.questFinished.count(q) ? "Completed" : "Active")
+					+ "  Stage " + std::to_string(w.getJournal(q)) + "\n\n";
+				for (auto it = w.journal.rbegin(); it != w.journal.rend(); ++it)
+					if (it->quest == q)
+					{
+						text += dialogueSubstitute(w, it->text, -1);
+						break;
+					}
+				return text;
+			}, 0);
+		}
+	}
+	else if (journalTopic.empty())
+	{
+		// the topics heard about, alphabetically
+		std::vector<std::string> names;
+		for (auto& t : topics)
+			if (found(t))
+				names.push_back(t);
+		if (names.empty())
+			uiTextCentered(160, 110, 0.45f, col::textDim, topics.empty() ? "No topics yet." : "Nothing found.");
+		int pick = uiList(list2, 4, 44, 312, 160, names, 0.45f, true);
+		if (pick >= 0 && pick < (int)names.size())
+			journalTopic = names[pick];
+	}
+	else
+	{
+		// the topic's name above what was said about it; the name itself is no link
+		page("topic|" + journalTopic, [&]() {
+			std::string text = journalTopic + "\n\n";
+			for (auto& l : w.topicLog[journalTopic])
+				text += l + "\n\n";
+			return text;
+		}, journalTopic.size());
+	}
+	// The questline list, over the page: every questline with entries, how many each
+	if ((journalTab == 0 || journalTab == 2) && journalPicking)
+	{
+		std::vector<std::string> rows;
+		std::vector<int> cats;
+		for (int c = 0; c <= kQuestLineCount; c++)
+			if (c == 0 || journalCatCount[c] > 0)
+			{
+				rows.push_back(std::string(c == 0 ? "All Quests" : kQuestLines[c - 1].name) + "  (" + std::to_string(journalCatCount[c]) + ")");
+				cats.push_back(c);
+			}
+		uiRect(4, 44, 312, 160, C2D_Color32(0, 0, 0, 255));      // (the page under it hidden)
+		uiFrame(4, 44, 312, 160);
+		int pick = uiList(journalCatList, 6, 46, 308, 156, rows, 0.5f, true);
+		if (pick >= 0 && pick < (int)cats.size())
+		{
+			playSound(-1, "Menu Click");
+			journalCat = cats[pick];
+			journalPage = 0;
+			list2 = UiList();
+			journalPicking = false;
+		}
+		else if (in.down & KEY_B)
+			journalPicking = false;
+		uiConsume(KEY_A | KEY_B | KEY_UP | KEY_DOWN);
+	}
+	// the buttons below are for touch and B: the D-pad and A choose and open the links above
+	if (journalTab == 1 && !journalTopic.empty())
+	{
+		int b = -1;
+		std::string labels[2] = { w.game.gmst("sback", "Back"), w.game.gmst("sclose", "Close") };
+		for (int i = 0; i < 2; i++)
+			if (uiButton(4 + i * 158, 208, 154, 28, labels[i], false))
+				b = i;
+		if (b == 0 || (in.down & KEY_B))
+			journalTopic.clear();
+		else if (b == 1)
+			closeScreen();
+		return;
+	}
+	if (journalTab == 2)
+	{
+		bool wasDetail = !journalQuest.empty();
+		if (!journalQuest.empty())
+		{
+			bool tracked = w.trackedQuest == journalQuest;
+			bool canTrack = w.getJournal(journalQuest) > 0 && !w.questFinished.count(journalQuest);
+			if (uiButton(4, 208, 92, 28, tracked ? "Untrack" : "Track", tracked, tracked || canTrack))
+			{
+				w.dormantTrackedQuest.clear();
+				w.trackedQuest = tracked ? "" : journalQuest;
+			}
+			if (uiButton(100, 208, 76, 28, "Leads", false, tracked || canTrack))
+			{
+				w.dormantTrackedQuest.clear();
+				w.trackedQuest = journalQuest;
+				questTargetsFromCompletionist = false;
+				questHintsKey.clear();
+				openScreen(SCR_QUEST_TARGETS);
+				return;
+			}
+			if (uiButton(180, 208, 76, 28, "Quest list", false) || (in.down & KEY_B))
+			{
+				journalQuest.clear();
+				list2 = UiList();
+			}
+		}
+		else
+		{
+			std::string cat = journalCat == 0 ? "All Quests" : kQuestLines[journalCat - 1].name;
+			if (uiButton(4, 208, 118, 28, cat, journalPicking))
+			{
+				journalPicking = !journalPicking;
+				journalCatList = UiList();
+			}
+			if (uiButton(126, 208, 98, 28, journalAllQuests ? "Seen only" : "Catalog", false))
+			{
+				journalAllQuests = !journalAllQuests;
+				list2 = UiList();
+			}
+		}
+		if (uiButton(wasDetail ? 260 : 228, 208, wasDetail ? 56 : 88, 28, "Close", false)
+			|| (!wasDetail && (in.down & KEY_B)))
+			closeScreen();
+		return;
+	}
+	if (journalTab == 0)
+	{
+		// The questline (tap: the list of them), the page before / after, Close
+		std::string cat = journalCat == 0 ? "All Quests" : kQuestLines[journalCat - 1].name;
+		if (uiButton(4, 208, 118, 28, cat, journalPicking))
+		{
+			playSound(-1, "Menu Click");
+			journalPicking = !journalPicking;
+			// (the list opens on the questline shown)
+			journalCatList = UiList();
+			for (int c = 1; c <= journalCat; c++)
+				journalCatList.selected += journalCatCount[c] > 0 || c == journalCat;
+		}
+		auto arrow = [&](float bx, bool right, bool enabled) {
+			bool hit = uiButton(bx, 208, 32, 28, "", false, enabled);
+			u32 c = enabled ? col::text : col::textDim;
+			for (int k = 0; k < 5; k++)     // a small triangle, drawn by hand as the map's - and +
+				uiRect(right ? bx + 13 + k : bx + 18 - k, 222 - (4 - k), 1, (4 - k) * 2 + 1, c);
+			return hit;
+		};
+		// (the pages are the entries': the questline list over them has none, it scrolls)
+		if (!journalPicking)
+		{
+			if (arrow(126, false, journalPage > 0))
+			{
+				playSound(-1, "Menu Click");
+				journalPage--;
+			}
+			uiTextCentered(180, 208 + (28 - uiLineHeight(0.45f)) / 2, 0.45f, col::text,
+				std::to_string(journalPage + 1) + "/" + std::to_string(pages));
+			if (arrow(202, true, journalPage < pages - 1))
+			{
+				playSound(-1, "Menu Click");
+				journalPage++;
+			}
+		}
+		if ((uiButton(238, 208, 78, 28, w.game.gmst("sclose", "Close"), false) || (in.down & KEY_B)) && !journalPicking)
+			closeScreen();
+		return;
+	}
+	if (uiButton(4, 208, 312, 28, w.game.gmst("sclose", "Close"), false) || (in.down & KEY_B))
+		closeScreen();
+}
+
+// Completionist's comma-separated quest IDs are AND; dash-separated groups are OR.
+// The native journal provides the same finished flag and current stage used by the mod.
+static bool completionDone(const World& w, const std::string& logic)
+{
+	if (w.completionManual.count(logic)) return true;
+	size_t groupStart = 0;
+	while (groupStart < logic.size())
+	{
+		size_t groupEnd = logic.find('-', groupStart);
+		if (groupEnd == std::string::npos) groupEnd = logic.size();
+		bool all = true, any = false;
+		for (size_t start = groupStart; start < groupEnd;)
+		{
+			size_t end = logic.find(',', start);
+			if (end == std::string::npos || end > groupEnd) end = groupEnd;
+			std::string id = lower(logic.substr(start, end - start));
+			size_t first = id.find_first_not_of(" \t"), last = id.find_last_not_of(" \t");
+			if (first != std::string::npos)
+			{
+				id = id.substr(first, last - first + 1);
+				any = true;
+				if (!w.questFinished.count(id) && w.getJournal(id) < 100) all = false;
+			}
+			start = end + 1;
+		}
+		if (any && all) return true;
+		groupStart = groupEnd + 1;
+	}
+	return false;
+}
+
+// A catalog row can name several quests. Only offer live guidance for a quest
+// actually started in this save; an undiscovered branch must not reveal a lead.
+static std::string completionActiveQuest(const World& w, const std::string& logic)
+{
+	std::string best;
+	int bestStage = 0;
+	for (size_t start = 0; start < logic.size();)
+	{
+		size_t end = logic.find_first_of(",-", start);
+		if (end == std::string::npos) end = logic.size();
+		std::string id = lower(logic.substr(start, end - start));
+		size_t first = id.find_first_not_of(" \t"), last = id.find_last_not_of(" \t");
+		if (first != std::string::npos)
+		{
+			id = id.substr(first, last - first + 1);
+			int stage = w.getJournal(id);
+			if (stage > bestStage && !w.questFinished.count(id)) { best = id; bestStage = stage; }
+		}
+		start = end + 1;
+	}
+	return best;
+}
+
+// Show the actual journal progress behind a catalog row, including each part
+// of an AND group and alternate OR paths. The catalog's prose is only a quest
+// summary; the journal entry tells the player what has happened in this save.
+static std::string completionProgress(const World& w, const std::string& logic)
+{
+	std::string result = "Journal progress\n";
+	bool alternate = logic.find('-') != std::string::npos;
+	int group = 0;
+	for (size_t groupStart = 0; groupStart < logic.size();)
+	{
+		size_t groupEnd = logic.find('-', groupStart);
+		if (groupEnd == std::string::npos) groupEnd = logic.size();
+		if (alternate) result += "\nPath " + std::to_string(++group) + ":\n";
+		for (size_t start = groupStart; start < groupEnd;)
+		{
+			size_t end = logic.find(',', start);
+			if (end == std::string::npos || end > groupEnd) end = groupEnd;
+			std::string id = lower(logic.substr(start, end - start));
+			size_t first = id.find_first_not_of(" \t"), last = id.find_last_not_of(" \t");
+			if (first != std::string::npos)
+			{
+				id = id.substr(first, last - first + 1);
+				int stage = w.getJournal(id);
+				bool finished = w.questFinished.count(id) || stage >= 100;
+				auto quest = w.game.journals.find(id);
+				std::string title = quest == w.game.journals.end() || quest->second.title.empty()
+					? id : quest->second.title;
+				result += std::string(finished ? "[Done] " : stage > 0 ? "[Active] " : "[    ] ") + title;
+				if (stage > 0) result += " (stage " + std::to_string(stage) + ")";
+				result += "\n";
+				if (stage > 0)
+					for (auto line = w.journal.rbegin(); line != w.journal.rend(); ++line)
+						if (lower(line->quest) == id)
+						{
+							result += "  " + line->text + "\n";
+							break;
+						}
+			}
+			start = end + 1;
+		}
+		groupStart = groupEnd + 1;
+	}
+	return result;
+}
+
+void Session::drawCompletionist()
+{
+	if (!completionCatalogLoaded)
+	{
+		completionCatalogLoaded = true;
+		completionQuests.clear();
+		completionCategories.clear();
+		std::string path = std::string(w.dataDir ? w.dataDir : "") + "/completionist.tsv";
+		FILE* file = fopen(path.c_str(), "rb");
+		char buf[2048];
+		if (file && fgets(buf, sizeof(buf), file) && strncmp(buf, "MW3DS-COMP-1", 12) == 0)
+			while (fgets(buf, sizeof(buf), file))
+			{
+				std::string line = buf;
+				while (!line.empty() && (line.back() == '\n' || line.back() == '\r')) line.pop_back();
+				std::string fields[5];
+				size_t start = 0;
+				bool valid = true;
+				for (int i = 0; i < 4; i++)
+				{
+					size_t end = line.find('\t', start);
+					if (end == std::string::npos) { valid = false; break; }
+					fields[i] = line.substr(start, end - start);
+					start = end + 1;
+				}
+				if (!valid) continue;
+				fields[4] = line.substr(start);
+				if (fields[0].empty() || fields[1].empty() || fields[2].empty()) continue;
+				completionQuests.push_back({ fields[0], fields[1], fields[2], fields[3], fields[4] });
+				if (std::find(completionCategories.begin(), completionCategories.end(), fields[2]) == completionCategories.end())
+					completionCategories.push_back(fields[2]);
+			}
+		if (file) fclose(file);
+		std::sort(completionCategories.begin(), completionCategories.end());
+	}
+	header("Completionist");
+	const UiInput& in = uiIn();
+	if (completionQuests.empty())
+	{
+		uiTextCentered(160, 91, 0.45f, col::text, "Completionist catalog is missing.");
+		uiTextCentered(160, 115, 0.38f, col::textDim, "Rebuild the private data pack with the mod installed.");
+	}
+	else if (completionSelected >= 0 && completionSelected < (int)completionQuests.size())
+	{
+		const CompletionQuest& q = completionQuests[completionSelected];
+		const bool done = completionDone(w, q.logic);
+		const std::string activeQuest = completionActiveQuest(w, q.logic);
+		std::string info = q.name + "\n" + (done ? "Completed" : "Not completed") + "\n\n"
+			+ completionProgress(w, q.logic) + "\n" + q.text + "\n\n"
+			+ q.category + " / " + q.subcategory;
+		uiPanel(4, 27, 312, 139);
+		uiTextBox(scroll, 9, 33, 302, 127, info);
+		if (uiButton(4, 172, 312, 28, "Track active quest / Leads", false, !activeQuest.empty()))
+		{
+			w.dormantTrackedQuest.clear();
+			w.trackedQuest = activeQuest;
+			questTargetsFromCompletionist = true;
+			list2 = UiList();
+			openScreen(SCR_QUEST_TARGETS);
+			return;
+		}
+		bool manual = w.completionManual.count(q.logic) != 0;
+		if (uiButton(4, 208, 152, 28, manual ? "Unmark manual" : "Mark done"))
+		{
+			if (manual) w.completionManual.erase(q.logic);
+			else w.completionManual.insert(q.logic);
+		}
+	}
+	else
+	{
+		std::vector<int> indices;
+		std::vector<std::string> rows;
+		int done = 0;
+		for (size_t i = 0; i < completionQuests.size(); i++)
+		{
+			const CompletionQuest& q = completionQuests[i];
+			if (completionCategory > 0 && q.category != completionCategories[completionCategory - 1]) continue;
+			const bool complete = completionDone(w, q.logic);
+			done += complete;
+			indices.push_back((int)i);
+			std::string label = std::string(complete ? "[Done] " : "[    ] ") + q.name;
+			while (label.size() > 4 && uiTextWidth(label, 0.42f) > 296.0f) label.pop_back();
+			rows.push_back(label);
+		}
+		uiText(9, 27, 0.40f, col::text, std::to_string(done) + " / " + std::to_string(indices.size()) + " quests completed");
+		int picked = uiList(completionList, 5, 48, 310, 154, rows, 0.42f, true);
+		if (picked >= 0 && picked < (int)indices.size())
+		{
+			completionSelected = indices[picked];
+			scroll = UiScroll();
+		}
+	}
+	if (completionSelected >= 0)
+	{
+		if (uiButton(160, 208, 156, 28, "Quest list") || (in.down & KEY_B)) completionSelected = -1;
+	}
+	else
+	{
+		std::string category = completionCategory == 0 ? "All categories" : completionCategories[completionCategory - 1];
+		while (category.size() > 4 && uiTextWidth(category, 0.42f) > 186.0f) category.pop_back();
+		if (uiButton(4, 208, 200, 28, category))
+		{
+			completionCategory = (completionCategory + 1) % ((int)completionCategories.size() + 1);
+			completionList = UiList();
+		}
+		if (uiButton(208, 208, 108, 28, "Back") || (in.down & KEY_B))
+		{
+			closeScreen();
+			modsMorePage = true;
+			openScreen(SCR_MODS);
+		}
+	}
+}
+
+void Session::drawPerfectionist()
+{
+	if (!w.stats.skillTrackerReady) resetSkillTracker();
+	const UiInput& in = uiIn();
+	const PlayerStats& s = w.stats;
+	header("Perfectionist", perfectionHistoryPage ? "Level history" : "This level");
+	if (perfectionHistoryPage)
+	{
+		if (perfectionHistorySelected >= 0 && perfectionHistorySelected < (int)s.levelHistory.size())
+		{
+			const LevelGainRecord& record = s.levelHistory[perfectionHistorySelected];
+			std::string details = "Level " + std::to_string(record.level) + "\n\nChosen attributes\n";
+			for (int i = 0; i < 3; i++)
+				if (record.picked[i] >= 0)
+					details += attrName(w, record.picked[i]) + "  +" + std::to_string(record.bonuses[i]) + "\n";
+			details += "\nSkill gains\n";
+			bool anyGain = false;
+			const ClassDef* cls = w.playerClass();
+			for (int k = 0; k < 27 && k < (int)w.game.skills.size(); k++)
+			{
+				if (record.skills[k] <= 0) continue;
+				anyGain = true;
+				const char* group = "Misc";
+				if (cls) for (int i = 0; i < 5; i++)
+				{
+					if (cls->major[i] == k) group = "Major";
+					if (cls->minor[i] == k) group = "Minor";
+				}
+				details += skillName(w, k) + "  +" + std::to_string(record.skills[k]) + "  [" + group + "]\n";
+			}
+			if (!anyGain) details += "No skill gains were recorded.\n";
+			uiPanel(4, 27, 312, 174);
+			uiTextBox(scroll, 9, 33, 302, 162, details);
+			if (uiButton(112, 208, 96, 28, "Levels") || (in.down & KEY_B))
+			{
+				perfectionHistorySelected = -1;
+				scroll = UiScroll();
+			}
+			return;
+		}
+		uiText(9, 28, 0.41f, col::textDim, "Recorded levels, newest first (up to 128).");
+		std::vector<std::string> rows;
+		for (int i = (int)s.levelHistory.size() - 1; i >= 0; i--)
+		{
+			const LevelGainRecord& record = s.levelHistory[i];
+			int total = 0;
+			for (int gain : record.skills) total += gain;
+			rows.push_back("Level " + std::to_string(record.level) + "  -  " + std::to_string(total) + " skill gains");
+		}
+		if (rows.empty()) uiText(9, 75, 0.43f, col::text, "History starts with your next level up.");
+		else
+		{
+			int picked = uiList(perfectionHistoryList, 5, 52, 310, 149, rows, 0.47f, true);
+			if (picked >= 0 && picked < (int)rows.size())
+			{
+				perfectionHistorySelected = (int)rows.size() - 1 - picked;
+				scroll = UiScroll();
+			}
+		}
+		if (uiButton(208, 208, 108, 28, "Current") || (in.down & KEY_B))
+		{
+			perfectionHistoryPage = false;
+			perfectionHistorySelected = -1;
+		}
+		return;
+	}
+	if (perfectionSelected >= 0 && perfectionSelected < 8)
+	{
+		int a = perfectionSelected, gains = 0;
+		std::string details = attrName(w, a) + "\n\n";
+		const ClassDef* cls = w.playerClass();
+		bool anyGain = false;
+		for (int k = 0; k < 27 && k < (int)w.game.skills.size(); k++)
+			if (w.game.skills[k].attribute == a)
+			{
+				int increase = std::max(0, baseSkill(k) - s.skillLevelStart[k]);
+				gains += increase;
+				if (!increase) continue;
+				anyGain = true;
+				const char* group = "Misc";
+				if (cls) for (int i = 0; i < 5; i++)
+				{
+					if (cls->major[i] == k) group = "Major";
+					if (cls->minor[i] == k) group = "Minor";
+				}
+				details += skillName(w, k) + "  +" + std::to_string(increase) + "  [" + group + "]\n";
+			}
+		if (!anyGain) details += "No skill gains tracked this level.\n";
+		int multiplier = attrMultiplier(a);
+		details += "\n" + std::to_string(gains) + " gains  /  x" + std::to_string(multiplier) + " at next level";
+		details += "\nMajor and minor gains also advance level progress.";
+		uiPanel(4, 27, 312, 174);
+		uiTextBox(scroll, 9, 33, 302, 162, details);
+		if (uiButton(112, 208, 96, 28, "Attributes") || (in.down & KEY_B)) perfectionSelected = -1;
+		return;
+	}
+	uiText(9, 27, 0.42f, col::text, "Level " + std::to_string(s.level) + "  -  " + std::to_string(s.levelProgress) + "/" + std::to_string(levelUpTotal()) + " class skill gains");
+	uiBar(9, 46, 302, 8, levelUpTotal() > 0 ? std::min(1.0f, (float)s.levelProgress / levelUpTotal()) : 0.0f, col::header);
+	std::vector<std::string> rows;
+	for (int a = 0; a < 8; a++)
+	{
+		int gains = 0;
+		for (int k = 0; k < 27 && k < (int)w.game.skills.size(); k++)
+			if (w.game.skills[k].attribute == a) gains += std::max(0, baseSkill(k) - s.skillLevelStart[k]);
+		int multiplier = attrMultiplier(a);
+		rows.push_back(attrName(w, a) + "  x" + std::to_string(multiplier) + "  (" + std::to_string(gains) + " gains)");
+	}
+	int picked = uiList(perfectionList, 5, 60, 310, 141, rows, 0.47f, true);
+	if (picked >= 0 && picked < 8) { perfectionSelected = picked; scroll = UiScroll(); }
+	if (uiButton(4, 208, 100, 28, "History"))
+	{
+		perfectionHistoryPage = true;
+		perfectionHistoryList = UiList();
+		perfectionHistorySelected = -1;
+	}
+	if (uiButton(208, 208, 108, 28, "Back") || (in.down & KEY_B))
+	{
+		closeScreen();
+		modsMorePage = true;
+		openScreen(SCR_MODS);
+	}
+}
+
+void Session::drawQuestTargets()
+{
+	refreshQuestHints();
+	const UiInput& in = uiIn();
+	if (questConditionsPage && questConditionsHint >= 0 && questConditionsHint < (int)questHints.size())
+	{
+		const QuestHint& hint = questHints[questConditionsHint];
+		header("Lead Conditions", hint.label);
+		uiText(10, 27, 0.38f, col::textDim, "Shared by every path to this stage:");
+		std::vector<std::string> conditions;
+		for (const QuestProgress& progress : hint.progress)
+		{
+			int count = questHintCount(progress);
+			std::string line = std::string(count >= progress.needed ? "[x] " : "[ ] ")
+				+ progress.name + "  " + std::to_string(count) + "/" + std::to_string(progress.needed)
+				+ (progress.type == 'D' ? " defeated" : progress.type == 'I' ? " carried"
+					: progress.type == 'G' ? " progress" : " journal");
+			while (line.size() > 4 && uiTextWidth(line, 0.4f) > 280.0f)
+				line = line.substr(0, line.size() - 4) + "...";
+			conditions.push_back(std::move(line));
+		}
+		uiList(list2, 6, 49, 308, 130, conditions, 0.4f, true);
+		uiText(10, 185, 0.36f, col::textDim, "Other conditions may also apply.");
+		if (uiButton(4, 208, 312, 28, "Back to Leads") || (in.down & KEY_B))
+		{
+			questConditionsPage = false;
+			list2 = UiList();
+			list2.selected = questConditionsHint;
+		}
+		return;
+	}
+	questConditionsPage = false;
+	const auto found = w.game.journals.find(w.trackedQuest);
+	const std::string questName = found != w.game.journals.end() && !found->second.title.empty()
+		? found->second.title : w.trackedQuest;
+	header("Quest Leads", questName);
+	uiText(10, 27, 0.38f, col::textDim, questHintsDataReady
+		? std::to_string(questHints.size()) + " possible next-stage locations"
+		: "Quest target data is not in this pack.");
+	std::vector<std::string> rows;
+	for (size_t k = 0; k < questHints.size(); k++)
+	{
+		const QuestHint& hint = questHints[k];
+		bool selected = w.trackedLeadQuest == w.trackedQuest
+			&& w.trackedLeadStage == w.getJournal(w.trackedQuest) && w.trackedLeadIndex == (int)k
+			&& w.trackedLeadId == hint.id && w.trackedLeadCell == hint.cell;
+		std::string label = (selected ? "> " : "  ") + hint.label + "  -  "
+			+ (hint.cell.empty() ? "Outside" : hint.cell);
+		while (label.size() > 4 && uiTextWidth(label, 0.42f) > 280.0f)
+			label = label.substr(0, label.size() - 4) + "...";
+		rows.push_back(std::move(label));
+	}
+	if (rows.empty())
+		uiTextCentered(160, 100, 0.42f, col::textDim, "Use a manual quest pin on the map.");
+	else
+	{
+		int pick = uiList(list2, 6, 49, 308, 130, rows, 0.42f, true);
+		if (list2.selected >= 0 && list2.selected < (int)questHints.size())
+		{
+			const QuestHint& hint = questHints[list2.selected];
+			if (!hint.progress.empty())
+			{
+				int met = 0;
+				for (const QuestProgress& progress : hint.progress)
+					if (questHintCount(progress) >= progress.needed) met++;
+				std::string progress = hint.progress.size() == 1
+					? "One condition: " + std::to_string(questHintCount(hint.progress[0])) + "/"
+						+ std::to_string(hint.progress[0].needed) + " " + hint.progress[0].name
+					: "Shared conditions met: " + std::to_string(met) + "/" + std::to_string(hint.progress.size());
+				while (progress.size() > 4 && uiTextWidth(progress, 0.36f) > 300.0f)
+					progress = progress.substr(0, progress.size() - 4) + "...";
+				uiText(10, 185, 0.36f, col::textDim, progress);
+			}
+		}
+		if (pick >= 0 && pick < (int)questHints.size())
+		{
+			const QuestHint& hint = questHints[pick];
+			w.trackedLeadQuest = w.trackedQuest;
+			w.trackedLeadId = hint.id;
+			w.trackedLeadCell = hint.cell;
+			w.trackedLeadStage = w.getJournal(w.trackedQuest);
+			w.trackedLeadIndex = pick;
+			bool local = !hint.cell.empty() && lower(hint.cell) == lower(w.cellName());
+			mapTools = mapLayersPage = false;
+			mapViewSet = false;
+			if (hint.cell.empty() && w.game.map.unitsPerPixel > 0.0f)
+			{
+				mapLocal = false;
+				const MapDef& map = w.game.map;
+				mapCX = (hint.pos[0] - map.originX) / map.unitsPerPixel;
+				mapCY = map.height - (hint.pos[1] - map.originY) / map.unitsPerPixel;
+				mapViewSet = true;
+			}
+			else if (local)
+			{
+				mapLocal = true;
+				if (localSize > 0.0f && localMapCell == (w.cells[w.current].interior ? w.current : -2))
+				{
+					mapCX = (hint.pos[0] - localMin[0]) / localSize * 256.0f;
+					mapCY = (localMin[1] + localSize - hint.pos[1]) / localSize * 256.0f;
+					mapViewSet = true;
+				}
+			}
+			else
+			{
+				// An interior has local coordinates; centre the outside map on its named town,
+				// never pretend those room coordinates are a precise world-map position.
+				std::string area = hint.cell.substr(0, hint.cell.find(','));
+				bool placed = false;
+				for (const MapLabel& place : w.game.map.labels)
+					if (lower(place.text) == lower(area) && w.game.map.unitsPerPixel > 0.0f)
+					{
+						const MapDef& map = w.game.map;
+						mapLocal = false;
+						mapCX = (place.x - map.originX) / map.unitsPerPixel;
+						mapCY = map.height - (place.y - map.originY) / map.unitsPerPixel;
+						mapViewSet = placed = true;
+						break;
+					}
+				if (!placed)
+				{
+					notify("Lead is in " + hint.cell + ". Enter that cell to see its local marker.");
+					return;
+				}
+			}
+			openScreen(SCR_MAP);
+			if (!hint.cell.empty() && !local)
+				notify("Lead is inside " + hint.cell + ". Map shows the surrounding area.");
+			return;
+		}
+	}
+	if (uiButton(4, 208, 100, 28, "Map / Pin") || (in.down & KEY_X))
+	{
+		mapTools = mapLayersPage = false;
+		openScreen(SCR_MAP);
+		notify("Pan to the destination, then tap Tools > Quest pin.");
+	}
+	else if (uiButton(108, 208, 100, 28, "Conditions", false,
+		list2.selected >= 0 && list2.selected < (int)questHints.size() && !questHints[list2.selected].progress.empty()))
+	{
+		questConditionsHint = list2.selected;
+		questConditionsPage = true;
+		list2 = UiList();
+	}
+	else if (uiButton(212, 208, 104, 28, "Back") || (in.down & KEY_B))
+	{
+		Screen previous = questTargetsFromCompletionist ? SCR_COMPLETIONIST : SCR_JOURNAL;
+		questTargetsFromCompletionist = false;
+		openScreen(previous);
+	}
+}
+
+static std::string statsText(Session& ss, bool progress)
+{
+	World& w = ss.w;
+	const PlayerStats& s = w.stats;
+	std::string race, cls, sign;
+	for (auto& r : w.game.races)
+		if (lower(r.id) == lower(s.race)) race = r.name;
+	const ClassDef* c = w.playerClass();
+	if (c) cls = c->name;
+	if (const BirthDef* b = w.birthsign()) sign = b->name;
+	char buf[128];
+	std::string t = "Name: " + s.name + "\nRace: " + race + (s.female ? " (female)" : " (male)") +
+		"\nClass: " + cls + "\nSign: " + sign + (progress ? "" : "\nLevel: " + std::to_string(s.level)) + "\n\n";
+	snprintf(buf, sizeof(buf), "Health %d   Magicka %d   Fatigue %d\n\n", (int)s.healthMax, (int)s.magickaMax, (int)s.fatigueMax);
+	t += buf;
+	for (int i = 0; i < 8; i++)
+		t += attrName(w, i) + ": " + std::to_string(s.attributes[i]) + (i % 2 ? "\n" : "     ");
+	auto section = [&](const char* title, auto pred) {
+		t += std::string("\n") + title + "\n";
+		for (int k = 0; k < 27; k++)
+			if (pred(k))
+			{
+				t += "  " + skillName(w, k) + ": " + std::to_string(s.skills[k]);
+				// Progress towards the next point
+				if (progress && s.skills[k] < 100)
+					t += "  (" + std::to_string((int)(100.0f * s.skillProgress[k] / ss.skillNeed(k))) + "%)";
+				t += "\n";
+			}
+	};
+	auto inList = [](const int* arr, int k) { for (int i = 0; i < 5; i++) if (arr[i] == k) return true; return false; };
+	if (c)
+	{
+		section("Major Skills", [&](int k) { return inList(c->major, k); });
+		section("Minor Skills", [&](int k) { return inList(c->minor, k); });
+		section("Misc Skills", [&](int k) { return !inList(c->major, k) && !inList(c->minor, k); });
+	}
+	// Factions (rank, reputation there), reputation, bounty
+	if (!w.pcRank.empty())
+	{
+		t += "\nFactions\n";
+		for (auto& f : w.pcRank)
+		{
+			t += "  " + w.game.factionName(f.first) + ": " + w.game.rankName(f.first, f.second);
+			auto rep = w.pcFacRep.find(f.first);
+			if (rep != w.pcFacRep.end() && rep->second)
+				t += "  (reputation " + std::to_string(rep->second) + ")";
+			if (w.pcExpelled.count(f.first))
+				t += "  - expelled";
+			t += "\n";
+		}
+	}
+	t += "\nReputation: " + std::to_string(w.pcReputation) + "   Bounty: " + std::to_string(w.bounty) + "\n";
+	return t;
+}
+
+void Session::drawStats()
+{
+	if (!w.stats.skillTrackerReady) resetSkillTracker();
+	const UiInput& in = uiIn();
+	if (in.down & KEY_X) { statsTracker = !statsTracker; scroll = UiScroll(); }
+	header(statsTracker ? "Skill Tracker" : "Stats", dateText());
+	uiPanel(4, 24, 312, 180);
+	// Progress towards the next level: major and minor skill increases out of iLevelUpTotal
+	const PlayerStats& s = w.stats;
+	int total = levelUpTotal();
+	uiText(8, 27, 0.45f, col::header, w.game.gmst("slevel", "Level") + " " + std::to_string(s.level));
+	uiBar(76, 30, 190, 10, total > 0 ? fminf(1.0f, (float)s.levelProgress / total) : 0.0f, col::header);
+	uiTextRight(312, 27, 0.42f, s.levelProgress >= total ? col::header : col::text,
+		std::to_string(s.levelProgress) + "/" + std::to_string(total));
+	std::string text;
+	if (!statsTracker)
+		text = statsText(*this, true);
+	else
+	{
+		const ClassDef* cls = w.playerClass();
+		auto classSkill = [&](int k) {
+			if (!cls) return std::string("Misc");
+			for (int i = 0; i < 5; i++)
+			{
+				if (cls->major[i] == k) return std::string("Major");
+				if (cls->minor[i] == k) return std::string("Minor");
+			}
+			return std::string("Misc");
+		};
+		text = "Attribute multipliers at the next level:\n";
+		for (int a = 0; a < 8; a++)
+		{
+			text += "\n" + attrName(w, a) + " x" + std::to_string(attrMultiplier(a)) +
+				" (" + std::to_string(s.attrSkillUps[a]) + " skill gains)\n";
+			bool found = false;
+			for (int k = 0; k < 27 && k < (int)w.game.skills.size(); k++)
+			{
+				if (w.game.skills[k].attribute != a) continue;
+				int now = baseSkill(k), was = s.skillLevelStart[k];
+				if (now <= was) continue;
+				text += "  " + skillName(w, k) + " +" + std::to_string(now - was) +
+					" [" + classSkill(k) + "] " + std::to_string(was) + " > " + std::to_string(now) + "\n";
+				found = true;
+			}
+			if (!found) text += "  No skill gains tracked yet.\n";
+		}
+		text += "\nThe tracker starts when first opened. Earlier gains in an old save are not listed.\n";
+	}
+	uiTextBox(scroll, 6, 44, 308, 158, text);
+	int b = buttonRow({ w.game.gmst("sclose", "Close"), statsTracker ? "Stats" : "Tracker" }, focus);
+	if (b == 0 || (uiIn().down & KEY_B))
+		closeScreen();
+	else if (b == 1) { statsTracker = !statsTracker; scroll = UiScroll(); }
+}
+
+void Session::resetSkillTracker()
+{
+	for (int k = 0; k < 27; k++)
+		w.stats.skillLevelStart[k] = baseSkill(k);
+	w.stats.skillTrackerReady = true;
+}
+
+// ---- character creation
+
+void Session::drawRace()
+{
+	header("Choose your race");
+	std::vector<const RaceDef*> races;
+	std::vector<std::string> rows;
+	for (auto& r : w.game.races)
+		if (r.playable)
+		{
+			races.push_back(&r);
+			rows.push_back(r.name);
+		}
+	int pick = uiList(list, 4, 24, 116, 212, rows);
+	const RaceDef* r = races[list.selected < (int)races.size() ? list.selected : 0];
+	// the face in the preview (top screen) follows the choice at once
+	if (lower(w.stats.race) != lower(r->id))
+	{
+		w.stats.race = r->id;
+		w.stats.head.clear();
+		w.stats.hair.clear();
+	}
+
+	std::string text = r->desc + "\n\nSkill bonuses:\n";
+	for (auto& b : r->skillBonus)
+		text += "  " + skillName(w, b.first) + " +" + std::to_string(b.second) + "\n";
+	text += "\nAttributes (" + std::string(w.stats.female ? "female" : "male") + "):\n";
+	for (int i = 0; i < 8; i++)
+		text += "  " + attrName(w, i) + " " + std::to_string(r->attributes[i][w.stats.female ? 1 : 0]) + "\n";
+	uiPanel(124, 24, 192, 96);
+	uiTextBox(scroll, 126, 26, 188, 92, text, 0.45f, false);
+
+	const UiInput& in = uiIn();
+	// Head and hair: < > through the race's own (the face shows on the top screen)
+	for (int hair = 0; hair < 2; hair++)
+	{
+		const auto* list2 = playerHeadChoices(w, hair != 0);
+		float y = 124 + hair * 20;
+		int n = list2 ? (int)list2->size() : 0, cur = 0;
+		std::string& chosen = hair ? w.stats.hair : w.stats.head;
+		for (int k = 0; k < n; k++)
+			if ((*list2)[k].first == chosen)
+				cur = k;
+		uiText(128, y + 3, 0.42f, col::text, std::string(hair ? w.game.gmst("shair", "Hair") : w.game.gmst("sface", "Face"))
+			+ "  " + std::to_string(n ? cur + 1 : 0) + " / " + std::to_string(n));
+		int step = 0;
+		if (uiButton(252, y, 30, 18, "<")) step = -1;
+		if (uiButton(286, y, 30, 18, ">")) step = 1;
+		if (step && n)
+		{
+			cur = (cur + step + n) % n;
+			chosen = (*list2)[cur].first;
+			playSound(-1, "Menu Click");
+		}
+	}
+	if (uiButton(124, 164, 94, 24, "Male", !w.stats.female) || (in.down & KEY_L)) w.stats.female = false;
+	if (uiButton(222, 164, 94, 24, "Female", w.stats.female) || (in.down & KEY_R)) w.stats.female = true;
+	if (uiButton(124, 196, 192, 36, w.game.gmst("sok", "OK"), true) || (pick >= 0 && (in.down & KEY_A)))
+	{
+		w.stats.race = r->id;
+		w.recomputeStats();
+		logf("chargen: race %s %s", r->id.c_str(), w.stats.female ? "female" : "male");
+		closeScreen();
+	}
+}
+
+void Session::drawClassMethod()
+{
+	header("Class");
+	uiPanel(4, 28, 312, 60);
+	uiTextBox(scroll, 6, 34, 308, 50, "Socucius Ergalla needs to record your class. How would you like to do this?", 0.5f, false);
+	const UiInput& in = uiIn();
+	if (in.down & KEY_DOWN) focus = (focus + 1) % 2;
+	if (in.down & KEY_UP) focus = (focus + 1) % 2;
+	if (uiButton(20, 104, 280, 40, w.game.gmst("sclasschoicemenu1", "Answer his questions"), focus == 0))
+	{
+		openScreen(SCR_CLASS_QUIZ);
+		quizIndex = 0;
+		quizScroll = UiScroll();
+		quizCounts[0] = quizCounts[1] = quizCounts[2] = 0;
+		if (!w.game.quiz.empty())
+			say(-1, w.game.quiz[0].sound, "");
+	}
+	else if (uiButton(20, 154, 280, 40, w.game.gmst("sclasschoicemenu2", "Pick from the class list"), focus == 1))
+		openScreen(SCR_CLASS_LIST);
+}
+
+static std::string classText(World& w, const ClassDef& c)
+{
+	std::string t = "Specialization: " + specName(w, c.specialization) + "\nFavored: " +
+		attrName(w, c.attributes[0]) + ", " + attrName(w, c.attributes[1]) + "\n\nMajor skills:\n";
+	for (int i = 0; i < 5; i++) t += "  " + skillName(w, c.major[i]) + "\n";
+	t += "Minor skills:\n";
+	for (int i = 0; i < 5; i++) t += "  " + skillName(w, c.minor[i]) + "\n";
+	return t + "\n" + c.desc;
+}
+
+void Session::drawClassList()
+{
+	header("Choose your class");
+	std::vector<const ClassDef*> classes;
+	std::vector<std::string> rows;
+	for (auto& c : w.game.classes)
+		if (c.playable)
+		{
+			classes.push_back(&c);
+			rows.push_back(c.name);
+		}
+	int pick = uiList(list, 4, 24, 116, 212, rows);
+	const ClassDef* c = classes[list.selected < (int)classes.size() ? list.selected : 0];
+	uiPanel(124, 24, 192, 168);
+	uiTextBox(scroll, 126, 26, 188, 164, classText(w, *c), 0.45f, false);
+	if (uiButton(124, 196, 192, 36, w.game.gmst("sok", "OK"), true) || (pick >= 0 && (uiIn().down & KEY_A)))
+	{
+		w.stats.cls = c->id;
+		w.recomputeStats();
+		logf("chargen: class %s", c->id.c_str());
+		closeScreen();
+	}
+}
+
+// Class from the question answers (combat / magic / stealth counts), as the original engine picks it
+static std::string generatedClass(const int* n)
+{
+	int combat = n[0], magic = n[1], stealth = n[2];
+	if (combat > 7) return "Warrior";
+	if (magic > 7) return "Mage";
+	if (stealth > 7) return "Thief";
+	switch (combat)
+	{
+	case 4: return "Rogue";
+	case 5: return stealth == 3 ? "Scout" : "Archer";
+	case 6: return stealth == 1 ? "Barbarian" : stealth == 3 ? "Crusader" : "Knight";
+	case 7: return "Warrior";
+	}
+	switch (magic)
+	{
+	case 4: return "Spellsword";
+	case 5: return "Witchhunter";
+	case 6: return combat == 2 ? "Sorcerer" : combat == 3 ? "Healer" : "Battlemage";
+	case 7: return "Mage";
+	}
+	switch (stealth)
+	{
+	case 3: return magic == 3 ? "Bard" : "Warrior";
+	case 5: return magic == 3 ? "Monk" : "Pilgrim";
+	case 6: return magic == 1 ? "Agent" : magic == 3 ? "Assassin" : "Acrobat";
+	case 7: return "Thief";
+	}
+	return "Warrior";
+}
+
+void Session::drawClassQuiz()
+{
+	if (quizIndex >= (int)w.game.quiz.size())
+	{
+		pickedClass = generatedClass(quizCounts);
+		openScreen(SCR_CLASS_RESULT);
+		focus = 1;    // OK
+		return;
+	}
+	const QuizQuestion& q = w.game.quiz[quizIndex];
+	header("Question " + std::to_string(quizIndex + 1) + " of " + std::to_string(w.game.quiz.size()));
+	// The question and its three answers; most are taller than the screen, so the page scrolls (drag it, or the
+	// circle pad), and the D-pad's choice is scrolled into view
+	const float top = 22.0f, bottom = 240.0f;
+	std::vector<std::string> ql = uiWrap(q.question, 300, 0.45f);
+	float lh = uiLineHeight(0.45f), lha = uiLineHeight(0.42f);
+	std::vector<std::string> al[3];
+	float ay[3], ah[3];
+	float content = 4 + ql.size() * lh + 4;
+	for (int a = 0; a < 3; a++)
+	{
+		al[a] = uiWrap(q.answers[a], 288, 0.42f);
+		ay[a] = content;
+		ah[a] = al[a].size() * lha + 6;
+		content += ah[a] + 4;
+	}
+	const UiInput& in = uiIn();
+	bool moved = in.down & (KEY_DOWN | KEY_UP);
+	if (in.down & KEY_DOWN) focus = (focus + 1) % 3;
+	if (in.down & KEY_UP) focus = (focus + 2) % 3;
+	float& sc = quizScroll.scroll;
+	if (in.touching && in.touchY >= top)
+		sc -= in.dragDY;
+	sc += uiStickScroll();
+	if (moved)
+		sc = fminf(fmaxf(sc, ay[focus] + ah[focus] - (bottom - top) + 2), ay[focus] - 2);
+	sc = fmaxf(0.0f, fminf(sc, fmaxf(0.0f, content - (bottom - top))));
+	C2D_Flush();
+	C3D_SetScissor(GPU_SCISSOR_NORMAL, (u32)(240 - bottom), 0, (u32)(240 - top), 320);
+	float y0 = top - sc;
+	for (size_t i = 0; i < ql.size(); i++)
+		uiText(10, y0 + 4 + i * lh, 0.45f, col::header, ql[i]);
+	int answer = -1;
+	for (int a = 0; a < 3; a++)
+	{
+		float y = y0 + ay[a], h = ah[a];
+		uiRect(4, y, 312, h, a == focus ? col::border : col::textDim);
+		uiRect(5, y + 1, 310, h - 2, a == focus ? col::select : col::panelLight);
+		for (size_t i = 0; i < al[a].size(); i++)
+			uiText(12, y + 3 + i * lha, 0.42f, col::text, al[a][i]);
+		if (uiHit(4, fmaxf(y, top), 312, fminf(y + h, bottom) - fmaxf(y, top)))
+			answer = a;
+		if (a == focus)
+			quizBottom = y + h;
+	}
+	C2D_Flush();
+	C3D_SetScissor(GPU_SCISSOR_DISABLE, 0, 0, 0, 0);
+	if (in.down & KEY_A)
+		answer = focus;
+	if (answer >= 0)
+	{
+		quizCounts[answer]++;
+		quizIndex++;
+		focus = 0;
+		quizScroll = UiScroll();
+		playSound(-1, "Menu Click");
+		if (quizIndex < (int)w.game.quiz.size())
+			say(-1, w.game.quiz[quizIndex].sound, "");
+	}
+}
+
+void Session::drawClassResult()
+{
+	const ClassDef* c = nullptr;
+	for (auto& k : w.game.classes)
+		if (lower(k.id) == lower(pickedClass))
+			c = &k;
+	header("Your class");
+	if (!c)
+	{
+		openScreen(SCR_CLASS_LIST);
+		return;
+	}
+	uiPanel(4, 24, 312, 178);
+	uiTextBox(scroll, 6, 26, 308, 174, "Based on your answers, you are a " + c->name + ".\n\n" + classText(w, *c), 0.45f, false);
+	int b = buttonRow({ w.game.gmst("sback", "Back"), w.game.gmst("sok", "OK") }, focus);
+	if (b == 1)
+	{
+		w.stats.cls = c->id;
+		w.recomputeStats();
+		logf("chargen: class %s (questions)", c->id.c_str());
+		closeScreen();
+	}
+	else if (b == 0)
+		openScreen(SCR_CLASS_METHOD);
+}
+
+void Session::drawBirth()
+{
+	header("Choose your birthsign");
+	std::vector<std::string> rows;
+	for (auto& b : w.game.birthsigns)
+		rows.push_back(b.name);
+	int pick = uiList(list, 4, 24, 116, 212, rows);
+	const BirthDef& b = w.game.birthsigns[list.selected < (int)rows.size() ? list.selected : 0];
+	std::string text = b.desc + "\n\n" + w.game.gmst("sbirthsignmenu1", "Abilities:") + "\n";
+	for (auto& id : b.spells)
+	{
+		auto it = w.game.spells.find(lower(id));
+		if (it == w.game.spells.end())
+			continue;
+		const char* kind = it->second.type == 1 ? "Ability" : it->second.type == 5 ? "Power" : "Spell";
+		text += "  " + it->second.name + " (" + kind + ")\n";
+	}
+	uiPanel(124, 24, 192, 168);
+	uiTextBox(scroll, 126, 26, 188, 164, text, 0.45f, false);
+	if (uiButton(124, 196, 192, 36, w.game.gmst("sok", "OK"), true) || (pick >= 0 && (uiIn().down & KEY_A)))
+	{
+		w.stats.birthsign = b.id;
+		w.recomputeStats();
+		logf("chargen: birthsign %s", b.id.c_str());
+		closeScreen();
+	}
+}
+
+// Skills rise with use (SKDT use values): each point needs skillNeed(skill) progress; the rest of the
+// rules (level progress, attribute multipliers) are raiseSkill's
+void Session::useSkill(int skill, int use, float amount)
+{
+	PlayerStats& s = w.stats;
+	if (skill < 0 || skill >= 27 || skill >= (int)w.game.skills.size() || s.skills[skill] >= 100 || !w.playerClass())
+		return;
+	s.skillProgress[skill] += w.game.skills[skill].use[use & 3] * amount;
+	if (s.skillProgress[skill] < skillNeed(skill))
+		return;
+	s.skillProgress[skill] = 0.0f;
+	raiseSkill(skill);
+}
+
+void Session::drawReview()
+{
+	header("Review your information");
+	uiPanel(4, 24, 312, 178);
+	uiTextBox(scroll, 6, 26, 308, 174, statsText(*this, false), 0.45f, true);
+	if (buttonRow({ w.game.gmst("sok", "OK") }, focus) == 0)
+	{
+		logf("chargen: review accepted");
+		givePlayerStartSpells();
+		closeScreen();
+	}
+}
+
+void Session::drawDeath()
+{
+	header("You have died");
+	uiPanel(4, 24, 312, 150);
+	bool haveSave = deathHaveSave;
+	uiTextBox(scroll, 10, 30, 300, 140, haveSave ? "Load your last save, or get up again where you fell."
+		: "There is no save yet. Get up again where you fell.", 0.5f, false);
+	std::vector<std::string> labels;
+	if (haveSave)
+		labels.push_back("Load last save");
+	labels.push_back("Try again");
+	int b = buttonRow(labels, focus);
+	if (b >= 0 && labels[b] == "Load last save")
+		wantReload = true;
+	else if (b >= 0)
+	{
+		w.stats.health = w.stats.healthMax;
+		w.stats.fatigue = w.stats.fatigueMax;
+		playerDead = false;
+		thirdPerson = deathWasThirdPerson;
+		thirdDistance = 0.0f;
+		body.acting = BODY_NONE;
+		body.group = "";
+		closeScreen();
+	}
+}
+
+void Session::drawEnd()
+{
+	header("Released");
+	std::string text = "You step out of the Census and Excise Office, a free " +
+		std::string(w.stats.female ? "woman" : "man") + " in Vvardenfell.\n\n" +
+		statsText(*this, false);
+	uiPanel(4, 24, 312, 178);
+	uiTextBox(scroll, 6, 26, 308, 174, text, 0.45f, true);
+	if (buttonRow({ "Keep exploring" }, focus) == 0)
+		closeScreen();
+}

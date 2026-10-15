@@ -1,0 +1,14 @@
+# start: Balmora
+# The selected ESP gives every playable race the permanent 1000-point Fortify
+# Attack ability. The native Mods switch must remove and restore only that bonus.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:effect:117:eq:1000
+0.3 0 0 0 0 EXPECT:attackterm:50:gt:1000
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:100:55
+0.3 0 0 0 0 EXPECT:effect:117:eq:0
+0.3 0 0 0 0 EXPECT:attackterm:50:lt:500
+0.3 0 0 0 0 TAP:100:55
+0.3 0 0 0 0 EXPECT:effect:117:eq:1000
+0.3 0 0 0 0 EXPECT:attackterm:50:gt:1000

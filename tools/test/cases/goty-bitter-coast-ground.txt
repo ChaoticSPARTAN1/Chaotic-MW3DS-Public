@@ -1,0 +1,12 @@
+# The two exterior positions where a physical 3DS player fell while crossing streamed cells.
+# A normal walk/teleport with detailed collision present must land above the void.
+# start: Seyda Neen
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 TP:-37414:-48521:2000:0
+5 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:terrainpenetration:lt:100
+0.3 0 0 0 0 EXPECT:groundsteep:gt:0
+0.3 0 0 0 0 TP:-48133:-16283:1800:0
+5 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:groundheight:gt:0

@@ -1,0 +1,596 @@
+# Twelve Tribunal side quest dialogue chains, each from stage 0 with its own checkpoint.
+# Scripted travel and prerequisites isolate dialogue progression without asserting dungeon traversal.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 EFFECT:11:100:99999
+1 0 0 0 0 SAVE:tribunal-chain
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Andoren_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:deldrise_andoren
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:see_my_husband
+0.3 0 0 0 0 TOPIC:see_my_husband
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_adulterer:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+8 0 0 0
+0.3 0 0 0 0 SETLOCAL:taren_andoren:tooclose:2
+0.3 0 0 0 0 TALK:taren_andoren
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_adulterer:ge:110
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Andoren_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:deldrise_andoren
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:see_my_husband
+0.3 0 0 0 0 TOPIC:see_my_husband
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_adulterer:ge:170
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Craftsmen's_Hall
+8 0 0 0
+0.3 0 0 0 0 TALK:bols_indalen
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:adamantium_armor
+0.3 0 0 0 0 TOPIC:adamantium_armor
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_armor_crafter:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Craftsmen's_Hall
+8 0 0 0
+0.3 0 0 0 0 TALK:detritus_caria
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:my_collection
+0.3 0 0 0 0 TOPIC:my_collection
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_cluttercollector:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:misc_clothbolt_02:1
+0.3 0 0 0 0 GIVE:misc_imp_silverware_pitcher:1
+0.3 0 0 0 0 TALK:detritus_caria
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:my_collection
+0.3 0 0 0 0 TOPIC:my_collection
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_cluttercollector:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:detritus_caria
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:my_collection
+0.3 0 0 0 0 TOPIC:my_collection
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:5
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_cluttercollector:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:misc_com_silverware_fork:1
+0.3 0 0 0 0 GIVE:misc_com_silverware_knife:1
+0.3 0 0 0 0 GIVE:misc_com_silverware_spoon:1
+0.3 0 0 0 0 GIVE:misc_com_metal_plate_03:1
+0.3 0 0 0 0 GIVE:misc_de_pot_redware_04:1
+0.3 0 0 0 0 TALK:detritus_caria
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:my_collection
+0.3 0 0 0 0 TOPIC:my_collection
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:7
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_cluttercollector:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:detritus_caria
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:my_collection
+0.3 0 0 0 0 TOPIC:my_collection
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:9
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_cluttercollector:ge:40
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:misc_dwrv_bowl00:1
+0.3 0 0 0 0 GIVE:misc_dwrv_mug00:1
+0.3 0 0 0 0 GIVE:misc_dwrv_pitcher00:1
+0.3 0 0 0 0 GIVE:misc_dwrv_goblet00:1
+0.3 0 0 0 0 GIVE:misc_dwrv_goblet10:1
+0.3 0 0 0 0 TALK:detritus_caria
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:my_collection
+0.3 0 0 0 0 TOPIC:my_collection
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:11
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_cluttercollector:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Craftsmen's_Hall
+8 0 0 0
+0.3 0 0 0 0 TALK:ilnori_faustus
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:become_an_adventurer
+0.3 0 0 0 0 TOPIC:become_an_adventurer
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_jobhunt:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Craftsmen's_Hall
+8 0 0 0
+0.3 0 0 0 0 SOULKILL:ilnori_faustus
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Craftsmen's_Hall
+8 0 0 0
+0.3 0 0 0 0 TALK:bols_indalen
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Ilnori_Faustus
+0.3 0 0 0 0 TOPIC:Ilnori_Faustus
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_jobhunt:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_The_Winged_Guar
+8 0 0 0
+0.3 0 0 0 0 TALK:therdon
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:drink_away
+0.3 0 0 0 0 TOPIC:drink_away
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_jobhunt:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Craftsmen's_Hall
+8 0 0 0
+0.3 0 0 0 0 SETLOCAL:therdon2:giveitem:2
+0.3 0 0 0 0 TALK:therdon2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_jobhunt:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:MS_BattleBots1:60
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+8 0 0 0
+0.3 0 0 0 0 TALK:venasa_sarano
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Robot_Arena
+0.3 0 0 0 0 TOPIC:Robot_Arena
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_battlebots2:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Ignatius_Flaccus'_House
+8 0 0 0
+0.3 0 0 0 0 TALK:ignatius_flaccus2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_battlebots2:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETLOCAL:ignatius_flaccus2:disabledbots:1
+0.3 0 0 0 0 TALK:ignatius_flaccus2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_battlebots2:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+8 0 0 0
+0.3 0 0 0 0 TALK:high_pockets
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:clay-brained_Nord
+0.3 0 0 0 0 TOPIC:clay-brained_Nord
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_holyelf:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:high_pockets
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:had_my_revenge
+0.3 0 0 0 0 TOPIC:had_my_revenge
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_holyelf:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:bk_SaryonisSermons:1
+0.3 0 0 0 0 TALK:high_pockets
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Saryoni's_Sermons
+0.3 0 0 0 0 TOPIC:Saryoni's_Sermons
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_holyelf:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETLOCAL:high_pockets:change:2
+0.3 0 0 0 0 TALK:high_pockets
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_holyelf:ge:100
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Museum_of_Artifacts
+8 0 0 0
+0.3 0 0 0 0 TALK:Torasa_Aram
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Museum_of_Artifacts
+0.3 0 0 0 0 TOPIC:Museum_of_Artifacts
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_museum:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Pawnbroker
+8 0 0 0
+0.3 0 0 0 0 TALK:Ten-Tongues_Weerhat
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Special_Offers
+0.3 0 0 0 0 TOPIC:Special_Offers
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_scrollsales:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETGLOBAL:random100:67
+0.3 0 0 0 0 TALK:Ten-Tongues_Weerhat
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Special_Offers
+0.3 0 0 0 0 TOPIC:Special_Offers
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_scrollsales:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:Ten-Tongues_Weerhat
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Ahnia
+0.3 0 0 0 0 TOPIC:Ahnia
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_scrollsales:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_The_Winged_Guar
+8 0 0 0
+0.3 0 0 0 0 SETLOCAL:galms_seles:known:1
+0.3 0 0 0 0 TALK:galms_seles
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:game_of_shells
+0.3 0 0 0 0 TOPIC:game_of_shells
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_bouncer_galms:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Dovor_Oren
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:business
+0.3 0 0 0 0 TOPIC:business
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:Dovor_Oren
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assist
+0.3 0 0 0 0 TOPIC:assist
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:Dovor_Oren
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Soscean
+0.3 0 0 0 0 TOPIC:Soscean
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:ebony%shortsword_soscean:1
+0.3 0 0 0 0 GIVE:ebony_cuirass_soscean:1
+0.3 0 0 0 0 GOTO:Mournhold,_The_Winged_Guar
+8 0 0 0
+0.3 0 0 0 0 SOULKILL:Soscean
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Dovor_Oren
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Soscean
+0.3 0 0 0 0 TOPIC:Soscean
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:40
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Dovor_Oren
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assist
+0.3 0 0 0 0 TOPIC:assist
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Felvan_Ienith
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:60
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:ebony%war%axe_elanande:1
+0.3 0 0 0 0 GIVE:extravagant_robe_02_elanande:1
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+8 0 0 0
+0.3 0 0 0 0 SOULKILL:Elanande
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Felvan_Ienith
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Elanande
+0.3 0 0 0 0 TOPIC:Elanande
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:70
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Dovor_Oren
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:assist
+0.3 0 0 0 0 TOPIC:assist
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:80
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Olvyne_Dobar
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:90
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:silver%spear_uvenim:1
+0.3 0 0 0 0 GIVE:silver_helm_uvenim:1
+0.3 0 0 0 0 GOTO:Mournhold,_Temple_Courtyard
+8 0 0 0
+0.3 0 0 0 0 SOULKILL:Bels_Uvenim
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Olvyne_Dobar
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Bels_Uvenim
+0.3 0 0 0 0 TOPIC:Bels_Uvenim
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:100
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Dovor_Oren
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Suldreni_Salandas
+0.3 0 0 0 0 TOPIC:Suldreni_Salandas
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:110
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:amulet_salandas:1
+0.3 0 0 0 0 GIVE:dwarven%mace_salandas:1
+0.3 0 0 0 0 GOTO:Mournhold,_Great_Bazaar
+8 0 0 0
+0.3 0 0 0 0 SOULKILL:Suldreni_Salandas
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Dovor_Oren
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:Suldreni_Salandas
+0.3 0 0 0 0 TOPIC:Suldreni_Salandas
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords:ge:120
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Felvan_Ienith
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:scared
+0.3 0 0 0 0 TOPIC:scared
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords_a:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:Felvan_Ienith
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:scared
+0.3 0 0 0 0 TOPIC:scared
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords_a:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Vacant_Manor
+8 0 0 0
+0.3 0 0 0 0 TALK:Olvyne_Dobar
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:scared
+0.3 0 0 0 0 TOPIC:scared
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_warlords_a:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:tribunal-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Residential_Sewers
+8 0 0 0
+0.3 0 0 0 0 SOULKILL:drathas_nerus
+1 0 0 0
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Residential_Sewers
+8 0 0 0
+0.3 0 0 0 0 SOULKILL:alam_merys
+1 0 0 0
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Residential_Sewers
+8 0 0 0
+0.3 0 0 0 0 SOULKILL:melur_savil
+1 0 0 0
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Residential_Sewers
+8 0 0 0
+0.3 0 0 0 0 TALK:Dilborn
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:ms_barbarianbook_b:ge:100
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0

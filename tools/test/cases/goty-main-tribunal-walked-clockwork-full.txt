@@ -1,0 +1,180 @@
+# start: Balmora
+# Continuous Clockwork City route: one initial load, seed and survival setup.
+.3 0 0 0 0 LOAD:tribunal-walked-trueflame-almalexia
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:100
+.1 0 0 0 0 EXPECT:count:nerevarblade_01_flame:ge:1
+.3 0 0 0 0 EQUIP:nerevarblade_01_flame
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:unstable
+1 0 0 0
+.3 0 0 0 0 TOPIC:Clockwork_City
+1 0 0 0
+.3 0 0 0 0 TOPIC:his_madness
+1 0 0 0
+.3 0 0 0 0 TOPIC:man_he_once_was
+1 0 0 0
+.3 0 0 0 0 TOPIC:must_be_stopped
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:10
+.3 0 0 0 0 CHOICEVAL:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+5 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:20
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Outer_Flooded_Halls$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-entry
+
+
+
+120 0 0 0 0 ACTIVATE:act_sotha_lever1a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_pre_door1,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_pre_door1:Idle2
+60 0 0 0 0 WALKTO:@1800,-128,-64
+.1 0 0 0 0 EXPECT:playerx:ge:1650
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-gate1
+120 0 0 0 0 ACTIVATE:act_sotha_lever8a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_pre_door8,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_pre_door8:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Inner_Flooded_Halls$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Inner_Flooded_Halls$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-inner
+120 0 0 0 0 ACTIVATE:act_sotha_lever4a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_pre_door4,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_pre_door4:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Delirium$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Delirium$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-delirium
+.3 0 0 0 0 SNAP:charge:uber_fly
+120 0 0 0 0 ACTIVATE:act_sotha_lever9b
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_door9,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_door9:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Central_Gearworks$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Central_Gearworks$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-gearworks
+.1 0 0 0 0 EXPECT:levitating:eq:0
+60 0 0 0 0 WALKTO:@450,0,12320
+.3 0 0 0 0 SNAP:count:sc_icarianflight
+.3 0 0 0 0 CAST:item:sc_icarianflight
+2 0 0 0
+.1 0 0 0 0 EXPECT:count:sc_icarianflight:eq:@-1
+.3 0 0 0 0 FACE:@950,0
+.15 0 0 0 1
+.9 0 1 0 0
+2 0 0 0
+.1 0 0 0 0 EXPECT:playerz:ge:12600
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-upper-jump
+
+30 0 0 0 0 WALKTO:@800,600,12640
+30 0 0 0 0 WALKTO:@650,800,12640
+30 0 0 0 0 WALKTO:@600,950,12640
+30 0 0 0 0 WALKTO:@650,1120,12640
+60 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Theuda$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Theuda$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-theuda-walked
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Kasia$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Kasia$
+60 0 0 0 0 WALKTO:@580,865,128
+30 0 0 0 0 WALKTO:@852,721,289
+30 0 0 0 0 WALKTO:@1007,534,426
+30 0 0 0 0 WALKTO:@1106,330,541
+30 0 0 0 0 WALKTO:@1122,110,640
+30 0 0 0 0 WALKTO:@1047,-271,640
+30 0 0 0 0 WALKTO:@741,-654,640
+30 0 0 0 0 WALKTO:@343,-841,640
+30 0 0 0 0 WALKTO:@-149,-834,640
+30 0 0 0 0 WALKTO:@-574,-585,640
+30 0 0 0 0 WALKTO:@-818,-153,640
+30 0 0 0 0 WALKTO:@-841,128,640
+30 0 0 0 0 WALKTO:@-1100,128,640
+60 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Serlyn$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Serlyn$
+.1 0 0 0 0 EXPECT:levitating:eq:0
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-serlyn-natural
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SNAP:charge:uber_fly
+120 0 0 0 0 ACTIVATE:act_sotha_monster1
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_mach_door1,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_mach_door1:Idle2
+60 0 0 0 0 WALKTO:@4500,5100,12528
+120 0 0 0 0 ACTIVATE:act_sotha_monster1
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_mach_door1,state:eq:0
+120 0 0 0 0 ACTIVATE:act_sotha_monster2
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_mach_door2,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_mach_door2:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Sallaemu$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Sallaemu$
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-sallaemu
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Udok$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Udok$
+120 0 0 0 0 ACTIVATE:act_sotha_lever_bridge
+10 0 0 0 0 UNTIL:reflocal:act_sotha_oilbridge,state:eq:1
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_oilbridge,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_oilbridge:Death1
+10 0 0 0
+30 0 0 0 0 WALKTO:@4602,3504,12272
+30 0 0 0 0 WALKTO:@4323,3279,12272
+30 0 0 0 0 WALKTO:@3968,3466,12288
+30 0 0 0 0 WALKTO:@3968,4500,12288
+30 0 0 0 0 WALKTO:@3968,4800,12288
+60 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Mileitho$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Mileitho$
+120 0 0 0 0 ACTIVATE:act_sotha_lever11a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_door3,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_door3:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_the_Imperfect$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_the_Imperfect$
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-imperfect-entry
+
+.3 0 0 0 0 SNAP:charge:uber_fly
+60 0 0 0 0 WALKTO:@3904,4000,12288
+20 0 0 0 0 UNTIL:reflocal:Imperfect,state:eq:-1
+.1 0 0 0 0 EXPECT:reflocal:Imperfect,state:eq:-1
+300 0 0 0 0 KILL:Imperfect
+.1 0 0 0 0 EXPECT:dead:Imperfect
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Sotha_Sil$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Sotha_Sil$
+120 0 0 0 0 ACTIVATE:in_sotha_sil00
+3 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:50
+180 0 0 0 0 WALKTO:@4032,3440,12288
+180 0 0 0 0 UNTIL:journal:TR_SothaSil:ge:70
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:70
+300 0 0 0 0 KILL:almalexia_warrior
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:100
+60 0 0 0 0 LOOT:almalexia_warrior:mazed_band_end
+1 0 0 0
+.1 0 0 0 0 EXPECT:count:mazed_band_end:ge:1
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-almalexia-defeated
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:100
+.3 0 0 0 0 EQUIP:mazed_band_end
+3 0 0 0 0 MSG
+3 0 0 0 0 MSG
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:refenabled:azura_spirit_trib:eq:1
+120 0 0 0 0 WALKTO:@9,-1911,431
+180 0 0 0 0 UNTIL:journal:TR_SothaSil:ge:110
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:110
+.3 0 0 0 0 SAVE:tribunal-walked-finale-end
+.1 0 0 0 0 EXPECT:count:nerevarblade_01_flame:ge:1
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@

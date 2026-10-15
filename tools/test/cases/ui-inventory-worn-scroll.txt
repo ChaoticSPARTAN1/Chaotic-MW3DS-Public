@@ -1,0 +1,46 @@
+# More worn icons than fit at once: the equipped pane must scroll and keep drag targets aligned.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 SETITEM:iron_cuirass:1
+0.3 0 0 0 0 SETITEM:iron_shield:1
+0.3 0 0 0 0 SETITEM:iron_boots:1
+0.3 0 0 0 0 SETITEM:iron_helmet:1
+0.3 0 0 0 0 SETITEM:fur_gauntlet_left:1
+0.3 0 0 0 0 SETITEM:fur_gauntlet_right:1
+0.3 0 0 0 0 SETITEM:ring_keley:1
+0.3 0 0 0 0 SETITEM:expensive_ring_01:1
+0.3 0 0 0 0 EQUIP:iron_cuirass
+0.3 0 0 0 0 EQUIP:iron_shield
+0.3 0 0 0 0 EQUIP:iron_boots
+0.3 0 0 0 0 EQUIP:iron_helmet
+0.3 0 0 0 0 EQUIP:fur_gauntlet_left
+0.3 0 0 0 0 EQUIP:fur_gauntlet_right
+0.3 0 0 0 0 EQUIP:ring_keley
+0.3 0 0 0 0 EQUIP:expensive_ring_01
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TOUCH:260:140
+0.3 0 0 0 0 TOUCH:260:67
+0.3 0 0 0 0
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:equipped:ring_keley:eq:1
+0.3 0 0 0 0 EXPECT:equipped:expensive_ring_01:eq:1
+# The compact side rail supports the same pane, including clamping outside the track.
+0.3 0 0 0 0 EXPECT:wornscroll:gt:0
+0.3 0 0 0 0 TOUCH:307:140
+0.3 0 0 0 0 TOUCH:307:64
+0.3 0 0 0 0
+0.3 0 0 0 0 EXPECT:wornscroll:eq:0
+0.3 0 0 0 0 TAP:307:168
+0.3 0 0 0 0 EXPECT:wornscroll:gt:0
+0.3 0 0 0 0 TOUCH:307:130
+0.3 0 0 0 0 TOUCH:307:200
+0.3 0 0 0 0
+0.3 0 0 0 0 EXPECT:inventorydragging:eq:0
+# After scrolling, the last ring is in the bottom-right worn cell.
+0.3 0 0 0 0 TOUCH:258:158
+0.3 0 0 0 0 TOUCH:100:120
+0.3 0 0 0 0
+0.3 0 0 0 0 EXPECT:equipped:expensive_ring_01:eq:0
+0.3 0 0 0 0 EXPECT:equipped:ring_keley:eq:1
+0.3 0 0 0 0 SHOT

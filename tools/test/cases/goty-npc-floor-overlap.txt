@@ -1,0 +1,33 @@
+# start: Vivec, St. Olms
+# The saved ordinator's stream-reload state: feet -95 over the actual support at about -62.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 TPIN:35178:-90400:32:0
+3 0 0 0
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:"nalosi%alari"->AIWander%0%0%0
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:"nalosi%alari"->SetPos%x%35178
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:"nalosi%alari"->SetPos%y%-90483
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:"nalosi%alari"->SetPos%z%-95
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:refz:nalosi_alari:eq:-95
+0.3 0 0 0 0 SCREEN:none
+4 0 0 0
+0.3 0 0 0 0 EXPECT:refz:nalosi_alari:ge:-63
+0.3 0 0 0 0 EXPECT:refz:nalosi_alari:le:-61
+0.3 0 0 0 0 EXPECT:refhealth:nalosi_alari:gt:0
+# A real fall still takes time, lands normally and applies damage.
+0.3 0 0 0 0 SNAP:refhealth:nalosi_alari
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:"nalosi%alari"->SetPos%z%500
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 SCREEN:none
+0.1 0 0 0 0 EXPECT:refz:nalosi_alari:gt:100
+3 0 0 0
+0.3 0 0 0 0 EXPECT:refz:nalosi_alari:ge:-63
+0.3 0 0 0 0 EXPECT:refz:nalosi_alari:le:-61
+0.3 0 0 0 0 EXPECT:refhealth:nalosi_alari:le:@-1
+0.3 0 0 0 0 EXPECT:refhealth:nalosi_alari:gt:0

@@ -1,0 +1,15 @@
+# start: Balmora
+# An exterior Vivec canton mesh crosses the border between (5,-11) and (5,-10).
+# Verify both guard platforms with only one exterior cell loaded.
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 FLOAT:60
+0.3 0 0 0 0 MEMHOLD:8192
+0.3 0 0 0 0 TP:43036:-81432:650:0
+5 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:loadedcells:le:1
+0.3 0 0 0 0 EXPECT:groundheight:gt:500
+0.3 0 0 0 0 TP:41396:-81870:1850:0
+5 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:loadedcells:le:1
+0.3 0 0 0 0 EXPECT:groundheight:gt:1700
+0.3 0 0 0 0 MEMHOLD:0

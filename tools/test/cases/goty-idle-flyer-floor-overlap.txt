@@ -1,0 +1,25 @@
+# start: Balmora
+# Recreate the small idle-flyer overlap at the full replay's Red Mountain coordinates.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 FLOAT:on
+0.3 0 0 0 0 TP:40659:59154:9000:0
+3 0 0 0
+0.1 0 0 0 0 PROBE:40659:59154:7743
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:TAI
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:player->PlaceAtPC%"cliff%racer_blighted"%1%100%0
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:"cliff%racer_blighted"->SetPos%x%40659
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:"cliff%racer_blighted"->SetPos%y%59154
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:"cliff%racer_blighted"->SetPos%z%7743
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 SCREEN:none
+3 0 0 0
+0.1 0 0 0 0 EXPECT:refabove:cliff%racer_blighted:ge:0
+0.1 0 0 0 0 EXPECT:refabove:cliff%racer_blighted:le:45
+0.1 0 0 0 0 EXPECT:refz:cliff%racer_blighted:ge:7780
+0.1 0 0 0 0 EXPECT:alive:cliff%racer_blighted

@@ -1,0 +1,97 @@
+# start: Balmora
+# Two earned artifacts compensate the museum; normal crafting wait.
+.3 0 0 0 0 LOAD:tribunal-walked-matchmaker-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:count:bipolar_blade:eq:1
+.1 0 0 0 0 EXPECT:count:glass%dagger_symmachus_unique:eq:1
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Museum_of_Artifacts$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Museum_of_Artifacts$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Museum_of_Artifacts$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:torasa_aram
+1 0 0 0
+.3 0 0 0 0 TOPIC:pieces_of_the_blade
+1 0 0 0
+.3 0 0 0 0 TOPIC:one_piece
+1 0 0 0
+.3 0 0 0 0 TOPIC:compensation
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:40
+.3 0 0 0 0 TOPIC:Dagger_of_Symmachus
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:museumdonations:eq:1
+.1 0 0 0 0 EXPECT:count:glass%dagger_symmachus_unique:eq:0
+.3 0 0 0 0 TOPIC:BiPolar_Blade
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:museumdonations:eq:2
+.1 0 0 0 0 EXPECT:count:bipolar_blade:eq:0
+.3 0 0 0 0 TOPIC:compensation
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:45
+.1 0 0 0 0 EXPECT:count:dwemer_shield_battle_unique:eq:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Craftsmen's_Hall$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Craftsmen's_Hall$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Craftsmen's_Hall$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:yagak_gro-gluk
+1 0 0 0
+.3 0 0 0 0 TOPIC:Dwemer_Battle_Shield
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:50
+.1 0 0 0 0 EXPECT:count:bladepiece_03:eq:1
+.1 0 0 0 0 EXPECT:count:dwemer_shield_battle_unique:eq:0
+.3 0 0 0 0 TOPIC:forge_the_blade
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:60
+.1 0 0 0 0 EXPECT:count:bladepiece_01:eq:0
+.1 0 0 0 0 EXPECT:count:bladepiece_02:eq:0
+.1 0 0 0 0 EXPECT:count:bladepiece_03:eq:0
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+35 0 0 0 0 SLEEP:24
+35 0 0 0 0 SLEEP:24
+180 0 0 0 0 DOORTO:Mournhold,_Craftsmen's_Hall$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Craftsmen's_Hall$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Craftsmen's_Hall$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:yagak_gro-gluk
+1 0 0 0
+.3 0 0 0 0 TOPIC:forge_the_blade
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:65
+.1 0 0 0 0 EXPECT:count:nerevarblade_01:eq:1
+.3 0 0 0 0 TOPIC:talk_to_a_Dwemer
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:70
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-forgedblade-end

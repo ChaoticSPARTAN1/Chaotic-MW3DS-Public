@@ -1,0 +1,34 @@
+# Tymvaul in the Well: accept Lassnr's plea, persuade Tymvaul to surrender
+# the Mantle of Woe, and return with good news and the full pelt reward.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GOTO:Skaal_Village,_Lassnr's_House
+8 0 0 0 0 TALK:lassnr
+1 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 KNOW:old_man's_anguish
+0.3 0 0 0 0 TOPIC:old_man's_anguish
+1 0 0 0 0 EXPECT:journal:BM_Tymvaul:ge:10
+0.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0 0 EXPECT:journal:BM_Tymvaul:ge:30
+1 0 0 0 0 EXPECT:item:key_Lassnr_well:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Solstheim,_Rimhull
+8 0 0 0 0 TALK:tymvaul
+1 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 KNOW:Mantle_of_Woe
+0.3 0 0 0 0 TOPIC:Mantle_of_Woe
+1 0 0 0 0 EXPECT:journal:BM_Tymvaul:ge:40
+0.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0 0 EXPECT:journal:BM_Tymvaul:ge:50
+1 0 0 0 0 EXPECT:item:mantle_of_woe:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Skaal_Village,_Lassnr's_House
+8 0 0 0 0 TALK:lassnr
+1 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 KNOW:old_man's_anguish
+0.3 0 0 0 0 TOPIC:old_man's_anguish
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0 0 EXPECT:journal:BM_Tymvaul:ge:100
+1 0 0 0 0 EXPECT:item:ingred_snowbear_pelt_unique:ge:5

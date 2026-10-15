@@ -1,0 +1,26 @@
+{
+  "id": "example",
+  "order": -1,
+  "name": "Example",
+  "transport": "example-offline",
+  "status": "local-preview",
+  "mark": "R",
+  "models": [
+    "original",
+    "new-xl"
+  ],
+  "capabilities": [
+    "controller"
+  ],
+  "theme": {
+    "background": "#100e0b",
+    "surface": "#2c251c",
+    "surface2": "#211b14",
+    "line": "#8a7148",
+    "text": "#dfc99f",
+    "muted": "#b9aa8a",
+    "accent": "#9b7d4e",
+    "accent2": "#ead8ae",
+    "glow": "#a6894f"
+  }
+}

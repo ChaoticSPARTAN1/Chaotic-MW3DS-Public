@@ -1,0 +1,18 @@
+# The HUD arrows and ZL + shoulders cycle known spells without opening Magic.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 SPELL:fireball
+0.3 0 0 0 0 SPELL:fire_bite
+0.3 0 0 0 0 QUICKSET:3:magic:fireball
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 TAP:255:200
+0.3 0 0 0 0 EXPECT:selspell:fireball
+0.3 0 0 0 0 ZL+R
+0.3 0 0 0 0 EXPECT:selspellnot:fireball
+0.3 0 0 0 0 ZL+L
+0.3 0 0 0 0 EXPECT:selspell:fireball
+0.3 0 0 0 0 TAP:171:97
+0.3 0 0 0 0 EXPECT:selspellnot:fireball
+0.3 0 0 0 0 TAP:51:97
+0.3 0 0 0 0 EXPECT:selspell:fireball
+0.3 0 0 0 0 SHOT

@@ -1,0 +1,14 @@
+# start: Balmora
+# PFMR's startup script must not regenerate magicka for the Atronach birthsign.
+0.3 0 0 0 0 BIRTHSIGN:Wombburned
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:effect:136:gt:0
+0.3 0 0 0 0 CLASS:battlemage
+0.3 0 0 0 0 SETATTR:willpower:50
+0.3 0 0 0 0 SPELL:fire_bite
+0.3 0 0 0 0 FILL
+0.3 0 0 0 0 CAST:fire%bite
+1 0 0 0 0 MSG
+0.3 0 0 0 0 SNAP:magicka
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:magicka:eq:@0

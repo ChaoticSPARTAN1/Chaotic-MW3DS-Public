@@ -1,0 +1,9 @@
+# start: Arkngthand, Hall of Centrifuge
+# Walk from the real upper entrance to the puzzle-box chamber.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 ENHANCEV2
+0.3 0 0 0 0 TPIN:-801:3607:1536:3.14
+120 0 0 0 0 DOORTO:Arkngthand,_Cells_of_Hollow_Hand
+0.3 0 0 0 0 EXPECT:cell:Arkngthand,_Cells_of_Hollow_Hand

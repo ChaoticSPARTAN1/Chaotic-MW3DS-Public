@@ -1,0 +1,50 @@
+# start: Mournhold Temple: Reception Area
+# Final mission checkpoint: Almalexia sends the player, Sotha Sil is found, and the final fight resolves.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 GIVE:daedric_longsword
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 JOURNAL:TR_MazedBand:100
+0.3 0 0 0 0 JOURNAL:TR_Blade:100
+0.3 0 0 0 0 GOTO:Mournhold,_Temple_Courtyard
+2 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+2 0 0 0
+0.3 0 0 0 0 KNOW:must_be_stopped
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:must_be_stopped
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:10
+0.3 0 0 0 0 CHOICEVAL:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:20
+0.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Outer_Flooded_Halls
+0.3 0 0 0 0 GOTO:Sotha_Sil,_Dome_of_Sotha_Sil
+3 0 0 0
+120 0 0 0 0 ACTIVATE:in_sotha_sil00
+3 0 0 0 0 MSG
+0.3 0 0 0 0 TPIN:4024:3440:12288:0
+120 0 0 0 0 UNTIL:journal:TR_SothaSil:ge:70
+0.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:50
+0.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:70
+120 0 0 0 0 KILL:almalexia_warrior
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:100
+60 0 0 0 0 LOOT:almalexia_warrior:mazed_band_end
+1 0 0 0
+0.1 0 0 0 0 EXPECT:item:mazed_band_end:ge:1
+0.3 0 0 0 0 EQUIP:mazed_band_end
+3 0 0 0 0 MSG
+3 0 0 0 0 MSG
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple:_High_Chapel
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple:_High_Chapel
+0.3 0 0 0 0 GOTO:Mournhold,_Temple_Courtyard
+2 0 0 0
+0.3 0 0 0 0 TPIN:9:-1911:431:0
+120 0 0 0 0 UNTIL:journal:TR_SothaSil:ge:110
+0.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:110

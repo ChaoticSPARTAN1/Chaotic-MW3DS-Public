@@ -1,0 +1,21 @@
+{
+  "upstream": "https://github.com/3ds-conspiracy/mw3ds",
+  "source_snapshot": "a5123cad3e0df109fe4beca11c669e7fed53bbcd",
+  "excluded_files": [
+    "E2E-HANDOFF.md",
+    "assets/mw3ds-home-banner-256.png",
+    "assets/mw3ds-home-banner-art.png",
+    "assets/mw3ds-home-icon-24.png",
+    "assets/mw3ds-home-icon-48.png",
+    "assets/mw3ds-home-icon-art.png",
+    "assets/mw3ds-share-banner.png",
+    "assets/mw3ds-share-icon-48.png",
+    "build/native-fixes/stale/xrun-17.txt",
+    "qrun-49/user/sdmc/3ds/mw3ds/start.txt",
+    "tools/build/banner.bnr",
+    "tools/build/banner.png",
+    "tools/build/banner.wav"
+  ],
+  "history_exported": false,
+  "policy": "Chaotic MW3DS Public"
+}

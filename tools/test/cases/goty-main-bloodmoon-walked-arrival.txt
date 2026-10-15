@@ -1,0 +1,48 @@
+# start: Balmora
+.3 0 0 0 0 LOAD:tribunal-walked-finale-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:110
+.3 0 0 0 0 SNAP:charge:uber_fly
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Reception_Area$
+120 0 0 0 0 ACTIVATE:effe_tei
+1 0 0 0
+.3 0 0 0 0 TOPIC:transport_to_Vvardenfell
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+10 0 0 0 0 UNTIL:cell:Ebonheart,_Grand_Council_Chambers$
+.1 0 0 0 0 EXPECT:cell:Ebonheart,_Grand_Council_Chambers$
+60 0 0 0 0 WALKTO:@640,256,-128
+180 0 0 0 0 DOORTO:Ebonheart$
+.1 0 0 0 0 EXPECT:cell:Ebonheart$
+240 0 0 0 0 ACTIVATE:nevosi_hlan
+1 0 0 0
+.3 0 0 0 0 SNAP:gold
+.3 0 0 0 0 TRAVEL:nevosi_hlan:Hla_Oad
+20 0 0 0 0 UNTIL:cell:Hla_Oad$
+.1 0 0 0 0 EXPECT:cell:Hla_Oad$
+.1 0 0 0 0 EXPECT:gold:lt:@
+120 0 0 0 0 ACTIVATE:baleni_salavel
+1 0 0 0
+.3 0 0 0 0 TRAVEL:baleni_salavel:Gnaar_Mok
+20 0 0 0 0 UNTIL:cell:Gnaar_Mok$
+.1 0 0 0 0 EXPECT:cell:Gnaar_Mok$
+120 0 0 0 0 ACTIVATE:valveli_arelas
+1 0 0 0
+.3 0 0 0 0 TRAVEL:valveli_arelas:Khuul
+20 0 0 0 0 UNTIL:cell:Khuul$
+.1 0 0 0 0 EXPECT:cell:Khuul$
+120 0 0 0 0 ACTIVATE:s'virr
+1 0 0 0
+.3 0 0 0 0 TRAVEL:s'virr:Fort_Frostmoth
+20 0 0 0 0 UNTIL:cell:Fort_Frostmoth$
+.1 0 0 0 0 EXPECT:cell:Fort_Frostmoth$
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:bloodmoon-walked-frostmoth-arrival

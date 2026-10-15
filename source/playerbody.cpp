@@ -1,0 +1,422 @@
+// The player's body seen from outside: see playerbody.h.
+#include "playerbody.h"
+
+#include <cmath>
+#include <cstring>
+
+#include "linear.h"
+#include "log.h"
+#include "renderer.h"
+#include "world.h"
+#include "cell.h"
+
+namespace
+{
+// Body part slots (tools/convert/npc.py PART_BONES order)
+const int kSlotCount = 27;
+const int SLOT_HEAD = 0, SLOT_HAIR = 1, SLOT_SHIELD = 10, SLOT_WEAPON = 25;
+const int CLOT_ROBE = 4, CLOT_SKIRT = 7;
+const int kRobeHides[] = { 3, 4, 5, 11, 12, 13, 14, 19, 20, 21, 22 };
+const int kSkirtHides[] = { 4, 21, 22 };
+}
+
+const std::vector<std::pair<std::string, std::string>>* playerHeadChoices(const World& w, bool hair)
+{
+	const ThirdPersonDef& t = w.game.firstPerson.third;
+	int female = w.stats.female ? 1 : 0;
+	auto& map = (hair ? t.hairs : t.heads)[female];
+	auto it = map.find(lower(w.stats.race));
+	return it != map.end() && !it->second.empty() ? &it->second : nullptr;
+}
+
+void PlayerBody::rebuild(World& w, bool weaponOut)
+{
+	const ThirdPersonDef& t = w.game.firstPerson.third;
+	std::string race = lower(w.stats.race);
+	int female = w.stats.female ? 1 : 0;
+	bool werewolf = w.globals.count("_mw3ds_werewolf") && w.globals.at("_mw3ds_werewolf") != 0.0f;
+	// The skeleton: the one NPCs of this race and sex use
+	if (!ready || race != forRace || (female != 0) != forFemale || werewolf != forWerewolf)
+	{
+		free(w);
+		skel = -1;
+		if (werewolf)
+		{
+			// Bloodmoon's default werewolf NPC has the form's body and animation skeleton.
+			// Reuse its converted library for the player's outside view.
+			for (const ActorDef& def : w.game.actors)
+				if (lower(def.id) == "bm_werewolf_default" && def.skel >= 0 && !def.lib.empty())
+				{
+					Cell bodyCell;
+					float place[12] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0 };
+					skel = def.skel;
+					skeletonEnsure(skel);
+					if (actorsAddFromLibrary(set, bodyCell, w.textures, w.dataDir, def.lib, -1, skel, place) < 0)
+					{
+						for (const std::string& name : bodyCell.textureNames) w.textures.release(name);
+						actorsFree(set);
+						break;
+					}
+					textures = std::move(bodyCell.textures);
+					libraryTextureNames = std::move(bodyCell.textureNames);
+					forRace = race;
+					forFemale = female != 0;
+					forWerewolf = true;
+					ready = true;
+					logf("playerbody: werewolf form, %d meshes on skeleton %d", (int)set.actors[0].meshes.size(), skel);
+					return;
+				}
+		}
+		for (auto& a : w.game.actors)
+			if (!a.creature && lower(a.race) == race && (a.female != 0) == (female != 0) && a.skel >= 0)
+			{
+				skel = a.skel;
+				break;
+			}
+		if (skel < 0)
+			for (auto& a : w.game.actors)
+				if (!a.creature && a.skel >= 0)
+				{
+					skel = a.skel;
+					break;
+				}
+		if (skel < 0)
+			return;
+		skeletonEnsure(skel);
+		set.actors.resize(1);
+		Actor& a = set.actors[0];
+		a = Actor();
+		a.ref = -1;
+		a.skeleton = skel;
+		a.pose.assign(g_sharedSkeletons[skel].bones.size() * 12, 0.0f);
+		a.place[0] = a.place[5] = a.place[10] = 1.0f;
+		forRace = race;
+		forFemale = female != 0;
+		ready = true;
+		builtFor.clear();
+	}
+	if (forWerewolf)
+		return;
+	// What goes in each slot: the bare body, head and hair, then what's worn over it
+	std::string part[kSlotCount];
+	u32 glow[kSlotCount] = {};        // enchanted items glow
+	for (int sex : { female, 0 })
+	{
+		auto it = t.races[sex].find(race);
+		if (it == t.races[sex].end())
+			continue;
+		for (auto& s : it->second)
+			if (s.first >= 0 && s.first < kSlotCount && part[s.first].empty())
+				part[s.first] = s.second;
+	}
+	auto chosen = [&](bool hair) {
+		const auto* list = playerHeadChoices(w, hair);
+		if (!list)
+			return std::string();
+		const std::string& want = hair ? w.stats.hair : w.stats.head;
+		for (auto& e : *list)
+			if (e.first == want)
+				return e.second;
+		return list->front().second;
+	};
+	part[SLOT_HEAD] = chosen(false);
+	part[SLOT_HAIR] = chosen(true);
+	// A helmet takes the hair away (a coif or hood with a hair part of its own sets it back below)
+	for (auto& it : w.inventory)
+		if (it.equipped)
+			if (const Object* o = w.game.object(it.id))
+				if (o->type == "ARMO" && o->subtype == 0)
+					part[SLOT_HAIR].clear();
+	for (int layer = 0; layer < 4; layer++)
+		for (auto& it : w.inventory)
+		{
+			if (!it.equipped)
+				continue;
+			const Object* o = w.game.object(it.id);
+			if (!o || (o->type != "CLOT" && o->type != "ARMO"))
+				continue;
+			int l = o->type == "ARMO" ? 1 : o->subtype == CLOT_SKIRT ? 2 : o->subtype == CLOT_ROBE ? 3 : 0;
+			if (l != layer || (o->type == "ARMO" && o->subtype == 8 && !weaponOut))
+				continue;                 // a shield shows while fighting
+			if (o->type == "CLOT" && o->subtype == CLOT_ROBE)
+				for (int s : kRobeHides)
+					part[s].clear();
+			if (o->type == "CLOT" && o->subtype == CLOT_SKIRT)
+				for (int s : kSkirtHides)
+					part[s].clear();
+			auto fit = t.items.find(lower(it.id));
+			if (fit == t.items.end())
+				continue;
+			for (auto& s : fit->second)
+				if (s.first >= 0 && s.first < kSlotCount && s.first != SLOT_WEAPON)
+				{
+					part[s.first] = female && !s.second.second.empty() ? s.second.second : s.second.first;
+					glow[s.first] = w.game.enchantGlow(it.id);
+				}
+		}
+	// The weapon while it is out (the first-person piece of it rides the weapon bone either way)
+	if (weaponOut)
+		for (auto& it : w.inventory)
+			if (it.equipped)
+				if (const Object* o = w.game.object(it.id))
+					if (o->type == "WEAP")
+					{
+						auto fit = w.game.firstPerson.items.find(lower(it.id));
+						if (fit != w.game.firstPerson.items.end() && fit->second.slots.count(SLOT_WEAPON))
+						{
+							part[SLOT_WEAPON] = fit->second.slots.at(SLOT_WEAPON).first;
+							glow[SLOT_WEAPON] = w.game.enchantGlow(it.id);
+						}
+						break;
+					}
+	std::string key;
+	for (int s = 0; s < kSlotCount; s++)
+		key += part[s] + (glow[s] ? "*|" : "|");
+	if (key == builtFor)
+		return;
+	builtFor = key;
+	Actor& a = set.actors[0];
+	a.meshes.clear();
+	textures.clear();
+	// Pieces no longer worn go first (each face or hair tried on the race screen stayed loaded: ~100 KB of
+	// linear memory a time, until a new face couldn't load on the 3DS and vanished), so the new one fits
+	for (auto it = pieces.begin(); it != pieces.end();)
+	{
+		bool used = false;
+		for (int s = 0; s < kSlotCount && !used; s++)
+			used = part[s] == it->first;
+		if (used)
+		{
+			++it;
+			continue;
+		}
+		fpFreePiece(w, it->second);
+		it = pieces.erase(it);
+	}
+	const Skeleton& sk = g_sharedSkeletons[skel];
+	for (int s = 0; s < kSlotCount; s++)
+	{
+		if (part[s].empty())
+			continue;
+		auto pit = pieces.find(part[s]);
+		FpPiece* p = pit != pieces.end() ? pit->second : fpLoadPiece(w, sk, part[s]);
+		if (!p)
+			continue;
+		if (pit == pieces.end())
+			pieces[part[s]] = p;
+		fpRetryTextures(w, p);
+		for (auto& m : p->meshes)
+		{
+			ActorMesh copy = m;
+			copy.tex = textures.size();
+			copy.glow = glow[s];
+			textures.push_back(p->textures[m.tex]);
+			a.meshes.push_back(copy);
+		}
+	}
+	a.deformed = false;
+	logf("playerbody: %d meshes on skeleton %d, %d pieces kept", (int)a.meshes.size(), skel, (int)pieces.size());
+}
+
+// Where a blow's wind-up holds, as a share of the way from the group's start to its hit: the min and max attack marks
+// of base_anim.nif's chop / shoot text keys (the exported group keeps only start, hit and stop). The wind-up plays to
+// the min mark, then on toward the max mark as the blow is drawn back (OpenMW's character controller)
+static void windupMarks(const char* group, float& lo, float& hi)
+{
+	static const struct { const char* name; float lo, hi; } kMarks[] = {
+		{ "Attack1h", 0.17f, 0.5f }, { "AttackHH", 0.2f, 0.5f }, { "Attack2c", 0.25f, 0.66f }, { "Attack2w", 0.22f, 0.45f },
+		{ "AttackBow", 0.64f, 0.92f }, { "AttackXbow", 0.6f, 0.6f }, { "AttackThrow", 0.39f, 0.61f } };
+	lo = 0.2f;
+	hi = 0.5f;
+	for (auto& m : kMarks)
+		if (strcmp(group, m.name) == 0)
+		{
+			lo = m.lo;
+			hi = m.hi;
+		}
+}
+
+void PlayerBody::update(World& w, float dt, float speed, bool swimming, bool sneaking, bool weaponOut, const BodyAct& act)
+{
+	if (!ready || set.actors.empty())
+		return;
+	Actor& a = set.actors[0];
+	const Skeleton& sk = actorSkeleton(set, a.skeleton);
+	// A new blow or cast takes the whole body (one group at a time here: no upper-body layer); a blow let go plays on
+	// from where its wind-up held
+	if (act.action != BODY_NONE && (act.action != acting || actGroup != act.group))
+	{
+		bool letGo = acting == BODY_WINDUP && act.action == BODY_STRIKE && actGroup == act.group && a.mode == ANIM_HOLD;
+		if (letGo)
+			a.mode = ANIM_ONCE;
+		else if (!actorPlay(set, a, act.group, act.action == BODY_WINDUP ? ANIM_HOLD : ANIM_ONCE))
+			logf("playerbody: no %s group", act.group);
+		else
+		{
+			// from the start (a blow seen first at its release, the view changed mid-blow: from the max attack mark)
+			float lo, hi;
+			windupMarks(act.group, lo, hi);
+			const AnimGroup& g = sk.groups[a.group];
+			a.time = act.action == BODY_STRIKE ? g.start + (g.loopStart - g.start) * hi : g.start;
+		}
+		acting = act.action;
+		actGroup = act.group;
+		followCut = false;
+		group = "";
+	}
+	else if (act.action == BODY_NONE && acting == BODY_WINDUP)
+	{
+		acting = BODY_NONE;                     // the wind-up was cut short (a menu, a knockdown)
+		group = "";
+	}
+	else if (act.action == BODY_NONE)
+		acting = BODY_NONE;                     // a blow or cast already going plays out (ANIM_ONCE)
+	bool busy = a.mode == ANIM_ONCE || (a.mode == ANIM_HOLD && acting == BODY_WINDUP);
+	float step = dt;
+	if (busy && a.mode == ANIM_HOLD)
+	{
+		// Drawn back: at the weapon's speed toward the hold point the charge sets, held there
+		float lo, hi;
+		windupMarks(actGroup.c_str(), lo, hi);
+		const AnimGroup& g = sk.groups[a.group];
+		float hold = g.start + (g.loopStart - g.start) * (lo + (hi - lo) * act.charge);
+		a.time = fmaxf(a.time, fminf(a.time + dt * act.speed, hold));
+		step = 0.0f;
+	}
+	else if (busy && strncmp(actGroup.c_str(), "Attack", 6) == 0)
+	{
+		step = dt * act.speed;
+		// At the hit, a weaker blow cuts over to its small / medium follow-through (OpenMW: under 0.33 small,
+		// under 0.66 medium, else the large one the group runs on into)
+		const AnimGroup& g = sk.groups[a.group];
+		if (!followCut && strcmp(g.name, actGroup.c_str()) == 0 && a.time + step >= g.loopStart)
+		{
+			followCut = true;
+			std::string next = actGroup + (act.strength < 0.33f ? "S" : "M");
+			if (act.strength < 0.66f && actorFindGroup(sk, next.c_str()) >= 0)
+			{
+				actorPlay(set, a, next.c_str(), ANIM_ONCE);
+				step = 0.0f;
+			}
+		}
+	}
+	if (!busy)
+	{
+		// Walking and standing; with a weapon out, its ready stance when the skeleton has one ("Idle1h", "WalkForward2c")
+		const char* want = swimming ? (speed > 10.0f ? "SwimForward" : "Idle")
+			: sneaking ? (speed > 10.0f ? "SneakForward" : "Idle")
+			: speed > 200.0f ? "RunForward" : speed > 10.0f ? "WalkForward" : "Idle";
+		if (strcmp(want, group) != 0 || weaponOut != stanceOut)
+		{
+			stanceOut = weaponOut;
+			std::string stance = weaponOut && !swimming && act.stance[0] ? std::string(want) + act.stance : "";
+			if (!stance.empty() && actorFindGroup(sk, stance.c_str()) >= 0 && actorPlay(set, a, stance.c_str(), ANIM_LOOP))
+				group = want;
+			else if (actorPlay(set, a, want, strcmp(want, "Idle") == 0 ? ANIM_IDLE : ANIM_LOOP) || strcmp(want, "Idle") == 0)
+				group = want;
+			else if (actorPlay(set, a, "WalkForward", ANIM_LOOP))
+				group = "WalkForward";
+		}
+	}
+	actorAnimate(set, a, step);
+	// Place: at the feet, turned to the view, the race's size
+	const Player& p = w.player;
+	float c = cosf(-p.yaw), s = sinf(-p.yaw);
+	float place[12] = { c, -s, 0, p.feet[0], s, c, 0, p.feet[1], 0, 0, 1, p.feet[2] };
+	memcpy(a.place, place, sizeof(place));
+}
+
+void PlayerBody::die(World& w)
+{
+	if (!ready || set.actors.empty())
+		return;
+	Actor& a = set.actors[0];
+	a.swimming = w.player.swimming;
+	// A previous death may still be held after Try again. Start this fall at its first frame.
+	a.group = -1;
+	if (!actorPlay(set, a, "Death1", ANIM_HOLD))
+	{
+		logf("playerbody: no Death1 group");
+		if (!actorPlay(set, a, "Idle", ANIM_HOLD))
+			a.group = 0;
+	}
+	acting = BODY_NONE;
+	group = "";
+	updateDead(w, 0.0f);
+}
+
+void PlayerBody::updateDead(World& w, float dt)
+{
+	if (!ready || set.actors.empty())
+		return;
+	Actor& a = set.actors[0];
+	actorAnimate(set, a, dt);
+	const Player& p = w.player;
+	float c = cosf(-p.yaw), s = sinf(-p.yaw);
+	float place[12] = { c, -s, 0, p.feet[0], s, c, 0, p.feet[1], 0, 0, 1, p.feet[2] };
+	memcpy(a.place, place, sizeof(place));
+}
+
+const char* PlayerBody::playing() const
+{
+	if (!ready || set.actors.empty())
+		return "";
+	const Actor& a = set.actors[0];
+	const Skeleton& sk = actorSkeleton(set, a.skeleton);
+	return a.group >= 0 && a.group < (int)sk.groups.size() ? sk.groups[a.group].name : "";
+}
+
+void PlayerBody::draw(World& w, bool deform)
+{
+	if (!ready || set.actors.empty() || set.actors[0].meshes.empty())
+		return;
+	Actor& a = set.actors[0];
+	if (deform || !a.deformed)
+	{
+		actorDeform(set, a);
+		a.deformed = true;
+	}
+	rendererDrawActor(a, textures, false, rendererActorOpacity(w));
+}
+
+size_t PlayerBody::linearBytes(std::vector<const C3D_Tex*>* texturesSeen) const
+{
+	std::vector<const C3D_Tex*> localSeen;
+	std::vector<const C3D_Tex*>& seen = texturesSeen ? *texturesSeen : localSeen;
+	size_t bytes = actorSetCpuLinearBytes(set);
+	// Werewolf meshes are owned by the actor set; human meshes alias pieces.
+	if (forWerewolf) bytes += set.bytes;
+	for (const auto& row : pieces)
+	{
+		const FpPiece* piece = row.second;
+		if (!piece) continue;
+		bytes += piece->bytes;
+		for (const ActorMesh& mesh : piece->meshes) bytes += actorMeshCpuLinearBytes(mesh);
+		for (const C3D_Tex* texture : piece->textures) bytes += textureLinearBytes(texture, seen);
+	}
+	for (const C3D_Tex* texture : textures) bytes += textureLinearBytes(texture, seen);
+	return bytes;
+}
+
+void PlayerBody::free(World& w)
+{
+	for (auto& p : pieces)
+		fpFreePiece(w, p.second);
+	pieces.clear();
+	if (forWerewolf)
+	{
+		actorsFree(set);
+		for (const std::string& name : libraryTextureNames) w.textures.release(name);
+		libraryTextureNames.clear();
+	}
+	else
+	{
+		// Human meshes belong to FpPiece and were released above.
+		for (Actor& actor : set.actors) actor.meshes.clear();
+		set = ActorSet();
+	}
+	textures.clear();
+	builtFor.clear();
+	forWerewolf = false;
+	ready = false;
+}

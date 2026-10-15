@@ -1,0 +1,22 @@
+# Trueflame's next stage needs all three blade pieces; show their live counts together.
+# start: Balmora
+3 0 0 0 0 MSG
+0.3 0 0 0 0 JOURNALADD:TR_Blade:55
+0.3 0 0 0 0 SCREEN:journal
+0.3 0 0 0 0 TAP:184:33
+0.3 0 0 0 0 TAP:80:73
+0.3 0 0 0 0 TAP:135:222
+0.3 0 0 0 0 EXPECT:screen:questtargets
+0.3 0 0 0 0 EXPECT:questhintstage:60:ge:1
+0.3 0 0 0 0 EXPECT:questprogressneed:bladepiece_01:eq:1
+0.3 0 0 0 0 EXPECT:questprogressneed:bladepiece_02:eq:1
+0.3 0 0 0 0 EXPECT:questprogressneed:bladepiece_03:eq:1
+0.3 0 0 0 0 EXPECT:questprogress:bladepiece_02:eq:0
+0.3 0 0 0 0 GIVE:bladepiece_02:1
+0.3 0 0 0 0 EXPECT:questprogress:bladepiece_02:eq:1
+0.3 0 0 0 0 TAP:159:222
+0.3 0 0 0 0 EXPECT:questconditions:eq:3
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 B
+0.3 0 0 0 0 EXPECT:questconditions:eq:0
+0.3 0 0 0 0 EXPECT:screen:questtargets

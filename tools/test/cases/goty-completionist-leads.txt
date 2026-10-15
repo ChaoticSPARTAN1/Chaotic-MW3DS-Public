@@ -1,0 +1,12 @@
+# A started catalog quest can be tracked and opened in Quest Leads by touch.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 JOURNALADD:A1_1_FindSpymaster:10
+0.3 0 0 0 0 SCREEN:completionist
+0.3 0 0 0 0 EXPECT:completionquests:eq:475
+0.3 0 0 0 0 TAP:80:55
+0.3 0 0 0 0 TAP:160:185
+0.3 0 0 0 0 EXPECT:trackedquest:a1_1_findspymaster
+0.3 0 0 0 0 EXPECT:screen:questtargets
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 TAP:232:222
+0.3 0 0 0 0 EXPECT:screen:completionist

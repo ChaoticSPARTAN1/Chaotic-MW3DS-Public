@@ -1,0 +1,45 @@
+# start: Balmora
+# Continue the alternate Hunt path after Bloodmoon's disease progression scripts.
+# The combat driver uses invulnerability and boosted attributes; quest stages are earned.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-hunt-infected-entry
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:30
+0.3 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:1
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+60 0 0 0 0 DOORTO:Solstheim,_Mortrag_Glacier:_Outer_Ring
+3 0 0 0 0 EXPECT:cell:Solstheim,_Mortrag_Glacier:_Outer_Ring
+0.3 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+120 0 0 0 0 KILL:BM_werewolf_maze1
+300 0 0 0 0 KILL:falx_carius2
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:49
+120 0 0 0 0 KILL:BM_werewolf_maze1
+120 0 0 0 0 DOORTO:Solstheim,_Mortrag_Glacier:_Inner_Ring
+3 0 0 0 0 EXPECT:cell:Solstheim,_Mortrag_Glacier:_Inner_Ring
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:66
+300 0 0 0 0 KILL:tharsten_heart-fang2
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:69
+120 0 0 0 0 DOORTO:Solstheim,_Mortrag_Glacier:_Huntsman's_Hall
+3 0 0 0 0 EXPECT:cell:Solstheim,_Mortrag_Glacier:_Huntsman's_Hall
+300 0 0 0 0 KILL:bm_frost_giant
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:82
+120 0 0 0 0 WALKTO:@313,5080,-1000
+0.3 0 0 0 0 FACE:@278,5560
+3 0 1 0 0
+60 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:85
+120 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:87
+90 0 0 0 0 MSG
+300 0 0 0 0 KILL:bm_hircine_straspect
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:92
+120 0 0 0 0 ACTIVATE:BM_mazegate_03
+10 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:100
+0.3 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:1
+0.3 0 0 0 0 SAVE:bloodmoon-hunt-werewolf-finished
+0.5 0 0 0 0 LOAD:bloodmoon-hunt-werewolf-finished
+3 0 0 0 0 EXPECT:journal:BM_WildHunt:ge:100
+0.3 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:1

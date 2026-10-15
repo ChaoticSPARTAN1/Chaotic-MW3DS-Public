@@ -1,0 +1,10 @@
+# start: Vivec, Telvanni
+# Buy the source add-on's constant restore-magicka ring from its trader rat.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 TP:48136:-82028:545:0
+0.3 0 0 0 0 GIVE:gold_001:100000
+0.3 0 0 0 0 BUY:RMSE_Rat_Commercant:RMSE_AnneauRegainMagieConstant5
+0.3 0 0 0 0 EXPECT:item:RMSE_AnneauRegainMagieConstant5:eq:1
+0.3 0 0 0 0 EQUIP:RMSE_AnneauRegainMagieConstant5
+0.3 0 0 0 0 EXPECT:equipped:RMSE_AnneauRegainMagieConstant5:eq:1
+0.3 0 0 0 0 EXPECT:effect:76:ge:5

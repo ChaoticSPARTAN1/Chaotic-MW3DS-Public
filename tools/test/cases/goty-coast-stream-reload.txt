@@ -1,0 +1,17 @@
+# Repeated trips through the coast cells from the physical fall reports should
+# release old streamed cells and still permit a save reload.
+# start: Seyda Neen
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+3 0 0 0 0 TP:-37414:-48521:1000:0
+3 0 0 0 0 TP:-45056:-36864:500:0
+3 0 0 0 0 TP:-48133:-16283:550:0
+3 0 0 0 0 TP:-37414:-48521:1000:0
+3 0 0 0 0 TP:-45056:-36864:500:0
+3 0 0 0 0 TP:-48133:-16283:550:0
+0.3 0 0 0 0 EXPECT:linearfree:gt:512
+0.3 0 0 0 0 EXPECT:health:gt:0
+0.3 0 0 0 0 SAVE:coast_stress
+0.3 0 0 0 0 LOAD:coast_stress
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:health:gt:0

@@ -1,0 +1,9 @@
+# start: Seyda Neen
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Arrille's_Tradehouse
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:battlemusic:eq:0
+0.3 0 0 0 0 ALARM:arrille
+1 0 0 0 0 EXPECT:refcombat:arrille:eq:1
+0.3 0 0 0 0 EXPECT:battlemusic:eq:1

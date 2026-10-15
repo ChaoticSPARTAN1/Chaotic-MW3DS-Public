@@ -1,0 +1,5 @@
+# With an active converted SD pack, startup uses that pack and the UI identifies it.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:packs
+0.3 0 0 0 0 EXPECT:screen:packs
+0.3 0 0 0 0 SHOT

@@ -1,0 +1,151 @@
+# start: Mournhold Temple: Reception Area
+# Crimson Plague treatment, rat outbreak, basement investigation and Gedna Relvel.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 GIVE:daedric_longsword
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 SETGLOBAL:PlagueActivate:1
+0.3 0 0 0 0 GOTO:Mournhold,_Temple_Courtyard
+3 0 0 0
+0.3 0 0 0 0 TALK:mehra_helas
+1 0 0 0
+0.3 0 0 0 0 TOPIC:latest_rumors
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Hall_of_Ministry
+3 0 0 0
+0.3 0 0 0 0 TALK:Nerile_Andaren
+1 0 0 0
+0.3 0 0 0 0 KNOW:Cure_Disease_potion
+0.3 0 0 0 0 TOPIC:Cure_Disease_potion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Geon_Auline's_House
+3 0 0 0
+0.3 0 0 0 0 TALK:Geon_Auline
+1 0 0 0
+0.3 0 0 0 0 KNOW:Cure_Disease_potion
+0.3 0 0 0 0 TOPIC:Cure_Disease_potion
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Hall_of_Ministry
+3 0 0 0
+120 0 0 0 0 KILL:Rat_plague_hall1
+120 0 0 0 0 KILL:Rat_plague_hall1
+120 0 0 0 0 KILL:Rat_plague_hall1
+120 0 0 0 0 KILL:Rat_plague_hall1
+120 0 0 0 0 KILL:Rat_plague_hall1
+120 0 0 0 0 KILL:Rat_plague_hall1a
+120 0 0 0 0 KILL:Rat_plague_hall1a
+0.1 0 0 0 0 EXPECT:global:PlagueStage:ge:7
+0.3 0 0 0 0 TALK:Nerile_Andaren
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:40
+0.3 0 0 0 0 TOPIC:Cure_Disease_potion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Temple_Courtyard
+3 0 0 0
+0.3 0 0 0 0 TALK:Athelyn_Malas
+1 0 0 0
+0.3 0 0 0 0 KNOW:Cure_Disease_potion
+0.3 0 0 0 0 TOPIC:Cure_Disease_potion
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:5
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:60
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Hall_of_Ministry
+3 0 0 0
+0.3 0 0 0 0 TALK:Nerile_Andaren
+1 0 0 0
+0.3 0 0 0 0 KNOW:Crimson_Plague
+0.3 0 0 0 0 TOPIC:Crimson_Plague
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:80
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Basement
+3 0 0 0
+0.3 0 0 0 0 TALK:Shunari_Eye-Fly
+1 0 0 0
+0.3 0 0 0 0 KNOW:help_Shunari
+0.3 0 0 0 0 TOPIC:help_Shunari
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:100
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Hall_of_Ministry
+3 0 0 0
+0.3 0 0 0 0 TALK:Nerile_Andaren
+1 0 0 0
+0.3 0 0 0 0 KNOW:help_Shunari
+0.3 0 0 0 0 TOPIC:help_Shunari
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:105
+0.1 0 0 0 0 EXPECT:item:sc_chridittepanacea:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Basement
+4 0 0 0
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Temple_Gardens
+3 0 0 0
+0.3 0 0 0 0 TALK:Shunari_Eye-Fly
+1 0 0 0
+0.3 0 0 0 0 TOPIC:help_Shunari
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 CASTAT:Shunari_Eye-Fly:item:sc_chridittepanacea
+5 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:110
+0.3 0 0 0 0 TALK:Shunari_Eye-Fly
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Crimson_Plague
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:120
+0.3 0 0 0 0 KNOW:secret_passage
+0.3 0 0 0 0 TOPIC:secret_passage
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:130
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Gedna_Relvel's_Tomb
+3 0 0 0
+0.3 0 0 0 0 TPIN:-2158:1944:-520:0
+5 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:140
+120 0 0 0 0 KILL:lich_relvel
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:150
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Temple_Gardens
+3 0 0 0
+0.3 0 0 0 0 TALK:Shunari_Eye-Fly
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Gedna_Relvel
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:160
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Hall_of_Ministry
+3 0 0 0
+0.3 0 0 0 0 TALK:Nerile_Andaren
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Crimson_Plague
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_CrimsonPlague:ge:170

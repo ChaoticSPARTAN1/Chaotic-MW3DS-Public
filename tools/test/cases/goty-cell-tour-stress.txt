@@ -1,0 +1,172 @@
+# start: Seyda Neen
+# Load many distant cells with 8 MB of reserved heap to exercise reference-slot reuse
+# and cell collision decoding near the New 3DS memory limit. Levitation keeps the
+# teleport route from generating expected fall warnings.
+0.3 0 0 0 0 LOAD:goty-chargen-arrival
+0.3 0 0 0 0 HEAPHOLD:8192
+0.3 0 0 0 0 ACTIVE:10:100:10000
+0.3 0 0 0 0 TP:-20480:-12288:4000:0
+1 0 0 0
+0.3 0 0 0 0 GOTO:Balmora,_South_Wall_Cornerclub
+1 0 0 0
+0.3 0 0 0 0 TP:-12288:-12288:4000:0
+1 0 0 0
+0.3 0 0 0 0 GOTO:Balmora,_Caius_Cosades'_House
+1 0 0 0
+0.3 0 0 0 0 GOTO:Balmora,_Guild_of_Fighters
+1 0 0 0
+0.3 0 0 0 0 TP:-4096:-12288:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:4096:-12288:4000:0
+1 0 0 0
+0.3 0 0 0 0 GOTO:Arkngthand,_Hall_of_Centrifuge
+1 0 0 0
+0.3 0 0 0 0 GOTO:Arkngthand,_Cells_of_Hollow_Hand
+1 0 0 0
+0.3 0 0 0 0 GOTO:Balmora,_Guild_of_Mages
+1 0 0 0
+0.3 0 0 0 0 TP:-20480:-20480:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-4096:-69632:4000:0
+1 0 0 0
+0.3 0 0 0 0 GOTO:Andrano_Ancestral_Tomb
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_Guild_of_Mages
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_Foreign_Quarter_Plaza
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_Foreign_Quarter_Upper_Waistworks
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_Foreign_Quarter_Lower_Waistworks
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_Black_Shalk_Cornerclub
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_Jobasha's_Rare_Books
+1 0 0 0
+0.3 0 0 0 0 TP:28672:-86016:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:36864:-86016:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:36864:-94208:4000:0
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_St._Olms_Waistworks
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_St._Olms_Canalworks
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_St._Olms_Underworks
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_Hall_of_Wisdom
+1 0 0 0
+0.3 0 0 0 0 GOTO:Vivec,_Library_of_Vivec
+1 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Guild_of_Mages
+1 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Codus_Callonus:_Bookseller
+1 0 0 0
+0.3 0 0 0 0 GOTO:Ald-ruhn,_Ald_Skar_Inn
+1 0 0 0
+0.3 0 0 0 0 TP:-20480:53248:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-20480:110592:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-20480:118784:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-28672:118784:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-28672:126976:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-28672:135168:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-28672:143360:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-28672:151552:4000:0
+1 0 0 0
+0.3 0 0 0 0 GOTO:Urshilaku_Camp,_Zabamund's_Yurt
+1 0 0 0
+0.3 0 0 0 0 GOTO:Urshilaku_Camp,_Ashkhan's_Yurt
+1 0 0 0
+0.3 0 0 0 0 TP:-20480:143360:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-20480:135168:4000:0
+1 0 0 0
+0.3 0 0 0 0 GOTO:Urshilaku,_Astral_Burial
+1 0 0 0
+0.3 0 0 0 0 GOTO:Urshilaku,_Karma_Burial
+1 0 0 0
+0.3 0 0 0 0 GOTO:Urshilaku,_Laterus_Burial
+1 0 0 0
+0.3 0 0 0 0 GOTO:Urshilaku,_Juno_Burial
+1 0 0 0
+0.3 0 0 0 0 TP:-69632:94208:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-69632:102400:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-69632:110592:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-61440:110592:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-61440:118784:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-53248:118784:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-53248:126976:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-45056:126976:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-45056:135168:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-36864:135168:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-36864:143360:4000:0
+1 0 0 0
+0.3 0 0 0 0 GOTO:Urshilaku_Camp,_Wise_Woman's_Yurt
+1 0 0 0
+0.3 0 0 0 0 TP:-12288:-4096:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-12288:4096:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-12288:12288:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-12288:20480:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-12288:28672:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-12288:36864:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-12288:45056:4000:0
+1 0 0 0
+0.3 0 0 0 0 GOTO:Buckmoth_Legion_Fort,_Interior
+1 0 0 0
+0.3 0 0 0 0 TP:-20480:45056:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-28672:45056:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-28672:36864:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-36864:36864:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-45056:36864:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-53248:36864:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-61440:36864:4000:0
+1 0 0 0
+0.3 0 0 0 0 TP:-69632:36864:4000:0
+1 0 0 0
+0.3 0 0 0 0 GOTO:Ilunibi,_Carcass_of_the_Saint
+1 0 0 0
+0.3 0 0 0 0 GOTO:Ilunibi,_Marowak's_Spine
+1 0 0 0
+0.3 0 0 0 0 GOTO:Ilunibi,_Blackened_Heart
+1 0 0 0
+0.3 0 0 0 0 GOTO:Ilunibi,_Soul's_Rattle
+1 0 0 0
+0.3 0 0 0 0 GOTO:Sadrith_Mora,_Wolverine_Hall:_Mage's_Guild
+1 0 0 0
+0.3 0 0 0 0 GOTO:Sadrith_Mora,_Wolverine_Hall
+1 0 0 0
+0.3 0 0 0 0 TP:143360:28672:4000:0
+1 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Azura's_Coast_Region
+0.3 0 0 0 0 HEAPHOLD:0
+0.3 0 0 0 0 SAVE:goty-cell-tour-end

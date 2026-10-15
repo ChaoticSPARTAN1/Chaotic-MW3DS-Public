@@ -1,0 +1,75 @@
+# start: Balmora, Guild of Mages
+# Real targeted enchanted-item releases exercise NPC stat damage and restoration.
+# Calm keeps the subject nearby; zero Willpower/Luck isolates damage from resistance.
+# Per-frame floating point accumulation is checked within 0.001 of an attribute/skill point.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 TPIN:-607:-764:-730:1.57
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:ajira->SetStrength%60
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:ajira->SetLongBlade%60
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:ajira->SetWillpower%0
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:ajira->SetLuck%0
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 EXPECT:refattr:ajira,strength:eq:60+EXPECT:refskill:ajira,longblade:eq:60
+0.3 0 0 0 0 ADDEFFECT:22:4:4:3:1:strength
+0.3 0 0 0 0 ADDEFFECT:49:100:100:300:1
+0.3 0 0 0 0 MAKEITEM:expensive_ring_01:npc_damage_strength:use
+0.3 0 0 0 0 FACE:ajira
+0.3 0 0 0 0 USEMADE
+5 0 0 0
+0.3 0 0 0 0 EXPECT:refattr:ajira,strength:ge:47.999+EXPECT:refattr:ajira,strength:le:48.001
+0.3 0 0 0 0 SAVE:npc-stat-damaged
+0.3 0 0 0 0 LOAD:npc-stat-damaged
+0.3 0 0 0 0 EXPECT:refattr:ajira,strength:ge:47.999+EXPECT:refattr:ajira,strength:le:48.001
+0.3 0 0 0 0 ADDEFFECT:74:4:4:3:1:strength
+0.3 0 0 0 0 MAKEITEM:expensive_ring_01:npc_restore_strength:use
+0.3 0 0 0 0 FACE:ajira
+0.3 0 0 0 0 USEMADE
+5 0 0 0
+0.3 0 0 0 0 EXPECT:refattr:ajira,strength:eq:60
+0.3 0 0 0 0 ADDEFFECT:79:20:20:9:1:strength
+0.3 0 0 0 0 MAKEITEM:expensive_ring_01:npc_fortify_strength:use
+0.3 0 0 0 0 FACE:ajira
+0.3 0 0 0 0 USEMADE
+1 0 0 0
+0.3 0 0 0 0 EXPECT:refattr:ajira,strength:eq:80
+0.3 0 0 0 0 ADDEFFECT:22:100:100:2:1:strength
+0.3 0 0 0 0 MAKEITEM:expensive_ring_01:npc_zero_strength:use
+0.3 0 0 0 0 FACE:ajira
+0.3 0 0 0 0 USEMADE
+3 0 0 0
+0.3 0 0 0 0 EXPECT:refattr:ajira,strength:eq:0
+10 0 0 0
+0.3 0 0 0 0 EXPECT:refattr:ajira,strength:eq:0
+0.3 0 0 0 0 ADDEFFECT:74:20:20:0:1:strength
+0.3 0 0 0 0 MAKEITEM:expensive_ring_01:npc_partial_restore:use
+0.3 0 0 0 0 FACE:ajira
+0.3 0 0 0 0 USEMADE
+2 0 0 0
+0.3 0 0 0 0 EXPECT:refattr:ajira,strength:eq:0
+0.3 0 0 0 0 ADDEFFECT:74:100:100:0:1:strength
+0.3 0 0 0 0 MAKEITEM:expensive_ring_01:npc_full_restore:use
+0.3 0 0 0 0 FACE:ajira
+0.3 0 0 0 0 USEMADE
+2 0 0 0
+0.3 0 0 0 0 EXPECT:refattr:ajira,strength:eq:60
+0.3 0 0 0 0 ADDEFFECT:26:6:6:2:1:longblade
+0.3 0 0 0 0 MAKEITEM:expensive_ring_01:npc_damage_skill:use
+0.3 0 0 0 0 FACE:ajira
+0.3 0 0 0 0 USEMADE
+4 0 0 0
+0.3 0 0 0 0 EXPECT:refskill:ajira,longblade:ge:47.999+EXPECT:refskill:ajira,longblade:le:48.001
+0.3 0 0 0 0 ADDEFFECT:78:3:3:2:1:longblade
+0.3 0 0 0 0 MAKEITEM:expensive_ring_01:npc_restore_skill:use
+0.3 0 0 0 0 FACE:ajira
+0.3 0 0 0 0 USEMADE
+4 0 0 0
+0.3 0 0 0 0 EXPECT:refskill:ajira,longblade:ge:53.999+EXPECT:refskill:ajira,longblade:le:54.001
+0.3 0 0 0 0 SAVE:npc-skill-damaged
+0.3 0 0 0 0 LOAD:npc-skill-damaged
+0.3 0 0 0 0 EXPECT:refskill:ajira,longblade:ge:53.999+EXPECT:refskill:ajira,longblade:le:54.001

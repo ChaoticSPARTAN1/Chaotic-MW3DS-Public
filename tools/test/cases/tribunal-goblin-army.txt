@@ -1,0 +1,43 @@
+# start: Mournhold Temple: Reception Area
+# Fedris Hler's first Temple assignment through the warchiefs, trainers, and reward.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 GIVE:daedric_longsword
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 KNOW:new_recruits
+0.3 0 0 0 0 TALK:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.3 0 0 0 0 TOPIC:new_recruits
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:10
+0.3 0 0 0 0 TOPIC:goblin_army
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Tears_of_Amun-Shae
+3 0 0 0
+120 0 0 0 0 KILL:goblin_warchief1
+1 0 0 0
+120 0 0 0 0 KILL:goblin_warchief2
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:50
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Teran_Hall,_East_Bldg
+3 0 0 0
+120 0 0 0 0 KILL:armion
+1 0 0 0
+120 0 0 0 0 KILL:yarnar
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_Reception_Area
+3 0 0 0
+0.3 0 0 0 0 TALK:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:goblin_army
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:100
+0.1 0 0 0 0 EXPECT:item:gold_001:ge:15000

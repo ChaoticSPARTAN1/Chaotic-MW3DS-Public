@@ -1,0 +1,52 @@
+# start: Balmora
+# Resume the main quest before rescuing Varvur; reproduce the right-wing follower route.
+0.5 0 0 0 0 LOAD:uber-main-quest-b7
+2 0 0 0
+0.3 0 0 0 0 CAST:item:sc_almsiviintervention
+10 0 0 0 0 UNTIL:cell:Ald-ruhn
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Ald-ruhn,_Manor_District
+3 0 0 0
+120 0 0 0 0 DOORTO:Ald-ruhn,_Sarethi_Manor
+10 0 0 0 0 UNTIL:cell:Ald-ruhn,_Sarethi_Manor
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:athyn_sarethi
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:Redoran_Hortator
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:2
+10 0 0 0 0 UNTIL:journal:HR_RescueSarethi:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+2 0 0 0 0 UNTIL:screen:none
+120 0 0 0 0 DOORTO:Ald-ruhn,_Manor_District
+10 0 0 0 0 UNTIL:cell:Ald-ruhn,_Manor_District
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Ald-ruhn,_Venim_Manor_Entrance
+10 0 0 0 0 UNTIL:cell:Ald-ruhn,_Venim_Manor_Entrance
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Ald-ruhn,_Venim_Manor_Right_Wing
+10 0 0 0 0 UNTIL:cell:Ald-ruhn,_Venim_Manor_Right_Wing
+0.5 0 0 0
+1 0 0 0 0 HIDE:60
+0.3 0 0 0 0 SNEAK:1
+120 0 0 0 0 PICKUP:bk_notetomalsa
+1 0 0 0
+120 0 0 0 0 PICKUP:key_venimmanor
+1 0 0 0
+0.3 0 0 0 0 SNEAK:0
+60 0 0 0 0 ACTIVATE:varvur_sarethi
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:Varvur_Sarethi
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 TOPIC:travel_together
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+10 0 0 0 0 UNTIL:journal:HR_RescueSarethi:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+5 0 0 0 0 UNTIL:following:varvur_sarethi
+0.3 0 0 0 0 ESCORT:varvur_sarethi
+120 0 0 0 0 WALKTO:@-80,496,112
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:HR_RescueSarethi:ge:50

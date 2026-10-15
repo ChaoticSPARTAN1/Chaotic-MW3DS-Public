@@ -1,0 +1,55 @@
+# start: Balmora
+# Natural Almalexia dialogue and lever-operated gates through the flooded halls.
+# start: Balmora
+.3 0 0 0 0 LOAD:tribunal-walked-trueflame-almalexia
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:100
+.1 0 0 0 0 EXPECT:count:nerevarblade_01_flame:ge:1
+.3 0 0 0 0 EQUIP:nerevarblade_01_flame
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:unstable
+1 0 0 0
+.3 0 0 0 0 TOPIC:Clockwork_City
+1 0 0 0
+.3 0 0 0 0 TOPIC:his_madness
+1 0 0 0
+.3 0 0 0 0 TOPIC:man_he_once_was
+1 0 0 0
+.3 0 0 0 0 TOPIC:must_be_stopped
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:10
+.3 0 0 0 0 CHOICEVAL:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+5 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_SothaSil:ge:20
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Outer_Flooded_Halls$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-entry
+
+
+
+120 0 0 0 0 ACTIVATE:act_sotha_lever1a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_pre_door1,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_pre_door1:Idle2
+60 0 0 0 0 WALKTO:@1800,-128,-64
+.1 0 0 0 0 EXPECT:playerx:ge:1650
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-gate1
+120 0 0 0 0 ACTIVATE:act_sotha_lever8a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_pre_door8,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_pre_door8:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Inner_Flooded_Halls$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Inner_Flooded_Halls$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-inner
+120 0 0 0 0 ACTIVATE:act_sotha_lever4a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_pre_door4,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_pre_door4:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Delirium$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Delirium$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-delirium

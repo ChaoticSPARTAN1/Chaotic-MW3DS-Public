@@ -1,0 +1,14 @@
+# start: Solstheim, Castle Karstaag, Throne Room
+# The Chillrend ESP changes a single weapon, its on-strike enchantment, and a
+# placement in this room. Pick up the placed sword and use that exact item.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+60 0 0 0 0 PICKUP:chillrend_unique
+0.3 0 0 0 0 EXPECT:item:chillrend_unique:eq:1
+0.3 0 0 0 0 EQUIP:chillrend_unique
+0.3 0 0 0 0 EXPECT:equipped:chillrend_unique:eq:1
+0.2 0 0 0 0 X
+1.2 0 0 0 0 EXPECT:vmvisible:eq:1+EXPECT:vmmeshes:gt:12+SHOT
+0.3 0 0 0 0 PLACE:guar:100
+0.3 0 0 0 0 HIT:guar
+0.1 0 0 0 0 EXPECT:refeffect:guar,45:gt:0

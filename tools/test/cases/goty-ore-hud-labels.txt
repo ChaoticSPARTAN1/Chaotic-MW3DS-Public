@@ -1,0 +1,15 @@
+# start: Old Mournhold: Temple Crypt
+# Adamantium rock containers lack the plant organic flag and still get a nearby label.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:nearby
+0.3 0 0 0 0 TAP:160:149
+0.3 0 0 0 0 EXPECT:nearbyharvest:eq:1
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 TPIN:-6200:-3719:-1000:0
+0.3 0 0 0 0 FACE:rock_adam_mold15:mid
+0.3 0 0 0 0 SHOT
+1 0 0 0 0 EXPECT:nearbymarkers:gt:0
+0.3 0 0 0 0 TPIN:-6550:-3719:-1000:0
+0.3 0 0 0 0 FACE:rock_adam_mold15:mid
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:nearbymarkers:eq:0

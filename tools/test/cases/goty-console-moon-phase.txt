@@ -1,0 +1,16 @@
+# start: Seyda Neen, Census and Excise Office
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:GetMasserPhase
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getmasserphase|_0
+0.3 0 0 0 0 TYPE:GetSecundaPhase
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getsecundaphase|_0
+0.3 0 0 0 0 TYPE:set%DaysPassed%to%6
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:GetMasserPhase
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getmasserphase|_2
+0.3 0 0 0 0 TYPE:GetSecundaPhase
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:getsecundaphase|_2

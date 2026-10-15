@@ -1,0 +1,25 @@
+# start: Balmora
+# Follow Korst's actual Ristaag handoff into the horker investigation.
+.3 0 0 0 0 LOAD:bloodmoon-walked-ristaag-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:100
+120 0 0 0 0 ACTIVATE:korst_wind-eye
+1 0 0 0
+.3 0 0 0 0 TOPIC:ominous_signs
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:10
+.1 0 0 0 0 EXPECT:learned:death_of_the_horkers
+.3 0 0 0 0 TOPIC:death_of_the_horkers
+1 0 0 0
+.1 0 0 0 0 EXPECT:learned:Castle_Karstaag
+.3 0 0 0 0 TOPIC:Castle_Karstaag
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:30
+.3 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-karstaag-start

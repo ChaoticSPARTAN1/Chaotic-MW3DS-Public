@@ -1,0 +1,13 @@
+# Loose ingredients, organic plant containers and ore rocks use one optional marker switch.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:nearby
+0.3 0 0 0 0 EXPECT:nearbyharvest:eq:0
+0.3 0 0 0 0 TAP:160:149
+0.3 0 0 0 0 EXPECT:nearbyharvest:eq:1
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Census_and_Excise_Office
+60 0 0 0 0 WALKTO:ingred_crab_meat_01
+0.3 0 0 0 0 TPIN:450:570:192:44
+1 0 0 0 0 EXPECT:nearbymarkers:gt:0
+0.3 0 0 0 0 SHOT

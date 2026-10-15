@@ -1,0 +1,23 @@
+/* The ring belongs to this preset; the shared header keeps its plain letter mark. */
+body[data-preset="halo"] .brand-mark {
+  position: relative;
+  isolation: isolate;
+  font-size: 1.45rem;
+  text-shadow: 0 0 7px var(--rp-accent2);
+}
+
+body[data-preset="halo"] .brand-mark::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 13px;
+  width: 35px;
+  height: 17px;
+  border: 2px solid var(--rp-accent2);
+  border-left-color: color-mix(in srgb, var(--rp-accent2) 45%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--rp-accent2) 65%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 5px var(--rp-glow), inset 0 0 3px var(--rp-glow);
+  transform: rotate(-28deg);
+  pointer-events: none;
+}

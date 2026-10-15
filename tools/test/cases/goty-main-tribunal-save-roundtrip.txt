@@ -1,0 +1,13 @@
+# start: Balmora
+# A late Morrowind character with Tribunal started must survive a 3DS save/reload.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:tribunal-main-character-entry
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:C3_DestroyDagoth:ge:50
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:60
+0.3 0 0 0 0 SAVE:tribunal-main-character-roundtrip
+0.3 0 0 0 0 LOAD:tribunal-main-character-roundtrip
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:C3_DestroyDagoth:ge:50
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:60
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace:_Reception_Area

@@ -1,0 +1,50 @@
+# start: Mournhold, The Winged Guar
+# Calm Denegor, learn of Galms's scam from Ra'tesh, and report both to Hession.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 TALK:hession
+1 0 0 0
+0.3 0 0 0 0 TOPIC:some_work
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Bouncer:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TALK:denegor
+1 0 0 0
+0.3 0 0 0 0 KNOW:causing_problems
+0.3 0 0 0 0 TOPIC:causing_problems
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Bouncer:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TALK:ra'tesh
+1 0 0 0
+0.3 0 0 0 0 KNOW:latest_rumors
+0.3 0 0 0 0 TOPIC:latest_rumors
+1 0 0 0
+0.1 0 0 0 0 EXPECT:reflocal:galms%seles,known:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TALK:galms_seles
+1 0 0 0
+0.3 0 0 0 0 KNOW:game_of_shells
+0.3 0 0 0 0 TOPIC:game_of_shells
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Bouncer_Galms:ge:50
+0.1 0 0 0 0 EXPECT:reflocal:hession,HessKnown:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TALK:hession
+1 0 0 0
+0.3 0 0 0 0 KNOW:all_the_problems_out_there
+0.3 0 0 0 0 TOPIC:all_the_problems_out_there
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Bouncer:ge:120

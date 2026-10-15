@@ -1,0 +1,21 @@
+# start: Seyda Neen
+# Reproduce the physical west Balmora street pose. Upstream's complete 3x3
+# should remain admitted through an idle wait; this is not a hardware memory proof.
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 TP:-23871:-15781:504:4.1205
+0.3 0 0 0 0 EXPECT:cell:Balmora
+30 0 0 0 0
+0.3 0 0 0 0 EXPECT:loadedcells:ge:9
+0.3 0 0 0 0 SHOT
+180 0 0 0 0
+0.3 0 0 0 0 EXPECT:loadedcells:ge:9
+0.3 0 0 0 0 EXPECT:loadedcell:-4:-3
+0.3 0 0 0 0 EXPECT:loadedcell:-4:-2
+0.3 0 0 0 0 EXPECT:loadedcell:-4:-1
+0.3 0 0 0 0 EXPECT:loadedcell:-3:-3
+0.3 0 0 0 0 EXPECT:loadedcell:-3:-2
+0.3 0 0 0 0 EXPECT:loadedcell:-3:-1
+0.3 0 0 0 0 EXPECT:loadedcell:-2:-3
+0.3 0 0 0 0 EXPECT:loadedcell:-2:-2
+0.3 0 0 0 0 EXPECT:loadedcell:-2:-1
+0.3 0 0 0 0 SHOT

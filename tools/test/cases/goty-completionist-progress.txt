@@ -1,0 +1,7 @@
+# The catalog detail displays the save's current journal stage and entry.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 JOURNALADD:A1_1_FindSpymaster:10
+0.3 0 0 0 0 SCREEN:completionist
+0.3 0 0 0 0 EXPECT:completionquests:eq:475
+0.3 0 0 0 0 TAP:80:55
+0.3 0 0 0 0 SHOT

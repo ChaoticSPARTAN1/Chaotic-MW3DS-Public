@@ -1,0 +1,16 @@
+# start: Balmora
+# The Morrowind-ending character's Corprus cure prevents Sanies Lupinus transfer.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-hunt-before-sleep
+3 0 0 0
+0.1 0 0 0 0 EXPECT:spell:common%disease%immunity
+0.1 0 0 0 0 EXPECT:spell:blight%disease%immunity
+0.1 0 0 0 0 EXPECT:spell:corprus%immunity
+0.1 0 0 0 0 EXPECT:global:pcwerewolf:eq:0
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 SEED:3
+0.3 0 0 0 0 HOUR:22
+0.3 0 0 0 0 PLACE:bm_werewolf_wild01:110
+30 0 0 0 0 MSG
+0.1 0 0 0 0 EXPECT:spellnot:werewolf_blood
+0.1 0 0 0 0 EXPECT:global:pcwerewolf:eq:0

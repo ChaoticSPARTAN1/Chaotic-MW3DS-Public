@@ -1,0 +1,135 @@
+# start: Balmora
+# Earn the second museum donation through the Sunel matchmaking branch.
+# The initial RNG seed selects an authored date outcome; advice alone is not a guarantee.
+.3 0 0 0 0 LOAD:tribunal-walked-champion-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:1
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:100
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Imperial_Cult_Services$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:marena_gilnith
+1 0 0 0
+.3 0 0 0 0 TOPIC:Meet_someone_new
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:3
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:50
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Trader$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Trader$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Trader$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:sunel_hlas
+1 0 0 0
+.3 0 0 0 0 TOPIC:women
+1 0 0 0
+.3 0 0 0 0 TOPIC:foolishness
+1 0 0 0
+.3 0 0 0 0 TOPIC:women
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:7
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:MatchMakeSunel:eq:2
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:marena_gilnith
+1 0 0 0
+.3 0 0 0 0 TOPIC:Meet_someone_new
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:7
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:10
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:70
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Trader$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Trader$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Trader$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:sunel_hlas
+1 0 0 0
+.3 0 0 0 0 TOPIC:women
+1 0 0 0
+.3 0 0 0 0 TOPIC:Marena_Gilnith
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:100
+.3 0 0 0 0 TOPIC:Marena_Gilnith
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:MatchMakeSunel:eq:6
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+35 0 0 0 0 SLEEP:24
+35 0 0 0 0 SLEEP:24
+.1 0 0 0 0 EXPECT:global:MatchMakeSwitch:ge:1
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+.1 0 0 0 0 EXPECT:global:MatchMakeSwitch:ge:2
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Great_Bazaar$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Great_Bazaar$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Great_Bazaar$
+.5 0 0 0
+35 0 0 0 0 SLEEP:24
+.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:118
+.1 0 0 0 0 EXPECT:global:MatchMakeSunel:eq:7
+180 0 0 0 0 DOORTO:Mournhold,_Trader$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Trader$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Trader$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:marena_gilnith
+1 0 0 0
+.3 0 0 0 0 TOPIC:Sunel_Hlas
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:MS_MatchMaker:ge:120
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+120 0 0 0 0 ACTIVATE:sunel_hlas
+1 0 0 0
+.3 0 0 0 0 TOPIC:women
+1 0 0 0
+.3 0 0 0 0 TOPIC:Marena_Gilnith
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:MatchMakeSunel:eq:10
+.1 0 0 0 0 EXPECT:count:bipolar_blade:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-matchmaker-end

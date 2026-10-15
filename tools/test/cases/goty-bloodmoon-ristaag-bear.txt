@@ -1,0 +1,31 @@
+# start: Balmora
+# Survive the Ristaag werewolf attack and recover the spirit bear's heart.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-ristaag-wolves-spawned
+3 0 0 0
+0.1 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:0
+0.1 0 0 0 0 EXPECT:reflocal:active_bm_tracker1,state:ge:80
+0.3 0 0 0 0 GOD:2
+120 0 0 0 0 KILL:werewolf_bearhunt
+0.3 0 0 0 0 TP:-172420:191340:900:0
+3 0 0 0
+120 0 0 0 0 KILL:werewolf_bearhunt
+0.3 0 0 0 0 SAVE:bloodmoon-ristaag-two-wolves
+0.3 0 0 0 0 TP:-173176:191628:825:0
+3 0 0 0
+120 0 0 0 0 KILL:werewolf_bearhunt
+30 0 0 0 0 UNTIL:journal:BM_BearHunt1:ge:70
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:70
+0.3 0 0 0 0 TP:-172014:189253:712:180
+3 0 0 0
+120 0 0 0 0 KILL:BM_bear_SPR_UNIQUE
+120 0 0 0 0 LOOT:BM_bear_SPR_UNIQUE:BM_bearheart_UNIQUE
+0.3 0 0 0 0 TP:-172838:191175:895:0
+3 0 0 0
+30 0 0 0 0 UNTIL:journal:BM_BearHunt1:ge:80
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:80
+0.1 0 0 0 0 EXPECT:item:BM_bearheart_UNIQUE:ge:1
+0.1 0 0 0 0 EXPECT:refhealth:rolf%long-tooth:gt:0
+0.3 0 0 0 0 GOTO:Skaal_Village,_Shaman's_Hut
+3 0 0 0
+0.3 0 0 0 0 SAVE:bloodmoon-ristaag-heart

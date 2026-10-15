@@ -1,0 +1,14 @@
+# start: Balmora
+# Source H2O leveled markers above the sea must place pure swimmers under it.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LEVEL:20
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 TP:106045:171768:150:0
+4 0 0 0 0
+0.3 0 0 0 0 EXPECT:refz:slaughterfish:lt:0
+0.3 0 0 0 0 TP:122555:121331:150:0
+4 0 0 0 0
+0.3 0 0 0 0 EXPECT:refz:Slaughterfish_Small:lt:0
+0.3 0 0 0 0 TP:116259:14665:150:0
+2 0 0 0 0
+0.3 0 0 0 0 EXPECT:refabove:slaughterfish:gt:-10

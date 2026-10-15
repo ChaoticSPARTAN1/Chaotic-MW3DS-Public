@@ -1,0 +1,36 @@
+# start: Balmora
+# Continue the same Bloodmoon character; play the Earth Stone's Song of the Earth.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-wind-done
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Wind:ge:100
+0.1 0 0 0 0 EXPECT:global:stones:eq:1
+0.3 0 0 0 0 TP:-207663:166760:1500:0
+3 0 0 0
+60 0 0 0 0 ACTIVATE:Act_BM_stone_earth_01
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Earth:ge:10
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 GOTO:Solstheim,_Chamber_of_Song
+3 0 0 0
+0.3 0 0 0 0 TPIN:4420:9600:11680:0
+60 0 0 0 0 ACTIVATE:Act_BM_pipe_02
+60 0 0 0 0 ACTIVATE:Act_BM_pipe_03
+60 0 0 0 0 ACTIVATE:Act_BM_pipe_01
+60 0 0 0 0 ACTIVATE:Act_BM_pipe_03
+0.1 0 0 0 0 EXPECT:journal:BM_Earth:ge:40
+2 0 0 0 0 MSG
+60 0 0 0 0 ACTIVATE:Act_BM_pipe_01
+60 0 0 0 0 ACTIVATE:Act_BM_pipe_03
+60 0 0 0 0 ACTIVATE:Act_BM_pipe_02
+60 0 0 0 0 ACTIVATE:Act_BM_pipe_01
+60 0 0 0 0 UNTIL:journal:BM_Earth:ge:50
+0.1 0 0 0 0 EXPECT:journal:BM_Earth:ge:50
+0.3 0 0 0 0 TP:-207663:166760:1500:0
+3 0 0 0
+60 0 0 0 0 ACTIVATE:Act_BM_stone_earth_01
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Earth:ge:100
+0.1 0 0 0 0 EXPECT:global:stones:eq:2
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 SAVE:bloodmoon-earth-done

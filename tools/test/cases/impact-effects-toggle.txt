@@ -1,0 +1,23 @@
+# start: Seyda Neen
+# Requires converted Impact Effects sounds in the selected data pack.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Arrille's_Tradehouse
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:268:32
+0.3 0 0 0 0 TAP:160:196
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 SAVE:impact-toggle-off
+0.3 0 0 0 0 LOAD:impact-toggle-off
+0.3 0 0 0 0 PLACE:rat:100
+0.3 0 0 0 0 HIT:rat
+0.1 0 0 0 0 EXPECT:impactstarted:dmg1:eq:0
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:268:32
+0.3 0 0 0 0 TAP:160:196
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 PLACE:rat:100
+0.3 0 0 0 0 HIT:rat
+0.1 0 0 0 0 EXPECT:impactstarted:dmg1:ge:1

@@ -1,0 +1,55 @@
+# start: Seyda Neen
+# Loads the connected main-route stage-40 checkpoint. Walk the original dock approach; no NPC placement or recovery.
+0.3 0 0 0 0 LOAD:uber-main-quest-b3-40
+# Stable obstacle/evasion timing from the October 15 full-route checkpoint.
+0.1 0 0 0 0 SEED:16
+0.3 0 0 0 0 ENHANCEV2
+0.3 0 0 0 0 GOD:2
+60 0 0 0 0 ACTIVATE:ex_t_door_slavepod_01
+3 0 0 0
+120 0 0 0 0 ACTIVATE:falura_llervu
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:travel_together
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 TOPIC:some_presents
+10 0 0 0 0 UNTIL:journal:B3_ZainabBride:ge:45
+0.1 0 0 0 0 EXPECT:journal:B3_ZainabBride:ge:45
+0.3 0 0 0 0 TOPIC:travel_together
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 ESCORT:falura_llervu
+# (v2: down from the slave pod by the ridge east of v1's line of spots, whose land along x 121600 is over 46 degrees:
+# both slid off it and fell; these keep to land under 44, from the LAND heights; v1's last spots on to the pier)
+120 0 0 0 0 WALKTO:@124032,48000,720
+120 0 0 0 0 WALKTO:@123520,48256,736
+120 0 0 0 0 WALKTO:@123008,48768,904
+120 0 0 0 0 WALKTO:@122624,48384,1192
+120 0 0 0 0 WALKTO:@122624,47872,1408
+120 0 0 0 0 WALKTO:@122624,47360,1704
+120 0 0 0 0 WALKTO:@122624,46848,1744
+120 0 0 0 0 WALKTO:@122240,46336,1368
+120 0 0 0 0 WALKTO:@122112,45824,928
+120 0 0 0 0 WALKTO:@122112,45312,688
+120 0 0 0 0 WALKTO:@122112,44800,592
+120 0 0 0 0 WALKTO:@122240,44288,568
+120 0 0 0 0 WALKTO:@122752,43776,416
+120 0 0 0 0 WALKTO:@123136,43264,272
+120 0 0 0 0 WALKTO:@123773,42678,95
+120 0 0 0 0 WALKTO:@124142,42487,47
+120 0 0 0 0 WALKTO:@124560,42192,112
+120 0 0 0 0 WALKTO:@124605,41669,137
+120 0 0 0 0 WALKTO:@123999,41272,99
+120 0 0 0 0 WALKTO:@123457,41270,129
+120 0 0 0 0 WALKTO:@123182,40787,100
+5 0 0 0 0 UNTIL:refdist:falura_llervu:le:300
+0.1 0 0 0 0 EXPECT:refdist:falura_llervu:le:300
+# South of the dock obstacle at Y 42946, while following normally.
+0.1 0 0 0 0 EXPECT:refy:falura_llervu:le:41500
+0.1 0 0 0 0 EXPECT:refpkg:falura_llervu:eq:3
+0.1 0 0 0 0 EXPECT:refhealth:falura_llervu:gt:0
+0.3 0 0 0 0 MSG

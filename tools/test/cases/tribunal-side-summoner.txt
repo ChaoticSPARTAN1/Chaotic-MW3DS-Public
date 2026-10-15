@@ -1,0 +1,43 @@
+# start: Mournhold, Great Bazaar
+# The rumor starts Ovis's ambush; his death reveals Gavis and the manor duel.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+# Gavis repeatedly casts Paralyze; keep the story sweep moving through the duel.
+0.3 0 0 0 0 ACTIVE:99:100
+0.3 0 0 0 0 GIVE:daedric_longsword
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 TALK:drathas_reyas
+1 0 0 0
+0.3 0 0 0 0 KNOW:latest_rumors
+0.3 0 0 0 0 TOPIC:latest_rumors
+1 0 0 0
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Temple_Courtyard
+2 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Great_Bazaar
+2 0 0 0
+0.3 0 0 0 0 TPIN:902:949:34:0
+4 0 0 0 0 MSG
+120 0 0 0 0 KILL:ovis_velas
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Summoner:ge:1
+0.3 0 0 0 0 TALK:drathas_reyas
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Summoner:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Mournhold,_Velas_Manor
+2 0 0 0
+0.3 0 0 0 0 TPIN:6:464:-128:0
+4 0 0 0 0 MSG
+0.3 0 0 0 0 KNOW:my_unfortunate_brother
+0.3 0 0 0 0 TOPIC:my_unfortunate_brother
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Summoner:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+120 0 0 0 0 KILL:gavis_velas
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_Summoner:ge:30

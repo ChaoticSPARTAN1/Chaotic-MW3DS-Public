@@ -1,0 +1,105 @@
+# start: Balmora
+# Connected Mazed Band ending; inherited boosts remain.
+.3 0 0 0 0 LOAD:tribunal-walked-mazed-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:100
+35 0 0 0 0 SLEEP:24
+1 0 0 0
+.1 0 0 0 0 EXPECT:global:fabattack:eq:1
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+.1 0 0 0 0 EXPECT:global:mournholdattack:eq:1
+180 0 0 0 0 KILL:fabricant_hulkin_attack
+180 0 0 0 0 KILL:fabricant_hulkin_attack
+180 0 0 0 0 KILL:fabricant_hulkin_attack
+180 0 0 0 0 KILL:fabricant_hulkin_attack
+180 0 0 0 0 KILL:fabricant_verm_attack
+180 0 0 0 0 KILL:fabricant_verm_attack
+180 0 0 0 0 KILL:fabricant_verm_attack
+180 0 0 0 0 KILL:fabricant_verm_attack
+.1 0 0 0 0 EXPECT:journal:TR_MHAttack:ge:30
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MHAttack:ge:115
+.3 0 0 0 0 TOPIC:investigate_the_disturbance
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:10
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+# Walk around the west side before approaching the ladder from the southwest.
+90 0 0 0 0 WALKTO:@-1280,1280,178
+90 0 0 0 0 WALKTO:@-1280,-768,178
+90 0 0 0 0 WALKTO:@-768,-768,384
+90 0 0 0 0 WALKTO:@-320,-320,384
+90 0 0 0 0 WALKTO:@-64,-220,384
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Hearthfire_Hall$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Hearthfire_Hall$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Hearthfire_Hall$
+.5 0 0 0
+180 0 0 0 0 WALKTO:@3688,3788,13446
+.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:50
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+.3 0 0 0 0 TOPIC:investigate_the_disturbance
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Bamz:ge:105
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-plaza-bamz-end

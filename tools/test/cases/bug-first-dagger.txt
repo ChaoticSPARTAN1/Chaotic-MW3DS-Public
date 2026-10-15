@@ -1,0 +1,12 @@
+# start: Seyda Neen
+# First draw of the starter dagger includes its mesh, not only the hand pose.
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 EQUIP:iron_dagger
+0.2 0 0 0 0 X
+0.2 0 0 0 0 EXPECT:weapondrawn:eq:1+EXPECT:vmvisible:eq:1+EXPECT:thirdperson:eq:0+EXPECT:vmmeshes:gt:12+SHOT
+0.2 0 0 0 0 SHOT
+0.2 0 0 0 0 SHOT
+0.2 0 0 0 0 SHOT
+0.5 0 0 0 0 SHOT
+1.5 0 0 0 0 EXPECT:weapondrawn:eq:1+SHOT
+0.2 0 0 0 0 EXPECT:untextured:eq:0

@@ -1,0 +1,136 @@
+# start: Balmora
+# Original main-story character; inherited test boosts. All movement after LEGIT uses doors and walking.
+0.3 0 0 0 0 LOAD:tribunal-main-character-entry
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+0.1 0 0 0 0 EXPECT:journal:TR_DBAttack:ge:60
+120 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+0.3 0 0 0 0 TOPIC:matters_to_discuss
+1 0 0 0
+0.3 0 0 0 0 TOPIC:new_recruits
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:10
+0.3 0 0 0 0 TOPIC:goblin_army
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 SAVE:tribunal-walked-goblins-start
+120 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Residential_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Residential_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Residential_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_West_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_West_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_West_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Battlefield$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Battlefield$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Battlefield$
+0.5 0 0 0
+# Follow the lower approach, then jump the two authored rock steps before the ledge.
+120 0 0 0 0 WALKTO:@-274,-3278,-2918
+30 0 0 0 0 HOPTO:@-582,-3780,-2598
+.1 0 0 0 0 EXPECT:playerz:ge:-2680
+30 0 0 0 0 HOPTO:@-407,-4133,-2456
+.1 0 0 0 0 EXPECT:playerz:ge:-2520
+120 0 0 0 0 WALKTO:@-159,-4419,-2507
+120 0 0 0 0 WALKTO:@176,-4568,-2499
+120 0 0 0 0 WALKTO:@67,-4831,-2390
+120 0 0 0 0 DOORTO:Old_Mournhold|_City_Gate$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_City_Gate$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_City_Gate$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Armory_Ruins$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Armory_Ruins$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Armory_Ruins$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Tears_of_Amun-Shae$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Tears_of_Amun-Shae$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Tears_of_Amun-Shae$
+0.5 0 0 0
+120 0 0 0 0 KILL:durzog_war
+120 0 0 0 0 KILL:goblin_warchief1
+120 0 0 0 0 KILL:goblin_warchief2
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:50
+0.3 0 0 0 0 SAVE:tribunal-walked-goblins-cleared
+120 0 0 0 0 DOORTO:Old_Mournhold|_Residential_Ruins$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Residential_Ruins$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Residential_Ruins$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Teran_Hall,_East_Bldg$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Teran_Hall,_East_Bldg$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Teran_Hall,_East_Bldg$
+0.5 0 0 0
+120 0 0 0 0 KILL:armion
+120 0 0 0 0 KILL:yarnar
+120 0 0 0 0 DOORTO:Old_Mournhold|_Residential_Ruins$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Residential_Ruins$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Residential_Ruins$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_City_Gate$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_City_Gate$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_City_Gate$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Battlefield$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Battlefield$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Battlefield$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_West_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_West_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_West_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Old_Mournhold|_Residential_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Residential_Sewers$
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Residential_Sewers$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+0.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+0.5 0 0 0
+0.1 0 0 0 0 SNAP:gold
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+0.3 0 0 0 0 TOPIC:goblin_army
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_KillGoblins:ge:100
+0.1 0 0 0 0 EXPECT:gold:eq:@15000
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 SAVE:tribunal-walked-goblins-end
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@

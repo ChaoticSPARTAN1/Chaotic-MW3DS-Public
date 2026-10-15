@@ -1,0 +1,6 @@
+# Restart using the setting test's existing private SD folder, without cleaning it.
+2 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:quickcasting:eq:0
+.1 0 0 0 0 SCREEN:options
+.1 0 0 0 0 TAP:238:191
+.2 0 0 0 0 EXPECT:quickcasting:eq:1

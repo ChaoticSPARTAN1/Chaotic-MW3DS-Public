@@ -1,0 +1,12 @@
+# start: Seyda Neen
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Arrille's_Tradehouse
+2 0 0 0 0 MSG
+0.3 0 0 0 0 PLACE:rat:150
+0.3 0 0 0 0 ALARM:rat
+3 0 0 0 0 EXPECT:refcombat:rat:eq:1
+0.3 0 0 0 0 EXPECT:soundstarted:rat_roar:ge:1
+0.3 0 0 0 0 EXPECT:battlemusic:eq:1
+0.3 0 0 0 0 SOULKILL:rat
+0.3 0 0 0 0 EXPECT:soundstarted:rat_scream:ge:1

@@ -1,0 +1,47 @@
+# start: Balmora
+# Operate the Serlyn machine doors and Udok bridge through normal levers.
+# start: Balmora
+.3 0 0 0 0 LOAD:tribunal-walked-clockwork-serlyn-natural
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+120 0 0 0 0 ACTIVATE:act_sotha_monster1
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_mach_door1,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_mach_door1:Idle2
+60 0 0 0 0 WALKTO:@4500,5100,12528
+120 0 0 0 0 ACTIVATE:act_sotha_monster1
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_mach_door1,state:eq:0
+120 0 0 0 0 ACTIVATE:act_sotha_monster2
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_mach_door2,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_mach_door2:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Sallaemu$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Sallaemu$
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-sallaemu
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Udok$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Udok$
+120 0 0 0 0 ACTIVATE:act_sotha_lever_bridge
+10 0 0 0 0 UNTIL:reflocal:act_sotha_oilbridge,state:eq:1
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_oilbridge,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_oilbridge:Death1
+10 0 0 0
+30 0 0 0 0 WALKTO:@4602,3504,12272
+30 0 0 0 0 WALKTO:@4323,3279,12272
+30 0 0 0 0 WALKTO:@3968,3466,12288
+30 0 0 0 0 WALKTO:@3968,4500,12288
+30 0 0 0 0 WALKTO:@3968,4800,12288
+60 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Mileitho$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Mileitho$
+120 0 0 0 0 ACTIVATE:act_sotha_lever11a
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_door3,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_door3:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_the_Imperfect$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_the_Imperfect$
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-imperfect-entry

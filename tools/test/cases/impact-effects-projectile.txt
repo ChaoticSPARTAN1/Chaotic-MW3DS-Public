@@ -1,0 +1,15 @@
+# start: Seyda Neen
+# Requires the private Impact Effects converted data.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Arrille's_Tradehouse
+0.3 0 0 0 0 GIVE:long%bow
+0.3 0 0 0 0 GIVE:iron%arrow:5
+0.3 0 0 0 0 EQUIP:long%bow
+0.3 0 0 0 0 EQUIP:iron%arrow
+0.3 0 0 0 0 FACE:ex_nord_door_01:mid
+0.8 0 0 0 0 X
+0.8 0 0 0 0
+1.3 0 0 0 0 X
+1.3 0 0 0 0
+0.1 0 0 0 0 EXPECT:impactstarted:wood2:ge:1

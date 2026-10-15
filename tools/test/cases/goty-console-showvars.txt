@@ -1,0 +1,9 @@
+# start: Seyda Neen exterior, where Fargoth's LocalState script is active
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:fargoth->ShowVars
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:locals_for_fargoth
+0.3 0 0 0 0 EXPECT:console:state|_0
+0.3 0 0 0 0 TYPE:fargoth->SV
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:state|_0

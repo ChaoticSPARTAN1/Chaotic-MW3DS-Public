@@ -1,0 +1,27 @@
+# start: Balmora
+# Investigate Castle Karstaag through the sea cave and Krish's revolt.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-karstaag-start
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:30
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 GOTO:Solstheim,_Castle_Karstaag,_Caverns_of_Karstaag
+3 0 0 0
+0.3 0 0 0 0 TPIN:-8583:3852:-1050:180
+3 0 0 0
+0.3 0 0 0 0 TALK:BM_riekling_Krish_UNIQU
+1 0 0 0
+0.3 0 0 0 0 KNOW:death_of_the_horkers
+0.3 0 0 0 0 TOPIC:death_of_the_horkers
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:50
+0.3 0 0 0 0 KNOW:my_own_problems
+0.3 0 0 0 0 TOPIC:my_own_problems
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:60
+0.3 0 0 0 0 KNOW:take_over
+0.3 0 0 0 0 TOPIC:take_over
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:70
+0.3 0 0 0 0 B
+0.3 0 0 0 0 SAVE:bloodmoon-karstaag-grahl

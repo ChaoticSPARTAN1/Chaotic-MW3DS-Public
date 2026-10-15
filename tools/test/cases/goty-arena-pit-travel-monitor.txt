@@ -1,0 +1,5 @@
+# start: Vivec, Arena Pit
+# Tanusea's authored travel destination is in another cell, far beyond the active travel range.
+# Standing in place here is intentional; it must not be reported as failed navigation.
+8 0 0 0 0 MSG
+0.1 0 0 0 0 EXPECT:cell:Vivec,_Arena_Pit

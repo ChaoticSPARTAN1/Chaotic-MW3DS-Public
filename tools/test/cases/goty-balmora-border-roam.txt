@@ -1,0 +1,17 @@
+# start: Seyda Neen
+# Roam across Balmora's north grid seam and back. The street on both sides
+# must be detailed before the player arrives; the coarse next ring remains.
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 TP:-23916:-17000:504:0
+0.3 0 0 0 0 EXPECT:cell:Balmora
+0.3 0 0 0 0 EXPECT:loadedcell:-3:-2
+0.3 0 0 0 0 SHOT
+120 0 0 0 0 WALKTO:@-23916,-15750,504
+0.3 0 0 0 0 EXPECT:cell:Balmora
+0.3 0 0 0 0 EXPECT:loadedcell:-3:-3
+0.3 0 0 0 0 SHOT
+120 0 0 0 0 WALKTO:@-23916,-17000,504
+0.3 0 0 0 0 EXPECT:cell:Balmora
+0.3 0 0 0 0 EXPECT:loadedcell:-3:-2
+0.3 0 0 0 0 EXPECT:linearfree:gt:12000
+0.3 0 0 0 0 SHOT

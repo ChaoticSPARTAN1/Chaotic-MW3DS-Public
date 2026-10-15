@@ -1,0 +1,12 @@
+# Bloodmoon first person transformation replaces human sleeves/hands with two clawed arms.
+3 0 0 0 0 MSG
+0.4 0 0 0 0 WEREWOLF:1
+0.8 0 0 0 0 EXPECT:vmmeshes:eq:1+SHOT
+0.1 0 0 0 0 X
+0.6 0 0 0 0
+0.6 0 0 0 0 X
+0.1 0 0 0 0 X+EXPECT:vmaction:gt:0+SHOT
+0.1 0 0 0 0 SHOT
+0.3 0 0 0 0 SHOT
+0.4 0 0 0 0 WEREWOLF:0
+0.8 0 0 0 0 EXPECT:vmmeshes:gt:2+SHOT

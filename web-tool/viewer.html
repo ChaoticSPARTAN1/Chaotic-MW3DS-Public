@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaotic MW3DS RemotePilot</title>
+  <link rel="stylesheet" href="/viewer.css"><link rel="stylesheet" href="/themes.css"><script src="/viewer.js" defer></script>
+</head>
+<body><main>
+  <header class="topbar">
+    <div class="brand"><span id="brand-mark" class="brand-mark" aria-hidden="true">R</span><div><p class="eyebrow">KEVIN BOGGS · LOCAL PC LINK</p><h1>Chaotic RemotePilot</h1></div></div>
+    <div class="preset-tools"><label class="preset-picker" for="game-preset">Game preset <select id="game-preset" aria-label="Game preset"></select></label><details class="theme-editor"><summary>Colors</summary><div class="theme-swatches"><label>Background <input id="theme-background" type="color"></label><label>Surface <input id="theme-surface" type="color"></label><label>Accent <input id="theme-accent" type="color"></label><label>Text <input id="theme-text" type="color"></label></div><button id="theme-reset" type="button">Restore preset colors</button></details></div>
+    <div class="link-readout"><span id="connection" class="status" role="status"><i aria-hidden="true"></i> Finding paired device</span><span id="latency" class="latency">Link —</span></div>
+  </header>
+  <section class="connect-bar" aria-labelledby="connect-title">
+    <div class="connect-copy"><p class="eyebrow">DEVICE CONNECTION</p><h2 id="connect-title">Connect to your device</h2><p id="connect-detail">Finding the paired device on your local network.</p></div>
+    <button id="link-toggle" class="connect-button" type="button">Connect to device</button>
+  </section>
+  <p id="intro" class="intro">View both screens and test the game from this PC. Controller input is opt in; physical device controls take priority.</p>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <div class="section-heading"><div><p class="eyebrow">DEVICE VIEW</p><h2 id="stage-title">New model</h2></div><span id="video-status" class="video-status">No image</span></div>
+      <label class="model-picker" for="device-model">Device model <select id="device-model"><option value="new-xl" selected>New model · second stick</option><option value="original">Original model</option></select></label>
+      <div id="device" class="device new-xl" aria-label="Simulated dual screen device">
+        <div class="device-top"><span class="camera" aria-hidden="true"></span><span class="speaker left" aria-hidden="true"></span><div class="top-screen screen" data-preview-controls><img id="top-image" alt="Top device screen" draggable="false"><span class="screen-placeholder">Awaiting screen image</span></div><span class="speaker right" aria-hidden="true"></span></div>
+        <div class="hinge" aria-hidden="true"></div>
+        <div class="device-bottom">
+          <div class="device-status"><span class="device-lights"><span id="device-network" class="network-indicator" aria-label="Device link waiting"></span><span>LINK</span><span id="controller-indicator" class="controller-indicator" aria-label="Controller not detected"></span><span>PAD</span></span><span id="game-label">Remote Pilot</span><span id="pilot-light">LOCAL</span></div>
+          <span class="shoulder-zl" data-visual="ZL" aria-hidden="true">ZL</span><span class="shoulder-zr" data-visual="ZR" aria-hidden="true">ZR</span>
+          <div id="circle-pad" class="circle-pad" data-stick="move" aria-label="Drag circle pad to move"></div>
+          <div class="device-controls">
+            <div class="dpad" aria-label="Direction pad"><span data-visual="UP">▲</span><span data-visual="LEFT">◀</span><span data-visual="RIGHT">▶</span><span data-visual="DOWN">▼</span></div>
+            <div class="bottom-screen screen" data-touch-controls><img id="bottom-image" alt="Bottom device screen" draggable="false"><span class="screen-placeholder">Awaiting screen image</span></div>
+            <div class="face-pad"><span data-visual="X">X</span><span data-visual="Y">Y</span><span data-visual="A">A</span><span data-visual="B">B</span></div>
+          </div>
+          <div id="c-stick" class="c-stick" data-stick="look" aria-label="Drag C-stick to look"></div>
+          <div class="device-footer"><span data-visual="SELECT">SELECT</span><span>HOME</span><span data-visual="START">START</span></div>
+        </div>
+      </div>
+      <p class="micro mouse-hint">Mouse: drag either stick or hold a device button. Tap or drag the bottom touch screen to use the game’s UI. Drag the top screen’s left half to move, or its right half to look. Release to stop.</p>
+        <div class="capture-actions"><button id="shot" class="secondary" type="button">Grab full screens</button><label class="switch-line"><input id="live" type="checkbox"><span>Live preview</span></label><button id="sound" class="secondary" type="button" aria-pressed="false">Enable sound</button><label class="switch-line">Request up to <select id="preview-rate" aria-label="Maximum requested preview rate"><option value="1000">1 fps</option><option value="500">2 fps</option><option value="333">3 fps</option><option value="200">5 fps</option><option value="125">8 fps</option><option value="83">12 fps</option><option value="42" selected>24 fps</option></select></label><label class="switch-line"><input id="auto" type="checkbox"><span>Full capture every 15s</span></label></div>
+      <p id="capture-note" class="muted note">Full captures remain in the private receiver folder. Live shows the measured frame rate; the device may deliver fewer frames than requested while busy.</p>
+      <div id="perf-section" class="perf-section"><label class="switch-line"><input id="perf-toggle" type="checkbox"><span>Performance capture</span></label><p id="perf-summary" class="micro">Waiting for device timing</p><canvas id="perf-graph" width="480" height="120" hidden aria-label="Recent device frame times"></canvas><p class="micro">Frame interval (light) · work time (accent) · 16.7 ms guide</p></div>
+    </section>
+    <div class="side-stack">
+      <section class="panel pilot" aria-labelledby="pilot-title">
+        <div class="section-heading"><div><p class="eyebrow">GAMEPAD</p><h2 id="pilot-title">Controller bridge</h2></div><span id="pad-state" class="pill">Not detected</span></div>
+        <p class="muted">Drag the thumbsticks and hold buttons with your mouse. Hold Ctrl and click multiple buttons, then release Ctrl for a simultaneous press. An Xbox controller works here too.</p>
+        <label class="enable-line"><input id="enable-pad" type="checkbox"><span><strong>Enable remote controls</strong><small>Mouse and controller input sends only while this tab is visible and focused.</small></span></label>
+        <div class="pad-preview" aria-label="Interactive controller preview"><div class="stick-group"><div class="stick" data-stick="move" aria-label="Drag move thumbstick"><i id="left-stick"></i></div><span>MOVE</span></div><div class="pad-buttons"><span data-visual="L">LB</span><span data-visual="R">RB</span><span data-visual="ZL">LT</span><span data-visual="ZR">RT</span><span data-visual="UP">↑</span><span data-visual="LEFT">←</span><span data-visual="DOWN">↓</span><span data-visual="RIGHT">→</span><span data-visual="Y">Y</span><span data-visual="X">X</span><span data-visual="B">B</span><span data-visual="A">A</span><span data-visual="SELECT">VIEW</span><span data-visual="START">MENU</span></div><div class="stick-group"><div class="stick" data-stick="look" aria-label="Drag look thumbstick"><i id="right-stick"></i></div><span>LOOK</span></div></div>
+        <p id="pad-detail" class="micro" role="status">Controller off</p><p id="model-detail" class="micro">New model: right stick controls the second stick; triggers control ZL/ZR.</p>
+      </section>
+      <section class="panel controls" aria-labelledby="controls-title">
+        <div class="section-heading"><div><p class="eyebrow">MANUAL QA</p><h2 id="controls-title">Quick controls</h2></div></div>
+        <p id="controls-note" class="muted">Single, bounded presses for checks without a controller.</p>
+        <p id="chord-status" class="micro" role="status">Hold Ctrl, click buttons, then release Ctrl to press them together.</p>
+        <div class="keypad"><button data-button="UP">↑</button><button data-button="DOWN">↓</button><button data-button="LEFT">←</button><button data-button="RIGHT">→</button><button data-button="A">A</button><button data-button="B">B</button><button data-button="X">X</button><button data-button="Y">Y</button><button data-button="L">L</button><button data-button="R">R</button><button data-button="ZL">ZL</button><button data-button="ZR">ZR</button><button data-button="START">START</button><button data-button="SELECT">SELECT</button></div>
+        <div class="motion"><button data-motion="forward">Walk forward</button><button data-motion="back">Walk back</button><button data-motion="turn-left">Turn left</button><button data-motion="turn-right">Turn right</button></div>
+        <details class="advanced"><summary>Fine motion controls</summary><form id="motion-form" class="motion-form"><label>Frames <input name="frames" type="number" min="1" max="30" value="10" required></label><label>Move X <input name="moveX" type="number" min="-1" max="1" step="0.1" value="0" required></label><label>Move Y <input name="moveY" type="number" min="-1" max="1" step="0.1" value="0" required></label><label>Look X <input name="lookX" type="number" min="-1" max="1" step="0.1" value="0" required></label><label>Look Y <input name="lookY" type="number" min="-1" max="1" step="0.1" value="0" required></label><button type="submit">Send motion</button></form></details>
+        <form id="console-form" class="console-form"><label for="console">Game console</label><div><input id="console" maxlength="127" placeholder="e.g. getcell" autocomplete="off" required><button class="primary" type="submit">Send</button></div></form>
+      </section>
+    </div>
+  </div>
+  <section id="catalog-section" class="panel catalog" aria-labelledby="catalog-title" hidden><div class="section-heading"><div><p class="eyebrow">GAME CATALOG</p><h2 id="catalog-title">Maps and previews</h2></div></div><p id="catalog-note" class="muted"></p><div id="catalog-groups" class="catalog-groups"></div></section>
+  <section class="panel activity" aria-labelledby="activity-title"><div class="section-heading"><div><p class="eyebrow">SESSION LOG</p><h2 id="activity-title">Requests and results</h2></div><div class="activity-actions"><span id="queue-count" class="muted"></span><button id="request-report" type="button" hidden>Save report</button><button id="request-device-log" type="button" hidden>Read device log</button><button id="open-log" type="button">Pop out log</button></div></div><p id="feedback" role="status" class="feedback"></p><div id="tasks" class="tasks" role="log" aria-label="Recent QA requests"></div></section>
+</main>
+<dialog id="log-dialog" aria-labelledby="log-title"><div class="dialog-heading"><div><p class="eyebrow">SESSION LOG</p><h2 id="log-title">All recent requests</h2></div><button id="close-log" type="button" aria-label="Close log">✕</button></div><div id="dialog-tasks" class="tasks" role="log" aria-label="QA requests in pop out"></div></dialog>
+</body></html>

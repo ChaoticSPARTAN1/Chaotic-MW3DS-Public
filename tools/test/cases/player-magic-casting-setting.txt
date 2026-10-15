@@ -1,0 +1,51 @@
+# Both casting modes through Options and real buttons, including a held Use button.
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 BOOST:100
+.3 0 0 0 0 SPELL:fireball
+.3 0 0 0 0 QUICKSET:0:magic:fireball
+.05 0 0 0 0 ZL+UP
+.7 0 0 0
+.05 0 0 0 0 ZL+X
+.7 0 0 0
+.1 0 0 0 0 EXPECT:quickcasting:eq:1
+.1 0 0 0 0 SCREEN:options
+.1 0 0 0 0 TAP:238:191
+.2 0 0 0 0 EXPECT:quickcasting:eq:0+SHOT
+.1 0 0 0 0 SCREEN:none
+.5 0 0 0
+.1 0 0 0 0 SNAP:casts
+.05 0 0 0 0 Y
+.7 0 0 0
+.1 0 0 0 0 EXPECT:magicreadied:eq:1+EXPECT:casts:eq:@0+EXPECT:weapondrawn:eq:0
+6 0 0 0 0 X
+.1 0 0 0 0 EXPECT:casts:eq:@1+EXPECT:magicreadied:eq:1+EXPECT:weapondrawn:eq:0+SHOT
+.2 0 0 0
+21 0 0 0
+.1 0 0 0 0 EXPECT:magicreadied:eq:1
+.05 0 0 0 0 Y
+.7 0 0 0
+.1 0 0 0 0 EXPECT:magicreadied:eq:0+EXPECT:vmvisible:eq:0+EXPECT:casts:eq:@1
+.05 0 0 0 0 Y
+.7 0 0 0
+.05 0 0 0 0 X
+3 0 0 0
+.1 0 0 0 0 EXPECT:casts:eq:@2+EXPECT:magicreadied:eq:1
+.1 0 0 0 0 SCREEN:options
+.1 0 0 0 0 TAP:238:191
+.2 0 0 0 0 EXPECT:quickcasting:eq:1+SHOT
+.1 0 0 0 0 SCREEN:none
+.7 0 0 0
+.1 0 0 0 0 EXPECT:magicreadied:eq:0
+.05 0 0 0 0 Y
+3 0 0 0
+.1 0 0 0 0 EXPECT:casts:eq:@3+EXPECT:magicreadied:eq:1
+# Save Off through D-pad navigation for the separate process restart check.
+.1 0 0 0 0 SCREEN:options
+.05 0 0 0 0 DOWN
+.05 0 0 0 0 DOWN
+.05 0 0 0 0 DOWN
+.05 0 0 0 0 DOWN
+.05 0 0 0 0 RIGHT
+.05 0 0 0 0 A
+.2 0 0 0 0 EXPECT:quickcasting:eq:0+SHOT

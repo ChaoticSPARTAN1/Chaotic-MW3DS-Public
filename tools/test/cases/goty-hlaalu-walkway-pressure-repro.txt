@@ -1,0 +1,166 @@
+# start: Seyda Neen
+0.3 0 0 0 0 LOAD:uber-main-quest-b4
+0.3 0 0 0 0 HEAPHOLD:8192
+0.3 0 0 0 0 LEGIT
+# B6_HlaaluHort: Almsivi Intervention (Molag Mar), fly to Dren Plantation; Orvas Dren first (Nevena Ules then agrees)
+0.3 0 0 0 0 CAST:item:sc_almsiviintervention
+10 0 0 0 0 UNTIL:cell:Molag_Mar
+0.5 0 0 0
+3 0 0 0
+120 0 0 0 0 FLYTO:@22682,-55810,1068
+0.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+0.1 0 0 0 0 FLOAT:60
+120 0 0 0 0 DOORTO:Dren_Plantation,_Dren's_Villa
+10 0 0 0 0 UNTIL:cell:Dren_Plantation,_Dren's_Villa
+0.5 0 0 0
+180 0 0 0 0 KILL:orvas_dren_druglord
+0.1 0 0 0 0 EXPECT:dead:orvas_dren_druglord
+0.3 0 0 0 0 EQUIP:daedric_longsword
+120 0 0 0 0 DOORTO:outside
+5 0 0 0
+120 0 0 0 0 FLYTO:@45838,-49287,1041
+0.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+0.1 0 0 0 0 FLOAT:60
+120 0 0 0 0 DOORTO:Ules_Manor
+10 0 0 0 0 UNTIL:cell:Ules_Manor
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:nevena_ules
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:Hlaalu_Hortator
+10 0 0 0 0 UNTIL:journal:B6_UlesHort:ge:50
+0.1 0 0 0 0 EXPECT:journal:B6_UlesHort:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+2 0 0 0 0 UNTIL:screen:none
+120 0 0 0 0 DOORTO:outside
+5 0 0 0
+120 0 0 0 0 FLYTO:@58689,-92575,742
+0.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+0.1 0 0 0 0 FLOAT:60
+120 0 0 0 0 DOORTO:Omani_Manor
+10 0 0 0 0 UNTIL:cell:Omani_Manor
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:velanda_omani
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:Hlaalu_Hortator
+10 0 0 0 0 UNTIL:journal:B6_OmaniHort:ge:50
+0.1 0 0 0 0 EXPECT:journal:B6_OmaniHort:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+2 0 0 0 0 UNTIL:screen:none
+120 0 0 0 0 DOORTO:outside
+5 0 0 0
+120 0 0 0 0 FLYTO:@34636,-93316,2134
+0.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+0.1 0 0 0 0 FLOAT:60
+120 0 0 0 0 DOORTO:Vivec,_St._Olms_Plaza
+10 0 0 0 0 UNTIL:cell:Vivec,_St._Olms_Plaza
+0.5 0 0 0
+120 0 0 0 0 DOORTO:Vivec,_St._Olms_Haunted_Manor
+10 0 0 0 0 UNTIL:cell:Vivec,_St._Olms_Haunted_Manor
+0.5 0 0 0
+60 0 0 0 0 WALKTO:@787,-251,-512
+0.3 0 0 0 0 USELOCKPICK:in_velothismall_ndoor_01:pick_grandmaster
+0.3 0 0 0 0 EQUIP:daedric_longsword
+2 0 0 0
+120 0 0 0 0 ACTIVATE:in_velothismall_ndoor_01
+5 0 0 0
+120 0 0 0 0 ACTIVATE:dram_bero
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:Hlaalu_Hortator
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:2
+10 0 0 0 0 UNTIL:journal:B6_BeroHort:ge:50
+0.1 0 0 0 0 EXPECT:journal:B6_BeroHort:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+2 0 0 0 0 UNTIL:screen:none
+# back through the door to the front room
+60 0 0 0 0 WALKTO:@8145,-265,-427
+120 0 0 0 0 ACTIVATE:in_velothismall_ndoor_01
+5 0 0 0
+120 0 0 0 0 DOORTO:Vivec,_St._Olms_Plaza
+5 0 0 0
+120 0 0 0 0 DOORTO:Vivec,_St._Olms_Yngling_Manor
+10 0 0 0 0 UNTIL:cell:Vivec,_St._Olms_Yngling_Manor
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:yngling_half-troll
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:Hlaalu_Hortator
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:2
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+10 0 0 0 0 UNTIL:journal:B6_YnglingHort:ge:50
+0.1 0 0 0 0 EXPECT:journal:B6_YnglingHort:ge:50
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+2 0 0 0 0 UNTIL:screen:none
+120 0 0 0 0 DOORTO:Vivec,_St._Olms_Plaza
+5 0 0 0
+120 0 0 0 0 DOORTO:outside
+5 0 0 0
+# the canton bridges: walk to the Hlaalu plaza
+120 0 0 0 0 WALKTO:@34617,-93320,2048
+120 0 0 0 0 WALKTO:@34150,-93299,1828
+120 0 0 0 0 WALKTO:@33895,-92989,1792
+120 0 0 0 0 WALKTO:@33937,-92245,1792
+120 0 0 0 0 WALKTO:@33209,-92266,2026
+120 0 0 0 0 WALKTO:@32768,-92259,2048
+120 0 0 0 0 WALKTO:@32300,-92293,1992
+120 0 0 0 0 WALKTO:@31718,-92305,1792
+120 0 0 0 0 WALKTO:@31705,-91536,1792
+120 0 0 0 0 WALKTO:@31371,-91158,1792
+120 0 0 0 0 WALKTO:@30603,-91234,1792
+120 0 0 0 0 WALKTO:@30656,-90554,2012
+120 0 0 0 0 WALKTO:@30669,-90112,2048
+120 0 0 0 0 WALKTO:@30664,-89333,1928
+120 0 0 0 0 WALKTO:@30065,-89008,1792
+120 0 0 0 0 WALKTO:@29375,-88993,1792
+120 0 0 0 0 WALKTO:@28832,-89006,1792
+120 0 0 0 0 WALKTO:@28340,-89028,1792
+120 0 0 0 0 WALKTO:@27609,-89004,1792
+120 0 0 0 0 WALKTO:@26821,-89017,1792
+120 0 0 0 0 WALKTO:@26503,-88361,1792
+120 0 0 0 0 WALKTO:@26501,-87717,1792
+120 0 0 0 0 WALKTO:@26512,-87216,1792
+120 0 0 0 0 WALKTO:@26482,-86543,1792
+120 0 0 0 0 WALKTO:@26529,-85945,1792
+120 0 0 0 0 WALKTO:@25693,-85884,2039
+120 0 0 0 0 WALKTO:@25128,-85885,2040
+120 0 0 0 0 WALKTO:@24576,-85899,1908
+120 0 0 0 0 WALKTO:@24302,-86565,1787
+120 0 0 0 0 WALKTO:@24035,-86972,1787
+120 0 0 0 0 WALKTO:@23448,-86961,1787
+120 0 0 0 0 WALKTO:@22893,-86980,1787
+120 0 0 0 0 WALKTO:@22212,-86752,1822
+120 0 0 0 0 WALKTO:@22208,-86284,2043
+120 0 0 0 0 DOORTO:Vivec,_Hlaalu_Plaza
+5 0 0 0
+120 0 0 0 0 DOORTO:Vivec,_Curio_Manor
+10 0 0 0 0 UNTIL:cell:Vivec,_Curio_Manor
+0.5 0 0 0
+120 0 0 0 0 ACTIVATE:crassius_curio
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:Hlaalu_Hortator
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:2
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+10 0 0 0 0 UNTIL:journal:B6_CurioHort:ge:50
+0.1 0 0 0 0 EXPECT:journal:B6_CurioHort:ge:50
+0.3 0 0 0 0 TOPIC:Hlaalu_Hortator
+10 0 0 0 0 UNTIL:journal:B6_HlaaluHort:ge:50
+0.1 0 0 0 0 EXPECT:journal:B6_HlaaluHort:ge:50
+0.1 0 0 0 0 EXPECT:item:hortatorbelt:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+2 0 0 0 0 UNTIL:screen:none
+0.1 0 0 0 0 EXPECT:bounty:eq:0
+0.3 0 0 0 0 SAVE:uber-main-quest-b6

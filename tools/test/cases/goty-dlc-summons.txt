@@ -1,0 +1,20 @@
+# Tribunal and Bloodmoon summon effects should create friendly Fabricant, wolf, bear, and bonewolf actors.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 SNAP:health
+0.3 0 0 0 0 EFFECT:137:1:4
+0.5 0 0 0 0 EXPECT:refally:fabricant_summon:eq:1
+5 0 0 0
+0.3 0 0 0 0 EXPECT:health:eq:@0
+0.3 0 0 0 0 EFFECT:138:1:4
+0.5 0 0 0 0 EXPECT:refally:BM_wolf_grey_summon:eq:1
+5 0 0 0
+0.3 0 0 0 0 EXPECT:health:eq:@0
+0.3 0 0 0 0 EFFECT:139:1:4
+0.5 0 0 0 0 EXPECT:refally:BM_bear_black_summon:eq:1
+5 0 0 0
+0.3 0 0 0 0 EXPECT:health:eq:@0
+0.3 0 0 0 0 EFFECT:140:1:4
+0.5 0 0 0 0 EXPECT:refally:BM_wolf_bone_summon:eq:1
+5 0 0 0
+0.3 0 0 0 0 EXPECT:health:eq:@0

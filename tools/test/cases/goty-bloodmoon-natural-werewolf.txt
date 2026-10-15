@@ -1,0 +1,28 @@
+# Bloodmoon's startup WereCheckScript should turn an uncured Sanies Lupinus infection
+# into lycanthropy after three day changes, then change form at night.
+# start: Balmora
+3 0 0 0 0 MSG
+0.3 0 0 0 0 HOUR:12
+0.3 0 0 0 0 SPELL:werewolf_blood
+0.3 0 0 0 0 EXPECT:spell:werewolf_blood
+0.3 0 0 0 0 EXPECT:global:pcwerewolf:eq:0
+0.3 0 0 0 0 ADVANCE:24
+0.5 0 0 0 0 EXPECT:scriptlocal:werecheckscript,daycount:eq:1
+0.3 0 0 0 0 ADVANCE:24
+0.5 0 0 0 0 EXPECT:scriptlocal:werecheckscript,daycount:eq:2
+0.3 0 0 0 0 ADVANCE:24
+0.6 0 0 0 0 EXPECT:global:pcwerewolf:eq:1
+0.3 0 0 0 0 HOUR:22
+9 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:1
+0.3 0 0 0 0 EXPECT:spellnot:werewolf_blood
+0.3 0 0 0 0 EXPECT:spell:werewolf_vision
+0.3 0 0 0 0 SAVE:bloodmoon-natural-werewolf
+0.5 0 0 0 0 LOAD:bloodmoon-natural-werewolf
+2 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:1
+0.3 0 0 0 0 HOUR:7
+15 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:0
+0.3 0 0 0 0 HOUR:22
+12 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:global:_mw3ds_werewolf:eq:1

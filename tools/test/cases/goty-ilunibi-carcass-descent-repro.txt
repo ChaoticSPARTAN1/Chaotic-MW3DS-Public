@@ -1,0 +1,18 @@
+# start: Seyda Neen
+0.3 0 0 0 0 LOAD:uber-main-quest-a2-1
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 LEGIT
+60 0 0 0 0 DOORTO:outside
+3 0 0 0
+120 0 0 0 0 FLYTO:@-68233,34894,318
+0.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+0.1 0 0 0 0 FLOAT:60
+120 0 0 0 0 DOORTO:Ilunibi,_Carcass_of_the_Saint
+10 0 0 0 0 UNTIL:cell:Ilunibi,_Carcass_of_the_Saint
+0.5 0 0 0
+# This wait aligns the probes that previously missed ground contacts on the ramp.
+0.6666667 0 0 0
+120 0 0 0 0 DOORTO:Ilunibi,_Marowak's_Spine
+3 0 0 0
+0.1 0 0 0 0 EXPECT:cell:Ilunibi,_Marowak's_Spine

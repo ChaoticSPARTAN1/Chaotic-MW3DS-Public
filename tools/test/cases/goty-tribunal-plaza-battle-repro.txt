@@ -1,0 +1,26 @@
+# start: Balmora
+# Prepare the attack globals, then run real combat without striking the guards.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GIVE:daedric_longsword
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 SETGLOBAL:fabattack:1
+0.3 0 0 0 0 SETGLOBAL:mournholdattack:1
+0.3 0 0 0 0 JOURNAL:TR_MHAttack:10
+0.3 0 0 0 0 GOTO:Mournhold,_Plaza_Brindisi_Dorom
+3 0 0 0
+0.1 0 0 0 0 EXPECT:global:mournholdattack:eq:1
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_hulkin_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+120 0 0 0 0 KILL:fabricant_verm_attack
+60 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MHAttack:ge:30
+0.1 0 0 0 0 EXPECT:bounty:eq:0

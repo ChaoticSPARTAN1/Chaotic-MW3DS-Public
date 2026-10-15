@@ -1,0 +1,18 @@
+# start: Seyda Neen
+# Weapons UnCut places its wooden crossbow and bolts on Arrille's counter.
+# Pick them up from the source cell, equip them, and fire one bolt.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 GOTO:Seyda_Neen,_Arrille's_Tradehouse
+0.3 0 0 0 0 TPIN:-356:-5662:-408:0
+60 0 0 0 0 PICKUP:wooden%crossbow
+60 0 0 0 0 PICKUP:wooden%bolt
+0.3 0 0 0 0 EXPECT:item:wooden%crossbow:eq:1+EXPECT:item:wooden%bolt:ge:1
+0.3 0 0 0 0 EQUIP:wooden%crossbow
+0.3 0 0 0 0 EQUIP:wooden%bolt
+0.3 0 0 0 0 EXPECT:equipped:wooden%crossbow:eq:1
+1.5 0 0 0 0 X
+0.3 0 0 0 0 EXPECT:weapondrawn:eq:1+EXPECT:vmvisible:eq:1+SHOT
+1.6 0 0 0 0 X
+0.1 0 0 0 0 X
+1 0 0 0 0 EXPECT:item:wooden%bolt:eq:0

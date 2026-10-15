@@ -1,0 +1,192 @@
+# start: Balmora
+# Continue the actual CIA morale ending; no new boosts, grants or injected topics.
+# Escort Saenus to Gandrung, spare Spurius, return by the eastern shore, then question Gaea.
+.3 0 0 0 0 LOAD:bloodmoon-walked-morale-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+.1 0 0 0 0 EXPECT:journal:BM_Morale:ge:100
+.1 0 0 0 0 EXPECT:journal:BM_Smugglers:eq:10
+120 0 0 0 0 ACTIVATE:falx_carius
+1 0 0 0
+.3 0 0 0 0 TOPIC:bit_of_help
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Smugglers:ge:20
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_General_Quarters$
+90 0 0 0 0 WALKTO:@-1989,477,640
+90 0 0 0 0 WALKTO:@-2076,678,646
+90 0 0 0 0 WALKTO:@-1961,791,592
+90 0 0 0 0 WALKTO:@-1787,735,520
+90 0 0 0 0 WALKTO:@-1762,591,477
+90 0 0 0 0 WALKTO:@-1984,475,384
+90 0 0 0 0 WALKTO:@-2079,669,392
+90 0 0 0 0 WALKTO:@-1969,795,337
+90 0 0 0 0 WALKTO:@-1785,737,260
+90 0 0 0 0 WALKTO:@-1773,581,213
+90 0 0 0 0 WALKTO:@-1967,481,128
+90 0 0 0 0 WALKTO:@-2082,656,140
+90 0 0 0 0 WALKTO:@-1972,795,86
+90 0 0 0 0 WALKTO:@-1787,719,7
+90 0 0 0 0 WALKTO:@-1793,564,-59
+90 0 0 0 0 WALKTO:@-1977,483,-128
+.1 0 0 0 0 EXPECT:playerz:le:0
+120 0 0 0 0 ACTIVATE:saenus_lusius
+1 0 0 0
+.3 0 0 0 0 TOPIC:assist_you
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Smugglers:ge:30
+.1 0 0 0 0 EXPECT:global:luciuschosen:eq:1
+.3 0 0 0 0 TOPIC:weapons_being_smuggled
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Smugglers:ge:40
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 ESCORT:saenus_lusius
+.3 0 0 0 0 SAVE:bloodmoon-walked-smugglers-companion
+90 0 0 0 0 WALKTO:@-1536,0,-128
+90 0 0 0 0 WALKTO:@-2048,0,-128
+90 0 0 0 0 WALKTO:@-2048,-320,-128
+180 0 0 0 0 DOORTO:Fort_Frostmoth$
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_Armory$
+120 0 0 0 0 ACTIVATE:zeno_faustus
+1 0 0 0
+.3 0 0 0 0 TOPIC:weapons_being_smuggled
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Smugglers:ge:70
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+120 0 0 0 0 WALKTO:@-318,7,-124
+.1 0 0 0 0 EXPECT:playerz:le:0
+180 0 0 0 0 DOORTO:Fort_Frostmoth$
+.3 0 0 0 0 SAVE:bloodmoon-walked-smugglers-fort-exit
+90 0 0 0 0 WALKTO:@-175443,144780,888
+90 0 0 0 0 WALKTO:@-174848,145920,768
+90 0 0 0 0 WALKTO:@-175104,146432,904
+90 0 0 0 0 WALKTO:@-175104,146944,1000
+90 0 0 0 0 WALKTO:@-175104,147200,992
+90 0 0 0 0 WALKTO:@-174848,147456,968
+90 0 0 0 0 WALKTO:@-174848,147968,912
+90 0 0 0 0 WALKTO:@-174848,148480,856
+90 0 0 0 0 WALKTO:@-174848,148992,824
+90 0 0 0 0 WALKTO:@-174848,149504,800
+90 0 0 0 0 WALKTO:@-174336,150016,848
+90 0 0 0 0 WALKTO:@-173824,150016,848
+90 0 0 0 0 WALKTO:@-173312,150016,816
+90 0 0 0 0 WALKTO:@-172800,150016,840
+90 0 0 0 0 WALKTO:@-172288,150016,784
+90 0 0 0 0 WALKTO:@-171776,150016,704
+90 0 0 0 0 WALKTO:@-171264,150272,640
+90 0 0 0 0 WALKTO:@-170752,150272,600
+90 0 0 0 0 WALKTO:@-170240,150528,640
+90 0 0 0 0 WALKTO:@-169728,150528,640
+90 0 0 0 0 WALKTO:@-169216,150528,576
+90 0 0 0 0 WALKTO:@-168448,150528,408
+90 0 0 0 0 WALKTO:@-168192,149760,424
+90 0 0 0 0 WALKTO:@-168192,149504,352
+90 0 0 0 0 WALKTO:@-168192,149248,240
+90 0 0 0 0 WALKTO:@-168448,149120,16
+90 0 0 0 0 WALKTO:@-168704,149050,0
+90 0 0 0 0 WALKTO:@-168960,149050,0
+90 0 0 0 0 WALKTO:@-169184,149050,-16
+.1 0 0 0 0 EXPECT:refdist:saenus_lusius:lt:600
+180 0 0 0 0 DOORTO:Solstheim,_Gandrung_Caverns$
+.1 0 0 0 0 EXPECT:cell:Solstheim,_Gandrung_Caverns$
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:bloodmoon-walked-smugglers-gandrung-entry
+120 0 0 0 0 ACTIVATE:gualtierus_spurius
+1 0 0 0
+.3 0 0 0 0 TOPIC:make_a_deal
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Smugglers:ge:90
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+120 0 0 0 0 ACTIVATE:gualtierus_spurius
+1 0 0 0
+.3 0 0 0 0 TOPIC:make_a_deal
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_Smugglers:ge:93
+.1 0 0 0 0 EXPECT:count:BM%nordic%silver%axe_spurius:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.3 0 0 0 0 SAVE:bloodmoon-walked-smugglers-deal
+.1 0 0 0 0 EXPECT:refhealth:saenus_lusius:gt:0
+180 0 0 0 0 DOORTO:Solstheim,_Hirstaang_Forest$
+.1 0 0 0 0 EXPECT:cell:Solstheim,_Hirstaang_Forest$
+.3 0 0 0 0 ESCORT:saenus_lusius:350
+90 0 0 0 0 WALKTO:@-169184,149050,-16
+90 0 0 0 0 WALKTO:@-168960,149050,0
+90 0 0 0 0 WALKTO:@-168704,149050,0
+90 0 0 0 0 WALKTO:@-168448,149120,16
+90 0 0 0 0 WALKTO:@-168192,149248,240
+90 0 0 0 0 WALKTO:@-168192,149504,352
+90 0 0 0 0 WALKTO:@-168192,149760,424
+90 0 0 0 0 WALKTO:@-168448,150528,408
+90 0 0 0 0 WALKTO:@-169216,150528,576
+90 0 0 0 0 WALKTO:@-169728,150528,640
+90 0 0 0 0 WALKTO:@-170240,150528,640
+90 0 0 0 0 WALKTO:@-170752,150272,600
+90 0 0 0 0 WALKTO:@-171264,150272,640
+90 0 0 0 0 WALKTO:@-171776,150016,704
+90 0 0 0 0 WALKTO:@-172288,150016,784
+90 0 0 0 0 WALKTO:@-172800,150016,840
+90 0 0 0 0 WALKTO:@-173312,150016,816
+90 0 0 0 0 WALKTO:@-173824,150016,848
+90 0 0 0 0 WALKTO:@-174336,150016,848
+90 0 0 0 0 WALKTO:@-174848,149504,800
+90 0 0 0 0 WALKTO:@-174848,148992,824
+90 0 0 0 0 WALKTO:@-174848,148480,856
+90 0 0 0 0 WALKTO:@-174848,147968,912
+90 0 0 0 0 WALKTO:@-174848,147456,968
+90 0 0 0 0 WALKTO:@-175104,147200,992
+90 0 0 0 0 WALKTO:@-175104,146944,1000
+90 0 0 0 0 WALKTO:@-175104,146432,904
+90 0 0 0 0 WALKTO:@-174848,145920,768
+90 0 0 0 0 WALKTO:@-175443,144780,888
+90 0 0 0 0 WALKTO:@-175650,144632,1062
+60 0 0 0 0 UNTIL:journal:BM_Smugglers:ge:100
+.1 0 0 0 0 EXPECT:journal:BM_Smugglers:ge:100
+.1 0 0 0 0 EXPECT:refhealth:saenus_lusius:gt:0
+120 0 0 0 0 ACTIVATE:saenus_lusius
+1 0 0 0
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_General_Quarters$
+90 0 0 0 0 WALKTO:@-1977,483,-128
+90 0 0 0 0 WALKTO:@-1793,564,-59
+90 0 0 0 0 WALKTO:@-1787,719,7
+90 0 0 0 0 WALKTO:@-1972,795,86
+90 0 0 0 0 WALKTO:@-2082,656,140
+90 0 0 0 0 WALKTO:@-1967,481,128
+90 0 0 0 0 WALKTO:@-1773,581,213
+90 0 0 0 0 WALKTO:@-1785,737,260
+90 0 0 0 0 WALKTO:@-1969,795,337
+90 0 0 0 0 WALKTO:@-2079,669,392
+90 0 0 0 0 WALKTO:@-1984,475,384
+90 0 0 0 0 WALKTO:@-1762,591,477
+90 0 0 0 0 WALKTO:@-1787,735,520
+.1 0 0 0 0 EXPECT:playerz:ge:450
+180 0 0 0 0 DOORTO:Fort_Frostmoth,_General_Quarters,_Upper_Level$
+.1 0 0 0 0 EXPECT:cell:Fort_Frostmoth,_General_Quarters,_Upper_Level$
+120 0 0 0 0 ACTIVATE:gaea_artoria
+1 0 0 0
+.3 0 0 0 0 TOPIC:find_the_Captain
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_CariusGone:ge:10
+.3 0 0 0 0 TOPIC:Nord_village
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:BM_CariusGone:eq:20
+.1 0 0 0 0 EXPECT:count:misc_skull_Skaal:ge:1
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@
+.1 0 0 0 0 EXPECT:bounty:eq:0
+.3 0 0 0 0 SAVE:bloodmoon-walked-smugglers-end

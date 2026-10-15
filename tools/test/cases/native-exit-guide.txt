@@ -1,0 +1,16 @@
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GOTO:Balmora,_Storage_Home
+5 0 0 0 0
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 EXPECT:exitroutes:eq:2
+0.3 0 0 0 0 EXPECT:exitguide:eq:1
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:150:152
+0.3 0 0 0 0 EXPECT:exitguide:eq:0
+0.3 0 0 0 0 TAP:150:152
+0.3 0 0 0 0 EXPECT:exitguide:eq:1
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 TPIN:-161:-132:-121:0
+0.3 0 0 0 0 SHOT

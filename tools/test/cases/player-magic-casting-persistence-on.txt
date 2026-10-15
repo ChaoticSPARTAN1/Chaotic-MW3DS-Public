@@ -1,0 +1,6 @@
+# Restart after the persistence case saved On, preserving its private settings.
+2 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:quickcasting:eq:1
+.1 0 0 0 0 SCREEN:options
+.1 0 0 0 0 TAP:238:191
+.2 0 0 0 0 EXPECT:quickcasting:eq:0

@@ -1,0 +1,19 @@
+# start: Mournhold, Godsreach
+# Three saved icon shapes, with a visible ring over a detected actor.
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 GOTO:Vivec,_Telvanni_Enchanter
+0.3 0 0 0 0 TPIN:0:-138:-128:90
+0.3 0 0 0 0 SCREEN:markers
+0.3 0 0 0 0 EXPECT:detectmarkerstyle:eq:0
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:detectmarkerstyle:eq:1
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:detectmarkerstyle:eq:2
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 ACTIVE:64:100:30
+0.3 0 0 0 0 FACE:rat_telvanni_unique_2
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:detectmarkersvisible:gt:0
+0.3 0 0 0 0 SCREEN:markers
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:detectmarkerstyle:eq:0

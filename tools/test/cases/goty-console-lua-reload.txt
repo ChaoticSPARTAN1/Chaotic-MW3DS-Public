@@ -1,0 +1,24 @@
+# start: Seyda Neen, Census and Excise Office
+# Azahar or the optional native Lua build (MW3DS_NATIVE_LUA_DIR).
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:luag
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:x=42
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:return%x
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:=_42
+0.3 0 0 0 0 TYPE:require("openmw.async")|newUnsavableSimulationTimer(0.1,function()x=99%end)
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 SAVE:lua-host-reload
+0.3 0 0 0 0 LOAD:lua-host-reload
+2 0 0 0
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:luag
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:return%x
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:=_nil
+0.3 0 0 0 0 TYPE:return%6*7
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:=_42

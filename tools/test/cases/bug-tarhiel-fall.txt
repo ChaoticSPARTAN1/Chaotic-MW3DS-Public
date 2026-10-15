@@ -1,0 +1,9 @@
+# start: Seyda Neen
+# Tarhiel's journal script removes his platform after the player approaches. He must fall in view.
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 TP:-16800:-58300:700:180
+0.2 0 0 0 0 EXPECT:refdist:agronian_guy:gt:2000+SHOT
+2.3 0 0 0 0 SHOT
+9.7 0 0 0 0
+0.2 0 0 0 0 EXPECT:refabove:agronian_guy:lt:100
+0.2 0 0 0 0 EXPECT:refhealth:agronian_guy:le:0

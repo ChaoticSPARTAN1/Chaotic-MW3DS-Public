@@ -1,0 +1,12 @@
+# start: Balmora
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:tribunal-main-character-entry
+3 0 0 0
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Abandoned_Crypt
+3 0 0 0
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold:_Abandoned_Crypt
+0.3 0 0 0 0 SAVE:tribunal-main-crypt-roundtrip
+0.3 0 0 0 0 LOAD:tribunal-main-crypt-roundtrip
+3 0 0 0
+0.1 0 0 0 0 EXPECT:cell:Old_Mournhold:_Abandoned_Crypt
+0.1 0 0 0 0 EXPECT:journal:C3_DestroyDagoth:ge:50

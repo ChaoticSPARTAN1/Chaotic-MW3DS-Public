@@ -1,0 +1,61 @@
+# start: Balmora
+# Native Forge-entry fixture walked from the preceding actual CIA Plaza/Bamz ending.
+# Earlier test boosts remain; no position/item/topic injections after LEGIT.
+.3 0 0 0 0 LOAD:tribunal-walked-showpower-forge-entry
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 LEGIT
+120 0 0 0 0 PICKUP:key_trib_dwe02
+.1 0 0 0 0 EXPECT:count:key_trib_dwe02:ge:1
+120 0 0 0 0 WALKTO:@0,6400,13920
+120 0 0 0 0 WALKTO:@0,7936,13920
+120 0 0 0 0 WALKTO:@-768,7936,13600
+180 0 0 0 0 LOOT:dwrv_chest_satchel01:dwemer_satchel00
+1 0 0 0
+.1 0 0 0 0 EXPECT:count:dwemer_satchel00:ge:1
+180 0 0 0 0 ACTIVATE:act_dwe_cavein00
+1 0 0 0
+.3 0 0 0 0 SHOT
+.3 0 0 0 0 A
+30 0 0 0 0 WALKTO:@-1940,10020,13280
+15 0 0 0 0 UNTIL:reflocal:act_dwe_cavein00,state:ge:4
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_cavein00,state:ge:4
+.3 0 0 0 0 FACE:act_dwe_cavein00
+.3 0 0 0 0 SHOT
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 SAVE:tribunal-walked-forge-animation-end
+0.3 0 0 0 0 LOAD:tribunal-walked-forge-animation-end
+2 0 0 0 0 MSG
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Radac's_Forge$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Radac's_Forge$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Radac's_Forge$
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_cavein00,state:ge:4
+.3 0 0 0 0 FACE:act_dwe_cavein00
+.3 0 0 0 0 SHOT
+.1 0 0 0 0 EXPECT:refgroup:act_dwe_cavein00:Death1
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 SAVE:tribunal-walked-forge-animation-roundtrip
+0.3 0 0 0 0 LOAD:tribunal-walked-showpower-forge-entry
+2 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:refgroup:act_dwe_cavein00:Idle
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_cavein00,state:eq:0
+0.3 0 0 0 0 LOAD:tribunal-walked-forge-animation-roundtrip
+2 0 0 0 0 MSG
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Radac's_Forge$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Radac's_Forge$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Radac's_Forge$
+.1 0 0 0 0 EXPECT:refgroup:act_dwe_cavein00:Death1
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_cavein00,state:ge:4
+.3 0 0 0 0 SAVE:tribunal-walked-forge-animation-final

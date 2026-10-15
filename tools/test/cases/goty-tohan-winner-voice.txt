@@ -1,0 +1,12 @@
+# start: Dagon Fel
+# Reproduce the winner greeting without depending on which brother wins the duel.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 JOURNAL:EBQ_Artifact:50
+0.3 0 0 0 0 TP:-2780:184070:130:0
+0.3 0 0 0 0 TALK:daris%norvayne
+0.1 0 0 0 0 EXPECT:item:key_tohan_unique:eq:1
+0.1 0 0 0 0 EXPECT:refvoice:daris%norvayne:eq:1
+0.1 0 0 0 0 EXPECT:subtitle:I%have%won%the%argument
+0.1 0 0 0 0 B
+0.1 0 0 0 0 EXPECT:refvoice:daris%norvayne:eq:1

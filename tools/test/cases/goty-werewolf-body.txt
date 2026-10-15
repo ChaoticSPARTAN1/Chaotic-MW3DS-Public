@@ -1,0 +1,10 @@
+# Bloodmoon transformation swaps the third person player to its converted werewolf body.
+3 0 0 0 0 MSG
+0.2 0 0 0 0 SELECT
+0.4 0 0 0 0 WEREWOLF:1
+0.3 0 0 0 0 EXPECT:bodymeshes:gt:0
+0.3 0 0 0 0 EXPECT:bodyskel:eq:91
+0.8 0 0 0 0 EXPECT:bodygroup:Idle+SHOT
+0.4 0 0 0 0 WEREWOLF:0
+0.3 0 0 0 0 EXPECT:bodymeshes:gt:0
+0.8 0 0 0 0 EXPECT:bodygroup:Idle+SHOT

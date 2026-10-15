@@ -1,0 +1,41 @@
+# start: Balmora
+# Continue the same Bloodmoon character into the night Ristaag hunt.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-ristaag-start
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:15
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 HOUR:22
+0.3 0 0 0 0 TP:-172075:196500:1150:180
+3 0 0 0
+30 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:300
+0.3 0 0 0 0 TALK:rolf_long-tooth
+1 0 0 0
+0.3 0 0 0 0 KNOW:Ristaag
+0.3 0 0 0 0 TOPIC:Ristaag
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:20
+0.3 0 0 0 0 KNOW:ensure_our_success
+0.3 0 0 0 0 TOPIC:ensure_our_success
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:25
+0.3 0 0 0 0 B
+0.3 0 0 0 0 ESCORT:rolf%long-tooth:400
+90 0 0 0 0 WALKTO:@-172075,196300,960
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172075,195950,900
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172075,195600,850
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172100,195250,820
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172100,195049,811
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+180 0 0 0 0 UNTIL:journal:BM_BearHunt1:ge:30
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:30
+0.3 0 0 0 0 LEGIT
+180 0 0 0 0 WALKTO:@-173910,194966,650
+3 0 0 0
+15 0 0 0 0 UNTIL:journal:BM_BearHunt1:ge:40
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:40
+0.3 0 0 0 0 SAVE:bloodmoon-ristaag-first-attack

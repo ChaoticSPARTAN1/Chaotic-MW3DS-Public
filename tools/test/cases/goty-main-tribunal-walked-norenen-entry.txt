@@ -1,0 +1,36 @@
+# start: Balmora
+# Clear the second authored rock barrier with the remaining carried charge.
+.3 0 0 0 0 LOAD:tribunal-walked-radac-tar-start
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:77
+.1 0 0 0 0 EXPECT:count:dwemer_satchel00:eq:1
+120 0 0 0 0 WALKTO:@0,6400,13920
+120 0 0 0 0 WALKTO:@0,7936,13920
+120 0 0 0 0 WALKTO:@-768,7936,13600
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_the_Walker$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_the_Walker$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_the_Walker$
+180 0 0 0 0 ACTIVATE:act_dwe_cavein00
+1 0 0 0
+.3 0 0 0 0 A
+60 0 0 0 0 WALKTO:@4352,5376,12160
+15 0 0 0 0 UNTIL:reflocal:act_dwe_cavein00,state:ge:4
+.1 0 0 0 0 EXPECT:reflocal:act_dwe_cavein00,state:ge:4
+.1 0 0 0 0 EXPECT:count:dwemer_satchel00:eq:0
+.1 0 0 0 0 EXPECT:refgroup:act_dwe_cavein00:Death1
+.3 0 0 0 0 SAVE:tribunal-walked-walker-blasted
+120 0 0 0 0 WALKTO:@3648,5888,12096
+30 0 0 0 0 HOPTO:@3648,6096,12192
+.3 0 0 0 0 SHOT
+180 0 0 0 0 DOORTO:Norenen-dur$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Norenen-dur$
+.1 0 0 0 0 EXPECT:cell:Norenen-dur$
+.1 0 0 0 0 EXPECT:levitating:eq:0
+.3 0 0 0 0 SAVE:tribunal-walked-norenen-entry

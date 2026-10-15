@@ -1,0 +1,25 @@
+# start: Mournhold, Godsreach
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 GOTO:Vivec,_Telvanni_Enchanter
+0.3 0 0 0 0 TPIN:0:-138:-128:90
+0.3 0 0 0 0 EXPECT:effect:64:eq:0
+0.3 0 0 0 0 SCREEN:markers
+0.3 0 0 0 0 TAP:160:88
+0.3 0 0 0 0 TAP:160:120
+0.3 0 0 0 0 SCREEN:mods
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 TAP:160:152
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 ACTIVE:64:100:30
+0.3 0 0 0 0 EXPECT:effect:64:gt:0
+0.3 0 0 0 0 FACE:rat_telvanni_unique_2
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:detectmarkers:gt:0
+0.3 0 0 0 0 EXPECT:detectmarkersvisible:gt:0
+0.3 0 0 0 0 EXPECT:detectpanelshown:eq:1
+0.3 0 0 0 0 SCREEN:markers
+0.3 0 0 0 0 TAP:160:55
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:detectmarkers:eq:0
+0.3 0 0 0 0 EXPECT:detectpanelshown:eq:0

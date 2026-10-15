@@ -1,0 +1,72 @@
+# start: Balmora
+# Continue the Stones character into Heart-Fang's wisdom trial without seeded journals or evidence.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-stones-done
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Stones:ge:80
+0.3 0 0 0 0 GOTO:Skaal_Village,_The_Greathall
+3 0 0 0
+0.3 0 0 0 0 TALK:tharsten_heart-fang
+1 0 0 0
+0.3 0 0 0 0 KNOW:restore_the_power_of_the_Skaal
+0.3 0 0 0 0 TOPIC:restore_the_power_of_the_Skaal
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Stones:ge:100
+0.1 0 0 0 0 EXPECT:item:BM_Mace_Aevar_UNI:ge:1
+0.3 0 0 0 0 KNOW:prove_your_wisdom
+0.3 0 0 0 0 TOPIC:prove_your_wisdom
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:10
+0.3 0 0 0 0 KNOW:investigate_a_crime
+0.3 0 0 0 0 TOPIC:investigate_a_crime
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:20
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Skaal_Village,_Ice-Mane's_Hut
+3 0 0 0
+0.3 0 0 0 0 TALK:risi_ice-mane
+1 0 0 0
+0.3 0 0 0 0 KNOW:investigate_a_crime
+0.3 0 0 0 0 TOPIC:investigate_a_crime
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:45
+0.3 0 0 0 0 B
+0.3 0 0 0 0 TPIN:305:190:-236:0
+60 0 0 0 0 PICKUP:misc_uni_pillow_01
+2 0 0 0 0 MSG
+60 0 0 0 0 PICKUP:bk_BMtrial_unique
+2 0 0 0 0 MSG
+0.1 0 0 0 0 EXPECT:item:bk_BMtrial_unique:ge:1
+0.3 0 0 0 0 TALK:risi_ice-mane
+1 0 0 0
+0.3 0 0 0 0 KNOW:Rigmor_Halfhand
+0.3 0 0 0 0 TOPIC:Rigmor_Halfhand
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:55
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Skaal_Village,_Rigmor's_Hut
+3 0 0 0
+0.3 0 0 0 0 TALK:rigmor_halfhand
+1 0 0 0
+0.3 0 0 0 0 KNOW:investigate_a_crime
+0.3 0 0 0 0 TOPIC:investigate_a_crime
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:60
+0.3 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Skaal_Village,_The_Greathall
+3 0 0 0
+0.3 0 0 0 0 TALK:tharsten_heart-fang
+1 0 0 0
+0.3 0 0 0 0 KNOW:investigate_a_crime
+0.3 0 0 0 0 TOPIC:investigate_a_crime
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:70
+0.3 0 0 0 0 KNOW:verdict_is_yours
+0.3 0 0 0 0 TOPIC:verdict_is_yours
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Trial:ge:100
+0.1 0 0 0 0 EXPECT:item:BM%Wolf%Helmet_heartfang:ge:1
+0.3 0 0 0 0 B
+0.3 0 0 0 0 SAVE:bloodmoon-trial-done

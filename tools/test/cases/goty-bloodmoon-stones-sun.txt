@@ -1,0 +1,40 @@
+# start: Balmora
+# Continue the same Bloodmoon character; take the Lightkeeper's eye and free the Sun.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-water-done
+3 0 0 0
+0.3 0 0 0 0 GOD:2
+0.1 0 0 0 0 EXPECT:journal:BM_Water:ge:100
+0.1 0 0 0 0 EXPECT:global:stones:eq:4
+0.3 0 0 0 0 TP:-161750:159700:1900:180
+3 0 0 0
+60 0 0 0 0 ACTIVATE:Act_BM_stone_sun_01
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Sun:ge:10
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 GOTO:Solstheim,_Halls_of_Penumbra
+3 0 0 0
+0.3 0 0 0 0 TPIN:-119:200:-149:0
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Sun:ge:20
+0.3 0 0 0 0 TPIN:134:7050:-1663:0
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Sun:ge:30
+0.3 0 0 0 0 TPIN:600:7077:-1634:0
+180 0 0 0 0 KILL:BM_ice_troll_sun
+120 0 0 0 0 LOOT:BM_ice_troll_sun:ingred_eyeball_unique
+0.1 0 0 0 0 EXPECT:item:ingred_eyeball_unique:ge:1
+0.3 0 0 0 0 TPIN:1450:7106:-1650:0
+60 0 0 0 0 ACTIVATE:BM_Ice_Wall
+0.3 0 0 0 0 MSG
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Sun:ge:40
+0.1 0 0 0 0 EXPECT:item:ingred_eyeball_unique:eq:0
+0.3 0 0 0 0 TP:-161750:159700:1900:180
+3 0 0 0
+60 0 0 0 0 ACTIVATE:Act_BM_stone_sun_01
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_Sun:ge:100
+0.1 0 0 0 0 EXPECT:global:stones:eq:5
+0.3 0 0 0 0 MSG
+0.3 0 0 0 0 SAVE:bloodmoon-sun-done

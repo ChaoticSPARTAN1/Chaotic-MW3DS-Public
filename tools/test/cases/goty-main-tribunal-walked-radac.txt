@@ -1,0 +1,52 @@
+# start: Balmora
+# Connected forged blade to Radac and the real Pyroil Tar.
+.3 0 0 0 0 LOAD:tribunal-walked-forgedblade-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:70
+180 0 0 0 0 DOORTO:Mournhold,_Godsreach$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Godsreach$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Godsreach$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Temple_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Temple_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Temple_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Royal_Palace|_Courtyard$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Royal_Palace|_Courtyard$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Royal_Palace|_Courtyard$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold,_Plaza_Brindisi_Dorom$
+10 0 0 0 0 UNTIL:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom$
+.5 0 0 0
+120 0 0 0 0 WALKTO:@0,512,128
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Hearthfire_Hall$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Hearthfire_Hall$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Hearthfire_Hall$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Passage_of_Whispers$
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Passage_of_Whispers$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Passage_of_Whispers$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Bamz-Amschend,_Radac's_Forge$
+.3 0 0 0 0 A
+1 0 0 0
+10 0 0 0 0 UNTIL:cell:Bamz-Amschend,_Radac's_Forge$
+.1 0 0 0 0 EXPECT:cell:Bamz-Amschend,_Radac's_Forge$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:dwarven%ghost_radac
+1 0 0 0
+.3 0 0 0 0 TOPIC:talk_to_a_Dwemer
+1 0 0 0
+.3 0 0 0 0 TOPIC:add_fire
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:75
+.3 0 0 0 0 TOPIC:Myn_Dhrur
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:77
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-radac-tar-start

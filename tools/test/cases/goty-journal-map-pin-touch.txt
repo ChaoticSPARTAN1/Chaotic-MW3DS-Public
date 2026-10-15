@@ -1,0 +1,19 @@
+# start: Balmora
+# A tracked quest opens directly into the touch map pin flow.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 JOURNALADD:FG_RatHunt:10
+0.3 0 0 0 0 SCREEN:journal
+0.3 0 0 0 0 TAP:184:33
+0.3 0 0 0 0 TAP:80:73
+0.3 0 0 0 0 TAP:135:222
+0.3 0 0 0 0 EXPECT:screen:questtargets
+0.3 0 0 0 0 EXPECT:questhints:eq:5
+0.3 0 0 0 0 TAP:80:222
+0.3 0 0 0 0 EXPECT:screen:map
+0.3 0 0 0 0 EXPECT:trackedquest:fg_rathunt
+0.3 0 0 0 0 EXPECT:maptools:eq:0
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 EXPECT:maptools:eq:1
+0.3 0 0 0 0 TAP:60:183
+0.3 0 0 0 0 EXPECT:questpins:eq:1
+0.3 0 0 0 0 SHOT

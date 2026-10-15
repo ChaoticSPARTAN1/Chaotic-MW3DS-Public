@@ -1,0 +1,16 @@
+# start: Balmora
+# The placed Ascadian netch must not begin with its feet embedded in terrain.
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:TAI
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 SCREEN:none
+0.3 0 0 0 0 FLOAT:on
+0.3 0 0 0 0 TP:57757:-97573:800:0
+3 0 0 0
+0.3 0 0 0 0 EXPECT:refx:netch_betty_ranched:gt:57700
+0.3 0 0 0 0 EXPECT:refx:netch_betty_ranched:lt:57800
+0.3 0 0 0 0 EXPECT:refy:netch_betty_ranched:lt:-97500
+0.3 0 0 0 0 EXPECT:refz:netch_betty_ranched:gt:570
+0.3 0 0 0 0 EXPECT:refabove:netch_betty_ranched:gt:-8
+0.3 0 0 0 0 EXPECT:refabove:netch_betty_ranched:lt:12

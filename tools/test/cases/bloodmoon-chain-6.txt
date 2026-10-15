@@ -1,0 +1,141 @@
+3 0 0 0 0 MSG
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 EFFECT:11:100:99999
+1 0 0 0 0 SAVE:bloodmoon-chain
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 JOURNAL:BM_MeadHall:100
+0.3 0 0 0 0 GOTO:Solstheim,_Thirsk
+8 0 0 0
+0.3 0 0 0 0 TALK:bereditte_jastal
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_meadhall_a
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Solstheim,_Thirsk
+8 0 0 0
+0.3 0 0 0 0 TALK:svenja_snow-song
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:mead_hall_business
+0.3 0 0 0 0 TOPIC:mead_hall_business
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_meadhall_b
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETLOCAL:svenja_snow-song:localdayspassed:7
+0.3 0 0 0 0 TALK:svenja_snow-song
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:mead_hall_business
+0.3 0 0 0 0 TOPIC:mead_hall_business
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_meadhall_b
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Solstheim,_Thirsk
+8 0 0 0
+0.3 0 0 0 0 TALK:svenja_snow-song
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:mead_hall_business
+0.3 0 0 0 0 TOPIC:mead_hall_business
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_meadhall_c
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 SETLOCAL:svenja_snow-song:localdayspassed:5
+0.3 0 0 0 0 TALK:svenja_snow-song
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:mead_hall_business
+0.3 0 0 0 0 TOPIC:mead_hall_business
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_meadhall_c
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.5 0 0 0 0 LOAD:bloodmoon-chain
+3 0 0 0
+0.3 0 0 0 0 LEVEL:30
+0.3 0 0 0 0 GOTO:Solstheim,_Ulfgar_the_Unending's_Dwelling
+8 0 0 0
+0.3 0 0 0 0 TALK:ulfgar_the_unending
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:barbarian's_sad_tale
+0.3 0 0 0 0 TOPIC:barbarian's_sad_tale
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_brodirgrove
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:ulfgar_the_unending
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:failed_in_our_quest
+0.3 0 0 0 0 TOPIC:failed_in_our_quest
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_brodirgrove
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:bk_Sovngarde:1
+0.3 0 0 0 0 TALK:ulfgar_the_unending
+1.5 0 0 0
+0.3 0 0 0 0 KNOW:failed_in_our_quest
+0.3 0 0 0 0 TOPIC:failed_in_our_quest
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_brodirgrove
+0.3 0 0 0 0 GIVE:bk_Sovngarde:1
+0.3 0 0 0 0 CHOICEVAL:2
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_brodirgrove
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GIVE:bk_Sovngarde:1
+0.3 0 0 0 0 TALK:ulfgar_the_unending
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1.5 0 0 0
+0.3 0 0 0 0 CHOICEVAL:3
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_brodirgrove
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TP:-184272:168278:1318:180
+8 0 0 0
+0.3 0 0 0 0 TALK:ulfgar_ghost
+1.5 0 0 0
+2 0 0 0 0 MSG
+0.3 0 0 0 0 CHECK:journal:bm_brodirgrove
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0

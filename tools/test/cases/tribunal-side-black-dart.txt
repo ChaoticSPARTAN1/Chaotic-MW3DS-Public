@@ -1,0 +1,53 @@
+# start: Old Mournhold: Bazaar Sewers
+# Narisa's plea, Variner's message, four gang members and the ring reward.
+0.1 0 0 0 0 TPIN:-2681:4418:-164:0
+1 0 0 0 0 MSG
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 LEVEL:40
+0.3 0 0 0 0 GIVE:daedric_longsword
+0.3 0 0 0 0 EQUIP:daedric_longsword
+0.3 0 0 0 0 TALK:Narisa_Adus
+1 0 0 0
+0.3 0 0 0 0 KNOW:Black_Dart_Gang
+0.3 0 0 0 0 TOPIC:Black_Dart_Gang
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BlackDart:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Temple_Sewers
+2 0 0 0
+0.3 0 0 0 0 TALK:ancestor_ghost_Variner
+1 0 0 0
+0.3 0 0 0 0 KNOW:message
+0.3 0 0 0 0 TOPIC:message
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BlackDart:ge:25
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Bazaar_Sewers
+2 0 0 0
+0.3 0 0 0 0 TALK:Narisa_Adus
+1 0 0 0
+0.3 0 0 0 0 KNOW:Variner's_ghost
+0.3 0 0 0 0 TOPIC:Variner's_ghost
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BlackDart:ge:30
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Temple_Sewers_West
+2 0 0 0
+120 0 0 0 0 KILL:Black_Dart_Gilur
+120 0 0 0 0 KILL:Black_Dart_Malar
+120 0 0 0 0 KILL:Black_Dart_Urvyn
+120 0 0 0 0 KILL:Black_Dart_Adren
+0.3 0 0 0 0 GOTO:Old_Mournhold:_Bazaar_Sewers
+2 0 0 0
+0.3 0 0 0 0 TALK:Narisa_Adus
+1 0 0 0
+0.3 0 0 0 0 TOPIC:Black_Dart_Gang
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:MS_BlackDart:ge:100
+0.1 0 0 0 0 EXPECT:item:Variner's_Ring:ge:1

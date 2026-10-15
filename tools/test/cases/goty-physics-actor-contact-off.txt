@@ -1,0 +1,11 @@
+# start: Seyda Neen, Census and Excise Office
+# Light collision mode leaves actor contacts out of the loose-item solver.
+3 0 0 0 0 MSG+GOD
+0.3 0 0 0 0 PHYS:contacts:off
+0.3 0 0 0 0 EXPECT:physcontacts:eq:0
+0.3 0 0 0 0 TPIN:29:-175:220:0
+0.3 0 0 0 0 MOVETO:chargen%class
+0.3 0 0 0 0 TPIN:29:-360:220:0
+0.3 0 0 0 0 PHYS:grab:misc_com_broom_01
+0.6 0 0 0 0 PHYS:throw
+1.0 0 0 0 0 EXPECT:physactorcontacts:eq:0

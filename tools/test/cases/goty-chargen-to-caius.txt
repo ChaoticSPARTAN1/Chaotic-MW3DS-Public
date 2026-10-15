@@ -1,0 +1,54 @@
+# start: Seyda Neen
+# Continue a character created on the prison ship; Sellus supplied the package and journal.
+0.3 0 0 0 0 LOAD:goty-chargen-arrival
+0.3 0 0 0 0 SEED:11
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 LEVEL:20
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 ENHANCEV2
+0.3 0 0 0 0 LEGIT
+120 0 0 0 0 ACTIVATE:darvame_hleran
+1.5 0 0 0
+0.3 0 0 0 0 TRAVEL:darvame_hleran:Balmora
+10 0 0 0 0 UNTIL:cell:Balmora
+0.5 0 0 0
+60 0 0 0 0 FLYTO:@-16623,-15619,305
+# wait the levitation out: a levitating walk to Caius's door climbs onto the roof above it
+0.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+0.1 0 0 0 0 FLOAT:60
+120 0 0 0 0 DOORTO:Balmora,_South_Wall_Cornerclub
+10 0 0 0 0 UNTIL:cell:Balmora,_South_Wall_Cornerclub
+0.5 0 0 0
+60 0 0 0 0 ACTIVATE:bacola_closcius
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:Caius_Cosades
+10 0 0 0 0 UNTIL:journal:A1_1_FindSpymaster:ge:10
+0.1 0 0 0 0 EXPECT:journal:A1_1_FindSpymaster:ge:10
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+2 0 0 0 0 UNTIL:screen:none
+60 0 0 0 0 ACTIVATE:in_hlaalu_loaddoor_01
+10 0 0 0 0 UNTIL:cell:Balmora
+0.5 0 0 0
+0.1 0 0 0 0 FLOAT:60
+120 0 0 0 0 FLYTO:@-15357,-12922,500
+0.1 0 0 0 0 FLOAT:off
+5 0 0 0 0 UNTIL:effect:10:eq:0
+120 0 0 0 0 WALKTO:@-15263,-12790,541
+0.3 0 0 0 0 FACE:@-15259,-12649
+0.17 0 1 0
+0.3 0 0 0 0 A
+10 0 0 0 0 UNTIL:cell:Balmora,_Caius_Cosades'_House
+0.5 0 0 0
+60 0 0 0 0 ACTIVATE:caius_cosades
+1.5 0 0 0
+0.3 0 0 0 0 TOPIC:report_to_caius_cosades
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+2 0 0 0 0 UNTIL:talkready
+0.3 0 0 0 0 CHOICE:1
+10 0 0 0 0 UNTIL:journal:A1_1_FindSpymaster:ge:14
+0.1 0 0 0 0 EXPECT:journal:A1_1_FindSpymaster:ge:14
+0.1 0 0 0 0 EXPECT:item:bk_a1_1_caiuspackage:eq:0
+0.1 0 0 0 0 EXPECT:rank:blades:ge:0

@@ -1,0 +1,56 @@
+# start: Balmora
+# Connected Delirium gates, a carried scroll jump, the broken doorway and Kasia ramp.
+# start: Balmora
+.3 0 0 0 0 LOAD:tribunal-walked-clockwork-delirium
+2 0 0 0 0 MSG
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 LEGIT
+.3 0 0 0 0 SNAP:charge:uber_fly
+120 0 0 0 0 ACTIVATE:act_sotha_lever9b
+2 0 0 0
+.1 0 0 0 0 EXPECT:reflocal:act_sotha_door9,state:eq:1
+.1 0 0 0 0 EXPECT:refgroup:act_sotha_door9:Idle2
+180 0 0 0 0 DOORTO:Sotha_Sil,_Central_Gearworks$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Central_Gearworks$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-gearworks
+.1 0 0 0 0 EXPECT:levitating:eq:0
+60 0 0 0 0 WALKTO:@450,0,12320
+.3 0 0 0 0 SNAP:count:sc_icarianflight
+.3 0 0 0 0 CAST:item:sc_icarianflight
+2 0 0 0
+.1 0 0 0 0 EXPECT:count:sc_icarianflight:eq:@-1
+.3 0 0 0 0 FACE:@950,0
+.15 0 0 0 1
+.9 0 1 0 0
+2 0 0 0
+.1 0 0 0 0 EXPECT:playerz:ge:12600
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-upper-jump
+
+30 0 0 0 0 WALKTO:@800,600,12640
+30 0 0 0 0 WALKTO:@650,800,12640
+30 0 0 0 0 WALKTO:@600,950,12640
+30 0 0 0 0 WALKTO:@650,1120,12640
+60 0 0 0 0 DOORTO:Sotha_Sil,_Hall_of_Theuda$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Hall_of_Theuda$
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-theuda-walked
+180 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Kasia$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Kasia$
+60 0 0 0 0 WALKTO:@580,865,128
+30 0 0 0 0 WALKTO:@852,721,289
+30 0 0 0 0 WALKTO:@1007,534,426
+30 0 0 0 0 WALKTO:@1106,330,541
+30 0 0 0 0 WALKTO:@1122,110,640
+30 0 0 0 0 WALKTO:@1047,-271,640
+30 0 0 0 0 WALKTO:@741,-654,640
+30 0 0 0 0 WALKTO:@343,-841,640
+30 0 0 0 0 WALKTO:@-149,-834,640
+30 0 0 0 0 WALKTO:@-574,-585,640
+30 0 0 0 0 WALKTO:@-818,-153,640
+30 0 0 0 0 WALKTO:@-841,128,640
+30 0 0 0 0 WALKTO:@-1100,128,640
+60 0 0 0 0 DOORTO:Sotha_Sil,_Dome_of_Serlyn$
+.1 0 0 0 0 EXPECT:cell:Sotha_Sil,_Dome_of_Serlyn$
+.1 0 0 0 0 EXPECT:levitating:eq:0
+.3 0 0 0 0 SAVE:tribunal-walked-clockwork-serlyn-natural
+.1 0 0 0 0 EXPECT:charge:uber_fly:eq:@

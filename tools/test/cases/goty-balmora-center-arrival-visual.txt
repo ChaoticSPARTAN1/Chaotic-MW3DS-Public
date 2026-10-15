@@ -1,0 +1,9 @@
+# start: Seyda Neen
+# A trip landing in the middle of Balmora must preload a visible neighbour,
+# not just neighbours whose edge is within 1536 units of the player.
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 TP:-20480:-12288:504:0
+0.3 0 0 0 0 EXPECT:cell:Balmora
+0.3 0 0 0 0 EXPECT:loadedcell:-3:-1
+0.3 0 0 0 0 EXPECT:loadedcells:ge:2
+0.3 0 0 0 0 SHOT

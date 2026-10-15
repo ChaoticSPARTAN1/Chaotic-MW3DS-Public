@@ -1,0 +1,8 @@
+# start: Seyda Neen
+0.3 0 0 0 0 SCREEN:voice
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 SCREEN:none
+60 0 0 0 0 ACTIVATE:fargoth
+0.3 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 B

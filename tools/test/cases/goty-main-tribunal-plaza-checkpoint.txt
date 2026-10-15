@@ -1,0 +1,13 @@
+# start: Balmora
+# Resume the Morrowind-ending character immediately before the Tribunal fabricant attack.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:tribunal-main-before-plaza-attack
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:C3_DestroyDagoth:ge:50
+0.1 0 0 0 0 EXPECT:global:fabattack:eq:1
+0.3 0 0 0 0 GOTO:Mournhold,_Plaza_Brindisi_Dorom
+3 0 0 0
+0.1 0 0 0 0 EXPECT:cell:Mournhold,_Plaza_Brindisi_Dorom
+0.1 0 0 0 0 EXPECT:global:mournholdattack:eq:1
+10 0 0 0
+0.1 0 0 0 0 EXPECT:global:mournholdattack:eq:1

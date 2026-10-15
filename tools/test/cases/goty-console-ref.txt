@@ -1,0 +1,12 @@
+# start: Seyda Neen
+0.5 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:fargoth->SetHello%17
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:fargoth->GetHello
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:gethello|_17
+0.3 0 0 0 0 TYPE:fargoth->ModHello%5
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:fargoth->GetHello
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:console:gethello|_22

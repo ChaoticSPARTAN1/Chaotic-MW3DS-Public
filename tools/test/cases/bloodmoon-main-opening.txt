@@ -1,0 +1,18 @@
+# start: Fort Frostmoth, Carius' Chambers
+# Enter Fort Frostmoth's command room, receive Carius' assignments, and open the
+# two Legion quests through their actual dialogue.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 BOOST:100
+0.3 0 0 0 0 EXPECT:cell:Fort_Frostmoth,_Carius'_Chambers
+30 0 0 0 0 ACTIVATE:falx_carius
+1.5 0 0 0 0 EXPECT:talking
+0.3 0 0 0 0 KNOW:edgy
+0.3 0 0 0 0 TOPIC:edgy
+1 0 0 0 0 EXPECT:journal:BM_Morale:ge:10
+0.3 0 0 0 0 KNOW:morale_has_been_low
+0.3 0 0 0 0 TOPIC:morale_has_been_low
+1 0 0 0 0 EXPECT:journal:BM_Morale:ge:20
+0.3 0 0 0 0 KNOW:weapons_being_smuggled
+0.3 0 0 0 0 TOPIC:weapons_being_smuggled
+1 0 0 0 0 EXPECT:journal:BM_Smugglers:ge:10

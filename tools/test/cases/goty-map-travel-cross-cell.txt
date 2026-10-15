@@ -1,0 +1,31 @@
+# A discovered destination reached through map search, touch selection, cost
+# confirmation, and the normal streamed-cell travel path.
+# start: Seyda Neen
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 GOTO:Balmora
+6 0 0 0 0 MSG
+0.3 0 0 0 0 GOTO:Seyda_Neen
+6 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:maptravelenabled:eq:0
+0.3 0 0 0 0 SCREEN:map
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 TYPE:Balmora
+0.3 0 0 0 0 TAP:80:84
+0.3 0 0 0 0 EXPECT:maptools:eq:0
+0.3 0 0 0 0 TAP:160:114
+0.3 0 0 0 0 EXPECT:mapplacetip:ge:0
+0.3 0 0 0 0 TAP:130:222
+0.3 0 0 0 0 TAP:260:222
+0.3 0 0 0 0 TAP:160:89
+0.3 0 0 0 0 EXPECT:maptravelenabled:eq:1
+0.3 0 0 0 0 TAP:160:183
+0.3 0 0 0 0 EXPECT:maptravelconfirm:eq:1
+0.3 0 0 0 0 TAP:80:183
+3 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:cell:Balmora
+0.3 0 0 0 0 EXPECT:magicka:lt:30
+0.3 0 0 0 0 SAVE:map_travel
+0.3 0 0 0 0 LOAD:map_travel
+2 0 0 0 0 MSG
+0.3 0 0 0 0 EXPECT:cell:Balmora

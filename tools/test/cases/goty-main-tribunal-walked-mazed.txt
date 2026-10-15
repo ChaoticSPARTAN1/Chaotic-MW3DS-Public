@@ -1,0 +1,94 @@
+# start: Balmora
+# Continues the actual CIA Shrine ending character with inherited boosts.
+.3 0 0 0 0 LOAD:tribunal-walked-shrine-end
+2 0 0 0 0 MSG
+.3 0 0 0 0 SEED:11
+.3 0 0 0 0 GOD:2
+.3 0 0 0 0 LEGIT
+.1 0 0 0 0 EXPECT:journal:TR_ShrineDead:ge:100
+120 0 0 0 0 ACTIVATE:gavas_drin
+1 0 0 0
+.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:10
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Reception_Area$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Reception_Area$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Reception_Area$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:fedris_hler
+1 0 0 0
+.3 0 0 0 0 TOPIC:service_to_our_Lady
+1 0 0 0
+.3 0 0 0 0 TOPIC:Barilzar's_Mazed_Band
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:20
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Old_Mournhold|_Abandoned_Crypt$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Abandoned_Crypt$
+.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Abandoned_Crypt$
+.5 0 0 0
+180 0 0 0 0 KILL:lich_barilzar
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+1 0 0 0
+120 0 0 0 0 LOOT:lich_barilzar:mazed_band
+1 0 0 0
+.1 0 0 0 0 EXPECT:count:mazed_band:ge:1
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:70
+180 0 0 0 0 DOORTO:Old_Mournhold|_Temple_Sewers$
+10 0 0 0 0 UNTIL:cell:Old_Mournhold|_Temple_Sewers$
+.1 0 0 0 0 EXPECT:cell:Old_Mournhold|_Temple_Sewers$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Basement$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Basement$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Basement$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Hall_of_Ministry$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Hall_of_Ministry$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Hall_of_Ministry$
+.5 0 0 0
+180 0 0 0 0 DOORTO:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_Office_of_the_Lord_Archcanon$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:gavas_drin
+1 0 0 0
+.3 0 0 0 0 TOPIC:Barilzar's_Mazed_Band
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:90
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+180 0 0 0 0 DOORTO:Mournhold_Temple|_High_Chapel$
+10 0 0 0 0 UNTIL:cell:Mournhold_Temple|_High_Chapel$
+.1 0 0 0 0 EXPECT:cell:Mournhold_Temple|_High_Chapel$
+.5 0 0 0
+120 0 0 0 0 ACTIVATE:almalexia
+1 0 0 0
+.3 0 0 0 0 TOPIC:Barilzar's_Mazed_Band
+1 0 0 0
+.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0
+.1 0 0 0 0 EXPECT:journal:TR_MazedBand:ge:100
+.1 0 0 0 0 EXPECT:count:mazed_band:eq:0
+.3 0 0 0 0 B
+.5 0 0 0 0 B
+.3 0 0 0 0 SAVE:tribunal-walked-mazed-end

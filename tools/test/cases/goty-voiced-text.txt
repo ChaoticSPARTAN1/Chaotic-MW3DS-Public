@@ -1,0 +1,12 @@
+# start: Balmora, Guild of Mages
+3 0 0 0 0 MSG
+0.3 0 0 0 0 TPIN:-565.5:-243.6:-246.4:0
+30 0 0 0 0 ACTIVATE:ranis_athrys
+0.1 0 0 0 0 EXPECT:refvoice:ranis_athrys:eq:1
+0.1 0 0 0 0 EXPECT:talking
+0.1 0 0 0 0 EXPECT:subtitle:join_the_Mages_Guild
+0.1 0 0 0 0 SHOT
+0.1 0 0 0 0 B
+0.1 0 0 0 0 EXPECT:refvoice:ranis_athrys:eq:1
+0.1 0 0 0 0 EXPECT:subtitle:join_the_Mages_Guild
+0.1 0 0 0 0 SHOT

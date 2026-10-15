@@ -1,0 +1,34 @@
+# start: Balmora
+# Follow Rolf from the second Ristaag ambush to the werewolf attack.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-ristaag-wolves-start
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_BearHunt1:ge:60
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 TP:-172087:193500:500:180
+3 0 0 0
+30 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:300
+0.3 0 0 0 0 ESCORT:rolf%long-tooth
+90 0 0 0 0 WALKTO:@-172180,193100,450
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172270,192750,480
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172360,192400,550
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172420,192200,600
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172485,192000,650
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172550,191800,710
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172620,191600,770
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172690,191400,820
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172770,191200,880
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+90 0 0 0 0 WALKTO:@-172855,191164,902
+60 0 0 0 0 UNTIL:refdist:rolf%long-tooth:lt:250
+180 0 0 0 0 UNTIL:reflocal:active_bm_tracker1,state:ge:80
+0.1 0 0 0 0 EXPECT:reflocal:active_bm_tracker1,state:ge:80
+0.3 0 0 0 0 SAVE:bloodmoon-ristaag-wolves-spawned

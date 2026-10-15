@@ -1,0 +1,34 @@
+# start: Balmora
+# Help Krish defeat the eight grahl in the Castle Karstaag sea cave.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:bloodmoon-karstaag-grahl
+3 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:70
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 TPIN:-7134:1589:-580:180
+120 0 0 0 0 KILL:BM_icetroll_FG_Uni
+0.3 0 0 0 0 TPIN:-6179:-992:-1100:180
+120 0 0 0 0 KILL:BM_icetroll_FG_Uni
+0.3 0 0 0 0 TPIN:-4076:-1446:-720:180
+120 0 0 0 0 KILL:BM_icetroll_FG_Uni
+0.3 0 0 0 0 TPIN:-2420:89:-540:180
+120 0 0 0 0 KILL:BM_icetroll_FG_Uni
+0.3 0 0 0 0 TPIN:-4297:3043:-480:180
+120 0 0 0 0 KILL:BM_icetroll_FG_Uni
+0.3 0 0 0 0 TPIN:-4838:1994:-980:180
+120 0 0 0 0 KILL:BM_icetroll_FG_Uni
+0.3 0 0 0 0 TPIN:-5165:12:-520:180
+120 0 0 0 0 KILL:BM_icetroll_FG_Uni
+0.3 0 0 0 0 TPIN:-4510:4037:-950:180
+120 0 0 0 0 KILL:BM_icetroll_FG_Uni
+0.1 0 0 0 0 EXPECT:global:trollsdead:ge:8
+0.3 0 0 0 0 TPIN:-8583:3852:-1050:180
+3 0 0 0
+0.3 0 0 0 0 TALK:BM_riekling_Krish_UNIQU
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:BM_FrostGiant1:ge:80
+0.3 0 0 0 0 KNOW:get_upstairs
+0.3 0 0 0 0 TOPIC:get_upstairs
+1 0 0 0
+0.3 0 0 0 0 B
+0.3 0 0 0 0 SAVE:bloodmoon-karstaag-throne

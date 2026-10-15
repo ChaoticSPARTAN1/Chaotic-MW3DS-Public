@@ -1,0 +1,111 @@
+# start: Balmora
+# Continue the Morrowind-ending character after Almalexia's ashstorm machine.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 LOAD:tribunal-main-after-showpower
+3 0 0 0
+0.3 0 0 0 0 GOD:2
+0.3 0 0 0 0 BOOST:100
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:1
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+0.3 0 0 0 0 GIVE:daedric_warhammer
+0.3 0 0 0 0 EQUIP:daedric_warhammer
+0.3 0 0 0 0 SETFATIGUE:1
+0.3 0 0 0 0 TALK:salas_valor
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:10
+120 0 0 0 0 KILL:salas_valor
+2 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:90
+0.3 0 0 0 0 GOTO:Mournhold_Temple:_High_Chapel
+3 0 0 0
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:missing_Hand
+1 0 0 0
+0.3 0 0 0 0 CHOICEVAL:2
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_MissingHand_02:ge:100
+0.3 0 0 0 0 TALK:almalexia
+1 0 0 0
+0.3 0 0 0 0 TOPIC:you_are_the_one
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:10
+0.3 0 0 0 0 KNOW:twin_blades
+0.3 0 0 0 0 TOPIC:twin_blades
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:15
+0.3 0 0 0 0 TOPIC:Trueflame
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:20
+0.1 0 0 0 0 EXPECT:item:bladepiece_02:ge:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+3 0 0 0
+0.3 0 0 0 0 TALK:king_hlaalu_helseth
+1 0 0 0
+0.3 0 0 0 0 KNOW:Karrod
+0.3 0 0 0 0 TOPIC:Karrod
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:10
+0.3 0 0 0 0 KNOW:fight_my_champion
+0.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:20
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_The_Winged_Guar
+3 0 0 0
+0.3 0 0 0 0 TALK:ra'tesh
+1 0 0 0
+0.3 0 0 0 0 KNOW:losing_a_new_customer
+0.3 0 0 0 0 TOPIC:losing_a_new_customer
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:40
+0.3 0 0 0 0 CHOICEVAL:1
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:50
+0.1 0 0 0 0 EXPECT:global:karrodbribe:eq:1
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Godsreach
+3 0 0 0
+30 0 0 0 0 SLEEPUNTIL:6
+3 0 0 0
+0.3 0 0 0 0 GOTO:Mournhold,_Royal_Palace_Throne_Room
+3 0 0 0
+0.3 0 0 0 0 TALK:king_hlaalu_helseth
+1 0 0 0
+0.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:70
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+0.3 0 0 0 0 TPIN:300:0:-101:0
+0.3 0 0 0 0 BOOST:200
+8 0 0 0
+120 0 0 0 0 STRIKE:karrod:90
+60 0 0 0 0 UNTIL:global:karrodbeaten:ge:1
+0.1 0 0 0 0 EXPECT:global:karrodbeaten:ge:1
+0.3 0 0 0 0 TALK:king_hlaalu_helseth
+1 0 0 0
+0.3 0 0 0 0 TOPIC:fight_my_champion
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:80
+0.3 0 0 0 0 KNOW:learn_more_about_the_attacks
+0.3 0 0 0 0 TOPIC:learn_more_about_the_attacks
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Champion:ge:100
+0.3 0 0 0 0 B
+0.5 0 0 0 0 B
+1 0 0 0
+0.3 0 0 0 0 TALK:karrod
+1 0 0 0
+0.3 0 0 0 0 TOPIC:pieces_of_the_blade
+1 0 0 0
+0.1 0 0 0 0 EXPECT:journal:TR_Blade:ge:35
+0.1 0 0 0 0 EXPECT:item:bladepiece_01:ge:1

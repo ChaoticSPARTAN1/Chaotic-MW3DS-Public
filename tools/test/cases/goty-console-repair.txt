@@ -1,0 +1,17 @@
+# start: Mournhold, Godsreach
+3 0 0 0 0 MSG
+0.3 0 0 0 0 SCREEN:console
+0.3 0 0 0 0 TYPE:player->AddItem%p_restore_health_c%3
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 TYPE:player->RemoveItem%p_restore_health_c%2
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:item:p_restore_health_c:eq:1
+0.3 0 0 0 0 TYPE:player->AddSpell%fireball
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:spell:fireball
+0.3 0 0 0 0 TYPE:player->RemoveSpell%fireball
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:spellnot:fireball
+0.3 0 0 0 0 TYPE:SetJournalIndex%bm_bearhunt1%30
+0.3 0 0 0 0 TAP:50:222
+0.3 0 0 0 0 EXPECT:journal:bm_bearhunt1:eq:30

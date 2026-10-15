@@ -1,0 +1,18 @@
+# start: Balmora, Storage Home
+# Exit the add-on home through its real door, then capture the street-level view.
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
+0.3 0 0 0 0 TPIN:-192:-180:-110:3.14
+60 0 0 0 0 DOORTO:Balmora
+0.3 0 0 0 0 EXPECT:cell:Balmora
+0.3 0 0 0 0 EXPECT:loadedcell:-3:-2
+0.3 0 0 0 0 EXPECT:distantcell:-3:-1
+8 0 0 0 0 MSG
+0.3 0 0 0 0 SHOT
+12 0 0 0 0
+0.3 0 0 0 0 EXPECT:loadedcells:ge:2
+0.3 0 0 0 0 EXPECT:loadedcell:-3:-2
+0.3 0 0 0 0 EXPECT:linearfree:gt:14000
+0.3 0 0 0 0 SHOT
+1 0 0 -1 0
+1 0 0 0 0 SHOT

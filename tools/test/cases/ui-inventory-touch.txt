@@ -1,0 +1,26 @@
+# The dressed upper-screen preview and the lower-screen touch equipment panes.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOD
+0.3 0 0 0 0 SETITEM:iron_claymore:1
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:78:32
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:equipped:iron_claymore:eq:0
+# Weapon tab: the added claymore is the second bag icon; drop it on Worn.
+0.3 0 0 0 0 TOUCH:65:64
+0.3 0 0 0 0 TOUCH:259:100
+0.3 0 0 0 0
+0.3 0 0 0 0 EXPECT:equipped:iron_claymore:eq:1
+0.3 0 0 0 0 EXPECT:equipped:iron_dagger:eq:0
+0.3 0 0 0 0 SHOT
+# The equipped claymore occupies the first icon of Worn's second row.
+0.3 0 0 0 0 TOUCH:221:114
+0.3 0 0 0 0 TOUCH:100:110
+0.3 0 0 0 0
+0.3 0 0 0 0 EXPECT:equipped:iron_claymore:eq:0
+0.3 0 0 0 0 SHOT
+# The original tap-to-use and A-on-selection paths still work.
+0.3 0 0 0 0 TAP:29:64
+0.3 0 0 0 0 EXPECT:equipped:iron_dagger:eq:1
+0.3 0 0 0 0 A
+0.3 0 0 0 0 EXPECT:equipped:iron_dagger:eq:0

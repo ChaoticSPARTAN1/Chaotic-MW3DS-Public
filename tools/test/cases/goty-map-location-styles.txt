@@ -1,0 +1,18 @@
+# start: Balmora
+# Selected compass Lua tables are converted into native place categories.
+3 0 0 0 0 MSG
+0.3 0 0 0 0 GOTO:Seyda_Neen
+3 0 0 0 0 EXPECT:cell:Seyda_Neen
+0.3 0 0 0 0 GOTO:Balmora
+0.3 0 0 0 0 SCREEN:map
+3 0 0 0 0 EXPECT:maplocal:eq:0
+0.3 0 0 0 0 EXPECT:mapstyles:ge:70
+0.3 0 0 0 0 EXPECT:mapstyle:Balmora:eq:1
+0.3 0 0 0 0 EXPECT:mapstyle:Seyda_Neen:eq:2
+0.3 0 0 0 0 EXPECT:mapstyle:Tel_Mora:eq:3
+0.3 0 0 0 0 EXPECT:mapstyle:Ald_Daedroth:eq:4
+0.3 0 0 0 0 EXPECT:mapstyle:Holamayan:eq:5
+0.3 0 0 0 0 EXPECT:mapstyle:Koal_Cave:eq:6
+0.3 0 0 0 0 EXPECT:mapstyledrawn:gt:0
+0.3 0 0 0 0 SHOT
+0.3 0 0 0 0 EXPECT:mapartdrawn:eq:0

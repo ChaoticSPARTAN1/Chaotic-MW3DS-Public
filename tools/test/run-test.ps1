@@ -1,0 +1,88 @@
+# Runs a scripted test from tools\test\cases in Azahar and prints its result lines (check: / journal / crime ...).
+#   tools\test\run-test.ps1 fg-rathunt                 (starts in Balmora, the Balmora-area data)
+#   tools\test\run-test.ps1 tg-bragor -Data out\world  (the whole island)
+#   tools\test\run-test.ps1 mainquest -Start "Seyda Neen"
+#   tools\test\run-test.ps1 ui-g1-g9 -Native -Shots build\shots\ui   (each SHOT step saved there as a PNG of both screens)
+# -Saves <folder>: keep test_*.sav checkpoints there between native runs. -Exe: another native build (build.py with MW3DS_NATIVE_BUILD). -Native draws in software (NATIVE_DRAW=1) only when the case has a SHOT step, or with -Draw.
+param([Parameter(Mandatory = $true)][string]$Test, [string]$Start = 'Balmora', [string]$Data = 'out\data', [int]$Wait = 300, [string]$App = '',
+      [string]$Emu = '', [switch]$Fast, [switch]$Native, [string]$Sd = '', [string]$Exe = '', [string]$Saves = '', [switch]$Draw, [string]$Shots = '',
+      [string[]]$DisabledEspIds = @(),
+      [string]$Pattern = 'check:|not offered|failed|expelled|crime:|expect:|monitor:|save: .*FAILED|drive: (FAIL|stuck|crosshair miss)|was fighting|script error')
+. (Join-Path $PSScriptRoot '..\build\env.ps1')
+$root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+if (-not $Native -and -not $Emu) { $Emu = Get-MwEnv 'MW3DS_EMU_DIR' 'the Azahar folder' }
+if ($DisabledEspIds.Count -and -not $Native) { throw '-DisabledEspIds is available only for native tests' }
+$inputs = Get-Content -LiteralPath (Join-Path $root "tools\test\cases\$Test.txt") -ErrorAction Stop
+# A case that needs its own start cell (character creation on the prison ship) says so on its first line,
+# "# start: <cell>"; the game skips lines that are not steps
+if ($inputs.Count -gt 0 -and $inputs[0] -match '^#\s*start:\s*(.+?)\s*$') { $Start = $Matches[1] }
+if ($Native) {
+    # The game built for the PC (tools\test\native\build.py): same case file, same log lines, no emulator
+    $sd = if ($Sd) { $Sd } else { Join-Path $root 'build\native\sd' }   # -Sd: its own SD folder, so runs can go in parallel
+    $sdApp = Join-Path $sd '3ds\mw3ds'
+    # A clean SD folder every run: saves and settings the case before left behind change what the next one starts in
+    if (Test-Path $sdApp) { Remove-Item $sdApp -Recurse -Force -ErrorAction SilentlyContinue }
+    New-Item -ItemType Directory -Force $sdApp | Out-Null
+    # -Saves <folder>: the uber tests' checkpoints (SAVE:name / LOAD:name) kept across runs, so a long case resumes
+    if ($Saves) {
+        New-Item -ItemType Directory -Force $Saves | Out-Null
+        Copy-Item (Join-Path $Saves 'test_*') $sdApp -ErrorAction SilentlyContinue
+    }
+    Set-Content (Join-Path $sdApp 'autoinput.txt') $inputs -Encoding ascii
+    Set-Content (Join-Path $sdApp 'start.txt') $Start -Encoding ascii
+    if ($DisabledEspIds.Count) {
+        Set-Content (Join-Path $sdApp 'disabled-esps-default.txt') $DisabledEspIds -Encoding ascii
+    }
+    $env:NATIVE_SD = $sd
+    $env:MW3DS_DATA = if ([IO.Path]::IsPathRooted($Data)) { [IO.Path]::GetFullPath($Data) } else { Join-Path $root $Data }
+    # The software GPU (tools\test\native\native_gpu.cpp) draws all frames with -Draw; SHOT alone draws capture frames.
+    $env:NATIVE_DRAW = if ($Draw) { 'all' } elseif ($inputs -match '(^|[\s+])SHOT($|[\s+])') { '1' } else { '0' }
+    # The native DSP advances channels only while capturing audio. Keep voice-lifetime cases self-contained.
+    $testAudio = ($inputs -match 'EXPECT:refvoice:') -and -not $env:NATIVE_AUDIO
+    if ($testAudio) { $env:NATIVE_AUDIO = Join-Path $sdApp 'test-audio.wav' }
+    $p = Start-Process -FilePath $(if ($Exe) { $Exe } else { Join-Path $root 'build\native\mw3ds-native.exe' }) -WorkingDirectory $root -PassThru -WindowStyle Hidden
+    if (-not $p.WaitForExit($Wait * 1000)) { $p.Kill() }
+    if ($testAudio) { Remove-Item Env:NATIVE_AUDIO }
+    if ($Saves) { Copy-Item (Join-Path $sdApp 'test_*') $Saves -ErrorAction SilentlyContinue }
+    $log = Join-Path $sdApp 'log.txt'
+    $shotDir = $sdApp
+} else {
+    & (Join-Path $PSScriptRoot 'run-emu.ps1') -Start $Start -Data $Data -Inputs $inputs -Wait $Wait -App $App -Emu $Emu -Fast:$Fast | Out-Null
+    $log = Join-Path $Emu 'user\sdmc\3ds\mw3ds\log.txt'
+    $shotDir = Join-Path $Emu 'user\sdmc\3ds\mw3ds'
+}
+"== $Test"
+Select-String -Path $log -Pattern $Pattern | ForEach-Object { $_.Line }
+$inputEnded = Select-String -Path $log -Pattern 'autoinput: end' -Quiet
+$frameCompleted = $Native -or (Select-String -Path $log -Pattern 'autoshot: saved' -Quiet)
+if (-not $inputEnded) { "(did not reach the end)" }
+elseif (-not $frameCompleted) { "(end reached but final frame and save did not finish)" }
+# Memory faults the emulator saw (reads / writes of unmapped memory: a crash on hardware), by code address
+$faults = $null
+if (-not $Native) {
+    $emuLog = Join-Path $Emu 'user\log\azahar_log.txt'
+    $faults = Select-String -Path $emuLog -Pattern 'Unmapped\s*\w+ @ \S+ at PC (0x[0-9A-Fa-f]+)|Unreachable code' -ErrorAction SilentlyContinue
+}
+if ($faults) {
+    $pcs = $faults | ForEach-Object { if ($_.Matches[0].Groups[1].Success) { $_.Matches[0].Groups[1].Value } else { 'gpu-unreachable' } } | Group-Object | Sort-Object Count -Descending
+    "emulator faults: " + (($pcs | Select-Object -First 5 | ForEach-Object { "$($_.Name) x$($_.Count)" }) -join ', ') + "  (tools\build\addr2line.ps1 <pc>)"
+}
+
+# Verdict: story (expectations, driver failures, monitors, faults, reaching the end) and, apart, navigation
+# (the driver warped past a spot it couldn't walk: the story still ran, the route needs a look)
+$pass = @(Select-String -Path $log -Pattern 'expect: PASS').Count
+$fail = @(Select-String -Path $log -Pattern 'expect: FAIL').Count
+$drive = @(Select-String -Path $log -Pattern 'drive: FAIL').Count
+$warps = @(Select-String -Path $log -Pattern 'drive: stuck at .*warped').Count
+$misses = @(Select-String -Path $log -Pattern 'drive: crosshair miss').Count
+$mon = @(Select-String -Path $log -Pattern 'monitor: ').Count
+$loadErrors = @(Select-String -Path $log -Pattern 'zfile: .*inflate failed|world: failed to load|cell: texture failed:').Count
+$saveErrors = @(Select-String -Path $log -Pattern 'save: .* FAILED|save: serialization failed').Count
+$bad = $fail + $drive + $mon + $loadErrors + $saveErrors + $(if ($faults) { 1 } else { 0 }) + $(if ($inputEnded -and $frameCompleted) { 0 } else { 1 })
+"RESULT: " + $(if ($bad -eq 0) { 'PASS' } else { 'FAIL' }) + " ($pass expectations met, $fail failed, $drive driver failures, $mon monitor warnings, $loadErrors load errors, $saveErrors save errors" + $(if ($faults) { ', emulator faults' } else { '' }) + $(if ($inputEnded -and $frameCompleted) { '' } else { ', did not finish' }) + ")" + $(if ($warps) { "; $warps navigation warps" } else { '' }) + $(if ($misses) { "; $misses crosshair misses (activated directly)" } else { '' })
+# SHOT steps as PNG (400 x 480: the top screen above the bottom one)
+if ($Shots) {
+    python (Join-Path $PSScriptRoot 'shots.py') $shotDir $(if ([IO.Path]::IsPathRooted($Shots)) { $Shots } else { Join-Path $root $Shots })
+}
+if ($bad -ne 0) { exit 1 }
+exit 0
