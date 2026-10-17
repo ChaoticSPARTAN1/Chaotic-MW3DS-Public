@@ -9,8 +9,22 @@ inline PlayerInput playerInputFor(u32 held, u32 down, const circlePosition& cp, 
 	PlayerInput in = {};
 	in.moveX = fabsf(cp.dx) > 15 ? fmaxf(-1.0f, fminf(1.0f, cp.dx / 150.0f)) : 0.0f;
 	in.moveY = fabsf(cp.dy) > 15 ? fmaxf(-1.0f, fminf(1.0f, cp.dy / 150.0f)) : 0.0f;
-	in.lookX = fabsf(cs.dx) > 20 ? cs.dx / 150.0f : 0.0f;
-	in.lookY = fabsf(cs.dy) > 20 ? cs.dy / 150.0f : 0.0f;
+	// A dead zone on each axis makes circles catch four times per revolution:
+	// the small axis snaps between zero and 21/150 at every threshold crossing.
+	// Remove the dead zone radially, preserving direction and smoothly starting
+	// at zero. No temporal filter: releasing the stick stops the camera this frame.
+	const float lookRadius = sqrtf(float(cs.dx) * cs.dx + float(cs.dy) * cs.dy);
+	if (lookRadius > 20.0f)
+	{
+		// Keep the original sensitivity from radius 40 outward. Only the narrow
+		// inner band ramps from rest; subtracting 20 across the entire range made
+		// the pressure-sensitive C-stick require more force for fast turns.
+		const float strength = fminf(1.0f, lookRadius / 150.0f)
+			* fminf(1.0f, (lookRadius - 20.0f) / 20.0f);
+		const float lookScale = strength / lookRadius;
+		in.lookX = cs.dx * lookScale;
+		in.lookY = cs.dy * lookScale;
+	}
 	in.quick = -1;
 	if (held & KEY_ZL)
 	{

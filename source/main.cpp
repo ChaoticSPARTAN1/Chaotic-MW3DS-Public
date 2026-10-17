@@ -908,6 +908,9 @@ int main()
 	Session* session = new Session();
 	std::vector<ScriptedInput> autoinput = loadAutoinput();
 	session->autotest = !autoinput.empty();
+	// Disk profiling is opt-in: logf flushes every line to SD and three routine
+	// lines each second caused visible stalls even while standing in an interior.
+	const bool profileFrames = session->autotest || stat("sdmc:/3ds/mw3ds/profile-frames", &st) == 0;
 	u64 loadStart = osGetTime();
 	// sdmc:/3ds/mw3ds/start.txt: name of the cell to start in (e.g. "Seyda Neen"), skipping chargen,
 	// or "save:<path>" to continue from that save (test runs skip the title screen)
@@ -2065,6 +2068,7 @@ int main()
 			if (poseIndex >= autocam.size() && inputIndex >= autoinput.size())
 				session->adaptView(fmaxf(updateMs + C3D_GetProcessingTime(), C3D_GetDrawingTime()));
 		}
+		uiCheckTheme();                       // bounded incremental checks, no whole-texture spike
 
 		frames++;
 		float statSecs = (float)(now - statTick) / SYSCLOCK_ARM11;
@@ -2076,26 +2080,27 @@ int main()
 			remoteAssistTiming(session->fps, session->workCost, session->cpuMs, session->gpuMs,
 				linearSpaceFree() / 1024, mallinfo().uordblks / 1024);
 			extern float g_profActorsMs, g_profWorldMs;
-			float talk[3] = {};
 			extern int g_drawnBatches, g_culledBatches;
-			(void)talk;
-			logf("profile per frame: update %.2fms (world %.2f player %.2f stream %.2f ai %.2f scripts %.2f other %.2f) "
-				"actors drawn %.2fms, batches %d drawn %d culled, 3D %s",
-				g_profWorldMs / frames, g_profParts[PROF_WORLD] / frames, g_profParts[PROF_PLAYER] / frames,
-				g_profParts[PROF_STREAM] / frames, g_profParts[PROF_AI] / frames, g_profParts[PROF_SCRIPTS] / frames,
-				g_profParts[PROF_OTHER] / frames, g_profActorsMs / frames, g_drawnBatches, g_culledBatches,
-				stereoOn ? "on" : "off");
-			logf("view distance %d%%, frame work %.2fms", (int)(session->viewScale * 100.0f), session->workCost);
+			if (profileFrames)
+			{
+				logf("profile per frame: update %.2fms (world %.2f player %.2f stream %.2f ai %.2f scripts %.2f other %.2f) "
+					"actors drawn %.2fms, batches %d drawn %d culled, 3D %s",
+					g_profWorldMs / frames, g_profParts[PROF_WORLD] / frames, g_profParts[PROF_PLAYER] / frames,
+					g_profParts[PROF_STREAM] / frames, g_profParts[PROF_AI] / frames, g_profParts[PROF_SCRIPTS] / frames,
+					g_profParts[PROF_OTHER] / frames, g_profActorsMs / frames, g_drawnBatches, g_culledBatches,
+					stereoOn ? "on" : "off");
+				logf("view distance %d%%, frame work %.2fms", (int)(session->viewScale * 100.0f), session->workCost);
+			}
 			g_profActorsMs = g_profWorldMs = 0.0f;
 			for (auto& p : g_profParts)
 				p = 0.0f;
 			extern int g_skippedDraws;
-			logf("fps %.1f cpu %.2fms gpu %.2fms linearFree %luKB heapUsed %dKB gpu commands peak %d%%%s",
-				session->fps, session->cpuMs, session->gpuMs, linearSpaceFree() / 1024, mallinfo().uordblks / 1024,
-				(int)(cmdPeak * 100.0f), g_skippedDraws ? " (buffer full: draws skipped)" : "");
+			if (profileFrames)
+				logf("fps %.1f cpu %.2fms gpu %.2fms linearFree %luKB heapUsed %dKB gpu commands peak %d%%%s",
+					session->fps, session->cpuMs, session->gpuMs, linearSpaceFree() / 1024, mallinfo().uordblks / 1024,
+					(int)(cmdPeak * 100.0f), g_skippedDraws ? " (buffer full: draws skipped)" : "");
 			cmdPeak = 0.0f;
 			g_skippedDraws = 0;
-			uiCheckTheme();                   // the UI's textures still as loaded (a monitor)
 			frames = 0;
 			statTick = now;
 		}

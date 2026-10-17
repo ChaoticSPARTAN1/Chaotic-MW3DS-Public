@@ -8,6 +8,7 @@
 #include "linear.h"
 #include "log.h"
 #include "loading_font.h"
+#include "incremental_checksum.h"
 
 // 2D draws since the counter was last read (main.cpp compares the two eyes' HUD passes)
 int g_uiDraws = 0;
@@ -115,6 +116,8 @@ static bool loadTex(const std::string& path, C3D_Tex* tex, GPU_TEXTURE_FILTER_PA
 }
 
 static u32 s_fontSum = 0, s_atlasSum = 0;      // uiCheckTheme: the font's and frames' texels as loaded
+static IncrementalChecksum s_fontCheck, s_atlasCheck;
+static u32 texelSum(const C3D_Tex& t);
 struct ArtTex { C3D_Tex tex; bool ok; };
 static std::unordered_map<std::string, ArtTex*> s_art;
 
@@ -205,6 +208,8 @@ void uiFreeTheme()
 	s_iconPages.clear();
 	s_fontOn = s_atlasOn = false;
 	s_fontSum = s_atlasSum = 0;
+	s_fontCheck.reset();
+	s_atlasCheck.reset();
 	s_wrapCache.clear();
 }
 
@@ -229,6 +234,9 @@ void uiLoadTheme(const char* dataDir, const UiThemeDef& def)
 	}
 	if (!def.atlasFile.empty())
 		s_atlasOn = loadTex(dir + def.atlasFile, &s_atlasTex, GPU_NEAREST);
+	// Establish baselines during loading, before the world starts rendering.
+	if (s_fontOn) s_fontSum = texelSum(s_fontTex);
+	if (s_atlasOn) s_atlasSum = texelSum(s_atlasTex);
 	s_iconPages.resize(def.iconPages.size());
 	// Morrowind.ini colours
 	col::text = themeColor("normal", col::text);
@@ -263,21 +271,21 @@ bool uiThemeIntact()
 
 void uiCheckTheme()
 {
+	// At most 16 KiB per frame across both textures. The old whole-texture
+	// scans landed in the same frame as the once-a-second SD log flushes.
+	const size_t budget = 2048;
+	u32 h;
 	if (s_fontOn)
 	{
-		u32 h = texelSum(s_fontTex);
-		if (!s_fontSum)
-			s_fontSum = h;
-		else if (h != s_fontSum)
+		if (s_fontCheck.step((const u32*)s_fontTex.data,
+			C3D_TexCalcTotalSize(s_fontTex.size, s_fontTex.maxLevel) / 4, budget, &h) && h != s_fontSum)
 			monitorOnce("uifont", "the UI font's texture changed in memory (at %p, %lu KB free in linear memory)",
 				s_fontTex.data, linearSpaceFree() / 1024);
 	}
 	if (s_atlasOn)
 	{
-		u32 h = texelSum(s_atlasTex);
-		if (!s_atlasSum)
-			s_atlasSum = h;
-		else if (h != s_atlasSum)
+		if (s_atlasCheck.step((const u32*)s_atlasTex.data,
+			C3D_TexCalcTotalSize(s_atlasTex.size, s_atlasTex.maxLevel) / 4, budget, &h) && h != s_atlasSum)
 			monitorOnce("uiatlas", "the UI frames' texture changed in memory (at %p, %lu KB free in linear memory)",
 				s_atlasTex.data, linearSpaceFree() / 1024);
 	}
