@@ -9,12 +9,15 @@
 .fvec tint                      ; colour scale: day and night outdoors (1 indoors)
 .fvec lightPos                  ; the light the player carries: eye-space xyz, w = 1 / radius squared
 .fvec lightColor                ; its colour (0 = none)
+.fvec gammaExp
+.bool gammaOn
 
 ; Constants
 .constf consts(0.0, 1.0, 0.00392156862, 0.5)
 .alias  ones      consts.yyyy
 .alias  inv255    consts.zzzz
 .alias  half      consts.wwww
+.constf gammaConsts(0.001, 0.0, 0.0, 0.0)
 
 ; Outputs
 .out outpos position
@@ -70,6 +73,16 @@
 	max r6, consts.xxxx, r6
 	mul r7, lightColor, r6
 	add r4.xyz, r4, r7
+	ifu gammaOn
+		max r8.xyz, gammaConsts.xxxx, r4
+		lg2 r9.x, r8.x
+		lg2 r9.y, r8.y
+		lg2 r9.z, r8.z
+		mul r9.xyz, gammaExp.xxxx, r9
+		ex2 r4.x, r9.x
+		ex2 r4.y, r9.y
+		ex2 r4.z, r9.z
+	.end
 	mov outclr, r4
 
 	end

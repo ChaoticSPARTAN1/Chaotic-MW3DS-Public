@@ -617,6 +617,21 @@ bool World::saveGame(const char* path) const
 	cJSON_AddStringToObject(st, "name", stats.name.c_str());
 	cJSON_AddStringToObject(st, "race", stats.race.c_str());
 	cJSON_AddStringToObject(st, "class", stats.cls.c_str());
+	if (stats.cls == kCustomClassId && validCustomClass(stats.customClass))
+	{
+		const ClassDef& c = stats.customClass;
+		cJSON* made = cJSON_AddObjectToObject(st, "custom_class");
+		cJSON_AddStringToObject(made, "name", c.name.c_str());
+		cJSON_AddStringToObject(made, "description", c.desc.c_str());
+		cJSON_AddNumberToObject(made, "specialization", c.specialization);
+		cJSON* attrs = cJSON_AddArrayToObject(made, "attributes");
+		for (int v : c.attributes) cJSON_AddItemToArray(attrs, cJSON_CreateNumber(v));
+		cJSON* major = cJSON_AddArrayToObject(made, "major");
+		cJSON* minor = cJSON_AddArrayToObject(made, "minor");
+		for (int v : c.major) cJSON_AddItemToArray(major, cJSON_CreateNumber(v));
+		for (int v : c.minor) cJSON_AddItemToArray(minor, cJSON_CreateNumber(v));
+	}
+
 	cJSON_AddStringToObject(st, "birthsign", stats.birthsign.c_str());
 	cJSON_AddNumberToObject(st, "female", stats.female);
 	float bars[6] = { stats.health, stats.healthMax, stats.magicka, stats.magickaMax, stats.fatigue, stats.fatigueMax };
@@ -1130,6 +1145,29 @@ bool World::applySave(const char* path, bool keepPosition)
 	stats.name = str(st, "name");
 	stats.race = str(st, "race");
 	stats.cls = str(st, "class");
+	stats.customClass = ClassDef{};
+	if (stats.cls == kCustomClassId)
+	{
+		const cJSON* made = cJSON_GetObjectItem(st, "custom_class");
+		ClassDef c = {}; c.id = kCustomClassId; c.playable = true;
+		c.name = str(made, "name"); c.desc = str(made, "description");
+		c.specialization = (int)num(made, "specialization", -1);
+		auto readClassArray = [](const cJSON* a, int* values, int count) {
+			if (!cJSON_IsArray(a) || cJSON_GetArraySize(a) != count) return false;
+			for (int i = 0; i < count; ++i) {
+				const cJSON* item = cJSON_GetArrayItem(a, i);
+				if (!cJSON_IsNumber(item)) return false;
+				values[i] = item->valueint;
+			}
+			return true;
+		};
+		if (readClassArray(cJSON_GetObjectItem(made, "attributes"), c.attributes, 2)
+			&& readClassArray(cJSON_GetObjectItem(made, "major"), c.major, 5)
+			&& readClassArray(cJSON_GetObjectItem(made, "minor"), c.minor, 5) && validCustomClass(c))
+			stats.customClass = c;
+		else { cJSON_Delete(root); logf("save: invalid custom class, refused"); return false; }
+	}
+
 	stats.birthsign = str(st, "birthsign");
 	stats.female = num(st, "female") != 0;
 	stats.level = (int)num(st, "level", 1);

@@ -1,0 +1,32 @@
+# start: Balmora
+2 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:previewisolated
+.1 0 0 0 0 SCREEN:options
+.1 0 0 0 0 X
+.1 0 0 0 0 EXPECT:screen:displaylook
+.1 0 0 0 0 EXPECT:previewlook:100
+.1 0 0 0 0 EXPECT:previewgamma:100
+.1 0 0 0 0 EXPECT:previewinvert:0
+.1 0 0 0 0 EXPECT:previewsubtitles:1
+.1 0 0 0 0 EXPECT:previewdynamic:1
+.1 0 0 0 0 TAP:304:53
+.1 0 0 0 0 TAP:304:91
+.1 0 0 0 0 TAP:160:124
+.1 0 0 0 0 TAP:160:152
+.1 0 0 0 0 TAP:160:180
+.1 0 0 0 0 EXPECT:previewlook:300
+.1 0 0 0 0 EXPECT:previewgamma:180
+.1 0 0 0 0 EXPECT:previewinvert:1
+.1 0 0 0 0 EXPECT:previewsubtitles:0
+.1 0 0 0 0 EXPECT:previewdynamic:0
+.1 0 0 0 0 TAP:160:222
+.1 0 0 0 0 EXPECT:screen:options
+.1 0 0 0 0 SCREEN:none
+.2 0 0 0 0 SAVE:integration-options
+.1 0 0 0 0 LOAD:integration-options
+1 0 0 0
+.1 0 0 0 0 EXPECT:previewlook:300
+.1 0 0 0 0 EXPECT:previewgamma:180
+.1 0 0 0 0 EXPECT:previewinvert:1
+.1 0 0 0 0 EXPECT:previewsubtitles:0
+.1 0 0 0 0 EXPECT:previewdynamic:0

@@ -78,6 +78,14 @@ inline PlayerInput playerInputFor(u32 held, u32 down, const circlePosition& cp, 
 	return in;
 }
 
+inline PlayerInput lookPreferences(PlayerInput in, int speedPercent, bool invertY)
+{
+	const float scale = fmaxf(0.25f, fminf(3.0f, speedPercent / 100.0f));
+	in.lookX *= scale;
+	in.lookY *= invertY ? -scale : scale;
+	return in;
+}
+
 // Case files use logical classic controls and a separate jump column.
 // Keep held run, sneak, quick keys and D-pad look on the same path as HID.
 inline PlayerInput scriptedPlayerInput(float moveX, float moveY, float lookX, bool jump, u32 keys, bool first)

@@ -1,10 +1,11 @@
 # start: Balmora
 # Enter the add-on home and retain stored gear across save/load.
+# Stand on the floor in front of the chest, outside the neighboring drawers.
 3 0 0 0 0 MSG
 0.3 0 0 0 0 GOD:2
 0.3 0 0 0 0 GOTO:Balmora,_Storage_Home
 0.3 0 0 0 0 EXPECT:cell:Balmora,_Storage_Home
-0.3 0 0 0 0 TPIN:373:160:-110:3.14
+0.3 0 0 0 0 TPIN:270:65:-123:1.57
 0.3 0 0 0 0 GIVE:daedric%dagger
 90 0 0 0 0 PUT:a1x_dwrv_chest00:daedric%dagger
 0.3 0 0 0 0 EXPECT:refitem:a1x_dwrv_chest00,daedric%dagger:eq:1
@@ -13,3 +14,11 @@
 0.3 0 0 0 0 EXPECT:refitem:a1x_dwrv_chest00,daedric%dagger:eq:1
 90 0 0 0 0 LOOT:a1x_dwrv_chest00:daedric%dagger
 0.3 0 0 0 0 EXPECT:item:daedric%dagger:eq:1
+
+# The desk itself must remain usable after refining its hollow underside.
+.3 0 0 0 0 B
+90 0 0 0 0 PUT:a1x_de_p_desk_01:daedric%dagger
+.3 0 0 0 0 EXPECT:refitem:a1x_de_p_desk_01,daedric%dagger:eq:1
+.3 0 0 0 0 B
+90 0 0 0 0 LOOT:a1x_de_p_desk_01:daedric%dagger
+.3 0 0 0 0 EXPECT:item:daedric%dagger:eq:1

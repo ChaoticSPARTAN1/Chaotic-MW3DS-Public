@@ -1,0 +1,15 @@
+# start: Balmora, Guild of Mages
+# Owner repro: after leaving Mages Guild, a building near Storage Home appears around the player.
+.3 0 0 0 0 MSG+GOD:2
+60 0 0 0 0 DOORTO:Balmora
+.1 0 0 0 0 EXPECT:cell:Balmora+EXPECT:previewneighbourhood+SHOT
+8 0 0 1 0
+.1 0 0 0 0 EXPECT:previewneighbourhood+EXPECT:missingtex:eq:0
+2 0 1 0 0
+2 0 -1 0 0
+1 0 0 0
+.1 0 0 0 0 EXPECT:previewgrounded+EXPECT:uiintact:eq:1+SHOT
+.1 0 0 0 0 SAVE:mages-street
+.1 0 0 0 0 LOAD:mages-street
+2 0 0 0
+.1 0 0 0 0 EXPECT:previewneighbourhood+EXPECT:missingtex:eq:0+EXPECT:previewgrounded

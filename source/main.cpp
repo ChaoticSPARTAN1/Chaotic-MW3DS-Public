@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "audio.h"
+#include "distant.h"
 #include "linear.h"
 #include "lua_runtime.h"
 #include "lua_scripts.h"
@@ -87,7 +88,7 @@ static const char* kRomfsDataDir = "romfs:/data";
 // Restrict the filename to a single directory name before reading it from the SD card.
 static std::string selectedPackDataDir()
 {
-	FILE* file = fopen("sdmc:/3ds/mw3ds/active-pack.txt", "rb");
+	FILE* file = fopen("sdmc:/3ds/chaotic-mw3ds-integration/active-pack.txt", "rb");
 	if (!file) return "";
 	char name[65] = {};
 	bool read = fgets(name, sizeof(name), file) != nullptr;
@@ -99,7 +100,7 @@ static std::string selectedPackDataDir()
 	for (size_t i = 0; i < length; i++)
 		if (!isalnum((unsigned char)name[i]) && name[i] != '-' && name[i] != '_')
 			return "";
-	std::string packRoot = std::string("sdmc:/3ds/mw3ds/packs/") + name;
+	std::string packRoot = std::string("sdmc:/3ds/chaotic-mw3ds-integration/packs/") + name;
 	std::string path = packRoot + "/data";
 	struct stat st;
 	if (stat((packRoot + "/INCOMPLETE.txt").c_str(), &st) == 0
@@ -121,10 +122,10 @@ static std::string selectedPackDataDir()
 	GX_TRANSFER_SCALING(GX_TRANSFER_SCALE_NO))
 
 // ---- Test harness
-// sdmc:/3ds/mw3ds/autocam.txt: "x y z yawDeg pitchDeg" or "spawn" per line -> shot_NN.bmp each, then "autocam done".
-// sdmc:/3ds/mw3ds/autoinput.txt: "seconds moveX moveY lookX [jump] [KEYS]" per line, KEYS like A, B+DOWN,
+// sdmc:/3ds/chaotic-mw3ds-integration/autocam.txt: "x y z yawDeg pitchDeg" or "spawn" per line -> shot_NN.bmp each, then "autocam done".
+// sdmc:/3ds/chaotic-mw3ds-integration/autoinput.txt: "seconds moveX moveY lookX [jump] [KEYS]" per line, KEYS like A, B+DOWN,
 //   TAP:x:y (touch) - replayed as input; logs the player every 0.25 s and ends with shot.bmp.
-// sdmc:/3ds/mw3ds/autoshot: shot.bmp after 3 s.
+// sdmc:/3ds/chaotic-mw3ds-integration/autoshot: shot.bmp after 3 s.
 
 struct ScriptedInput
 {
@@ -192,7 +193,7 @@ struct ScriptedInput
 	bool legit = false;               // LEGIT: from here only a player's own actions (TestDriver::playerToken)
 	std::vector<std::string> actions; // GOD / WALKTO / KILL / ACTIVATE / PICKUP / EQUIP / EXPECT (testdrive.h)
 	std::string startScript;          // STARTSCRIPT:name: a global script an earlier chapter would have started
-	std::string saveAs, loadFrom;     // SAVE:name / LOAD:name: sdmc:/3ds/mw3ds/test_<name>.sav (the sweeps
+	std::string saveAs, loadFrom;     // SAVE:name / LOAD:name: sdmc:/3ds/chaotic-mw3ds-integration/test_<name>.sav (the sweeps
 	                                  // start every quest from the same state)
 };
 
@@ -462,7 +463,7 @@ static u32 parseKeys(const char* s, int* tapX, int* tapY, ScriptedInput* step)
 static std::vector<ScriptedInput> loadAutoinput()
 {
 	std::vector<ScriptedInput> steps;
-	FILE* f = fopen("sdmc:/3ds/mw3ds/autoinput.txt", "r");
+	FILE* f = fopen("sdmc:/3ds/chaotic-mw3ds-integration/autoinput.txt", "r");
 	if (!f)
 		return steps;
 	char line[1024];
@@ -494,7 +495,7 @@ static std::vector<CamPose> loadAutocam(const RenderCamera& spawn)
 {
 	std::vector<CamPose> poses;
 	std::string cell;
-	FILE* f = fopen("sdmc:/3ds/mw3ds/autocam.txt", "r");
+	FILE* f = fopen("sdmc:/3ds/chaotic-mw3ds-integration/autocam.txt", "r");
 	if (!f)
 		return poses;
 	char line[128];
@@ -535,7 +536,7 @@ static PlayerInput readInput(u32 held, u32 down)
 {
 	circlePosition cp, cs;
 	hidCircleRead(&cp); hidCstickRead(&cs);
-	return playerInputFor(held, down, cp, cs, g_controlLayout == CONTROLS_XBOX);
+	return lookPreferences(playerInputFor(held, down, cp, cs, g_controlLayout == CONTROLS_XBOX), g_lookSpeed, g_invertY);
 }
 
 static u32 remapFaceButtons(u32 keys) { return mapFaceButtons(keys, g_faceButtonsSwapped); }
@@ -683,8 +684,8 @@ static std::string titleScreen(Session& session, C3D_RenderTarget* top, C3D_Rend
 	int lastX = 0, lastY = 0, pressX = 0, pressY = 0;
 	// Test hook (run-emu.ps1 without -Cams/-Inputs): screenshot the title screen, then load the first save
 	struct stat st;
-	bool shotTest = stat("sdmc:/3ds/mw3ds/autoshot", &st) == 0;
-	bool shotPages = stat("sdmc:/3ds/mw3ds/titlepages", &st) == 0;
+	bool shotTest = stat("sdmc:/3ds/chaotic-mw3ds-integration/autoshot", &st) == 0;
+	bool shotPages = stat("sdmc:/3ds/chaotic-mw3ds-integration/titlepages", &st) == 0;
 	const std::string selectedTitle = audioSelectedFile("music_special_morrowind_title.snd", true);
 	std::string titleMusic = std::string(dataDir) + "/music/" + selectedTitle;
 	bool haveTitleMusic = !selectedTitle.empty() && stat(titleMusic.c_str(), &st) == 0;
@@ -731,15 +732,15 @@ static std::string titleScreen(Session& session, C3D_RenderTarget* top, C3D_Rend
 		{
 			C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
 			linearRetire();
-			logf("title shot: %s", screenshotSave("sdmc:/3ds/mw3ds/shot_title.bmp") ? "saved" : "FAILED");
+			logf("title shot: %s", screenshotSave("sdmc:/3ds/chaotic-mw3ds-integration/shot_title.bmp") ? "saved" : "FAILED");
 			C3D_FrameEnd(0);
 			if (!shotPages) { session.titleMode = false; return saves.empty() ? "" : saves[0].path; }
 			session.openScreen(SCR_OPTIONS);
 		}
 		if (shotPages && (frame == 90 || frame == 120))
 		{
-			const char* path = frame == 90 ? "sdmc:/3ds/mw3ds/shot_title_options.bmp"
-				: "sdmc:/3ds/mw3ds/shot_title_controls.bmp";
+			const char* path = frame == 90 ? "sdmc:/3ds/chaotic-mw3ds-integration/shot_title_options.bmp"
+				: "sdmc:/3ds/chaotic-mw3ds-integration/shot_title_controls.bmp";
 			C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
 			linearRetire();
 			logf("title page shot: %s %s", path, screenshotSave(path) ? "saved" : "FAILED");
@@ -853,6 +854,13 @@ static std::string titleScreen(Session& session, C3D_RenderTarget* top, C3D_Rend
 	return "quit";
 }
 
+static bool s_exitRomfs = false;
+extern "C" void userAppExit(void)
+{
+	watchdogStop();
+	if (s_exitRomfs) romfsExit();
+}
+
 int main()
 {
 	bool isNew3ds = false;
@@ -875,6 +883,7 @@ int main()
 	logf("MW3DS start, %s, heap %lu KB, linear %lu KB", isNew3ds ? "New 3DS" : "Old 3DS",
 		__ctru_heap_size / 1024, __ctru_linear_heap_size / 1024);
 	bool romfs = R_SUCCEEDED(romfsInit());
+	s_exitRomfs = romfs;
 	struct stat st;
 	logf("memory: %s, heap %lu KB, linear %lu KB (%lu KB free)", isNew3ds ? "New 3DS" : "Old 3DS",
 		__ctru_heap_size / 1024, __ctru_linear_heap_size / 1024, linearSpaceFree() / 1024);
@@ -893,7 +902,7 @@ int main()
 	std::string packDir = selectedPackDataDir();
 	if (!packDir.empty())
 	{
-		const size_t nameStart = std::string("sdmc:/3ds/mw3ds/packs/").size();
+		const size_t nameStart = std::string("sdmc:/3ds/chaotic-mw3ds-integration/packs/").size();
 		savesSetPack(packDir.substr(nameStart, packDir.size() - nameStart - strlen("/data")));
 	}
 	else savesSetPack("");
@@ -910,12 +919,12 @@ int main()
 	session->autotest = !autoinput.empty();
 	// Disk profiling is opt-in: logf flushes every line to SD and three routine
 	// lines each second caused visible stalls even while standing in an interior.
-	const bool profileFrames = session->autotest || stat("sdmc:/3ds/mw3ds/profile-frames", &st) == 0;
+	const bool profileFrames = session->autotest || stat("sdmc:/3ds/chaotic-mw3ds-integration/profile-frames", &st) == 0;
 	u64 loadStart = osGetTime();
-	// sdmc:/3ds/mw3ds/start.txt: name of the cell to start in (e.g. "Seyda Neen"), skipping chargen,
+	// sdmc:/3ds/chaotic-mw3ds-integration/start.txt: name of the cell to start in (e.g. "Seyda Neen"), skipping chargen,
 	// or "save:<path>" to continue from that save (test runs skip the title screen)
 	std::string startCell, startSave;
-	if (FILE* sf = fopen("sdmc:/3ds/mw3ds/start.txt", "r"))
+	if (FILE* sf = fopen("sdmc:/3ds/chaotic-mw3ds-integration/start.txt", "r"))
 	{
 		char line[128] = {};
 		if (fgets(line, sizeof(line), sf))
@@ -934,7 +943,7 @@ int main()
 	// Normal play: title screen to pick a save (autosave, own saves, bundled starting points) or a new
 	// game. Scripted test runs and start.txt skip it and start fresh.
 	const char* kSavePath = autosavePath();
-	bool testRun = session->autotest || stat("sdmc:/3ds/mw3ds/autocam.txt", &st) == 0;
+	bool testRun = session->autotest || stat("sdmc:/3ds/chaotic-mw3ds-integration/autocam.txt", &st) == 0;
 	if (!testRun && startCell.empty() && startSave.empty())
 	{
 		session->loadSettings();
@@ -943,21 +952,21 @@ int main()
 		const bool presentationOK = gameLoadPresentation(session->w.game, dataDir, session->w.disabledEspIds);
 		audioSelectFiles(session->w.game.audioFiles);
 		uiLoadTheme(dataDir, session->w.game.ui);
-		if (stat("sdmc:/3ds/mw3ds/autoshot", &st) != 0)
+		if (stat("sdmc:/3ds/chaotic-mw3ds-integration/autoshot", &st) != 0)
 			startupMovies(*session, top, bottom, dataDir);
 		if (presentationOK) startSave = titleScreen(*session, top, bottom, dataDir);
 		uiArtFree();
 		uiFreeTheme();
 		if (startSave == "quit")
 		{
+			MARK("exit: title");
 			delete session;
 			audioExit();
 			uiExit();
 			rendererExit();
 			C2D_Fini();
 			C3D_Fini();
-			if (romfs)
-				romfsExit();
+			// userAppExit releases romfs after newlib closes files.
 			irrstExit();
 			logExit();
 			gfxExit();
@@ -995,7 +1004,7 @@ int main()
 	size_t poseIndex = 0, inputIndex = 0;
 	int poseFrames = 0;
 	float inputTime = 0.0f;
-	bool autoShot = autocam.empty() && autoinput.empty() && stat("sdmc:/3ds/mw3ds/autoshot", &st) == 0;
+	bool autoShot = autocam.empty() && autoinput.empty() && stat("sdmc:/3ds/chaotic-mw3ds-integration/autoshot", &st) == 0;
 	bool stepShot = false;
 	unsigned remoteShotId = 0;
 	bool remoteStreamRequested = false;
@@ -1124,12 +1133,12 @@ int main()
 			}
 			if (first && !s.saveAs.empty())
 			{
-				std::string p = "sdmc:/3ds/mw3ds/test_" + s.saveAs + ".sav";
+				std::string p = "sdmc:/3ds/chaotic-mw3ds-integration/test_" + s.saveAs + ".sav";
 				logf("test: saved %s: %s", p.c_str(), session->w.saveGame(p.c_str()) ? "ok" : "FAILED");
 			}
 			if (first && !s.loadFrom.empty())
 			{
-				session->reloadPath = "sdmc:/3ds/mw3ds/test_" + s.loadFrom + ".sav";
+				session->reloadPath = "sdmc:/3ds/chaotic-mw3ds-integration/test_" + s.loadFrom + ".sav";
 				session->wantReload = true;
 				logf("test: loading %s", session->reloadPath.c_str());
 			}
@@ -1858,8 +1867,8 @@ int main()
 		if (remoteShotId)
 		{
 			char path[160];
-			snprintf(path, sizeof(path), "sdmc:/3ds/mw3ds/bug-it/remote-shot-%u.bmp", remoteShotId);
-			mkdir("sdmc:/3ds/mw3ds/bug-it", 0777);
+			snprintf(path, sizeof(path), "sdmc:/3ds/chaotic-mw3ds-integration/bug-it/remote-shot-%u.bmp", remoteShotId);
+			mkdir("sdmc:/3ds/chaotic-mw3ds-integration/bug-it", 0777);
 			if (screenshotSaveAsyncStart(path)) remoteShotWriteId = remoteShotId;
 			else remoteAssistResult(remoteShotId, "screenshot capture busy or unavailable");
 			remoteShotId = 0;
@@ -1905,7 +1914,7 @@ int main()
 		if (autocamShot)
 		{
 			char path[64];
-			snprintf(path, sizeof(path), "sdmc:/3ds/mw3ds/shot_%02d.bmp", (int)poseIndex);
+			snprintf(path, sizeof(path), "sdmc:/3ds/chaotic-mw3ds-integration/shot_%02d.bmp", (int)poseIndex);
 			screenshotSave(path);
 			poseIndex++;
 			poseFrames = 0;
@@ -1915,13 +1924,13 @@ int main()
 		if ((autoShot && t >= 3.0f) || autoShotNow)
 		{
 			autoShot = false;
-			logf("autoshot: %s", screenshotSave("sdmc:/3ds/mw3ds/shot.bmp") ? "saved" : "FAILED");
+			logf("autoshot: %s", screenshotSave("sdmc:/3ds/chaotic-mw3ds-integration/shot.bmp") ? "saved" : "FAILED");
 		}
 		if (stepShot)
 		{
 			stepShot = false;
 			char path[64];
-			snprintf(path, sizeof(path), "sdmc:/3ds/mw3ds/shot_step_%02d.bmp", stepShots++);
+			snprintf(path, sizeof(path), "sdmc:/3ds/chaotic-mw3ds-integration/shot_step_%02d.bmp", stepShots++);
 			logf("stepshot: %s %s", path, screenshotSave(path) ? "saved" : "FAILED");
 		}
 		if (!driver.failShot.empty())
@@ -1956,6 +1965,7 @@ int main()
 		if (loaded)
 			session->w.drawScale = fogScale;
 
+		rendererSetGamma(session->gammaPercent / 100.0f);
 		const u8* fog = loaded ? session->w.here().fog : (const u8*)"\0\0\0\xff";
 		u32 clear = (fog[0] << 24) | (fog[1] << 16) | (fog[2] << 8) | 0xFF;
 		if (loaded)
@@ -1990,6 +2000,7 @@ int main()
 			if (outdoors)
 				clear = ((u32)(dayFog[0] * 255) << 24) | ((u32)(dayFog[1] * 255) << 16) | ((u32)(dayFog[2] * 255) << 8) | 0xFF;
 		}
+		clear = rendererGammaClear(clear);
 		float eyeCmd = 0.0f;
 		float aimDepth = stereoOn && loaded ? session->aimDepth() : 0.0f;
 		int hudDrawsLeft = 0;
@@ -2035,7 +2046,7 @@ int main()
 			if (loaded)
 				session->drawTop();
 			else
-				uiTextCentered(200, 110, 0.6f, col::header, "Load failed - see sdmc:/3ds/mw3ds/log.txt");
+				uiTextCentered(200, 110, 0.6f, col::header, "Load failed - see sdmc:/3ds/chaotic-mw3ds-integration/log.txt");
 			// The same HUD in both eyes: a pass that drew a different number of things is a one-eye element
 			if (loaded && stereoOn)
 			{
@@ -2107,18 +2118,19 @@ int main()
 	}
 
 	logf("exit");
+	MARK("exit: resources");
 	screenshotSaveAsyncFinish();
 	remoteAssistShutdown();
 	session->shutdown();
 	luaScriptsStop();
 	delete session;
+	distantFree();
 	audioExit();
 	uiExit();
 	rendererExit();
 	C2D_Fini();
 	C3D_Fini();
-	if (romfs)
-		romfsExit();
+	// romfs is released by userAppExit after newlib closes any remaining files.
 	irrstExit();
 	logExit();
 	gfxExit();

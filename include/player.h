@@ -68,4 +68,7 @@ inline float playerEyeZ(const Player& p) { return p.feet[2] + PLAYER_EYE_HEIGHT 
 
 // Places the player so the eye is at `eye`, then drops the feet onto the floor below.
 void playerSpawn(Player& p, Scene& scene, const float eye[3], float yaw, float pitch);
+// Recovery only: find a walkable floor with full body clearance near the desired feet.
+// Does not change the player and returns false when loaded collision cannot prove safety.
+bool playerRecoveryGround(Scene& scene, const float wanted[3], float above, float below, float out[3]);
 void playerUpdate(Player& p, Scene& scene, const PlayerInput& in, float dt);

@@ -1,0 +1,16 @@
+# start: Balmora
+# Ground support under the current expanded-memory profile, with an extra 8 MB reserved.
+# Older one-cell cases assume a memory split that this build no longer uses.
+.3 0 0 0 0 MSG+GOD:2
+.3 0 0 0 0 FLOAT:60
+.3 0 0 0 0 MEMHOLD:8192
+.3 0 0 0 0 TP:43036:-81432:650:0
+5 0 0 0 0 MSG
+.3 0 0 0 0 EXPECT:groundheight:gt:500
+.3 0 0 0 0 TP:41396:-81870:1850:0
+5 0 0 0 0 MSG
+.3 0 0 0 0 EXPECT:groundheight:gt:1700
+.3 0 0 0 0 TP:40901:-85884:2020:0
+5 0 0 0 0 MSG
+.3 0 0 0 0 EXPECT:groundheight:gt:1900+EXPECT:linearfree:gt:512
+.3 0 0 0 0 MEMHOLD:0

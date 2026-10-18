@@ -1080,7 +1080,10 @@ static bool numberOf(Session& s, const std::string& what, const std::string& arg
 	else if (what == "messagesidebar") v = s.messageSidebar;   // a message box's buttons are in the right column
 	else if (what == "shimmerframes") v = (float)rendererCausticFrames();   // enchanted items' shimmer frames read
 	else if (what == "linearfree") v = (float)(linearSpaceFree() / 1024);   // KB of linear memory free
+	else if (what == "notices") v = (float)s.notes.size(); // expire on wall time, including in accelerated native runs
 	else if (what == "linearwithsound") v = (float)((linearSpaceFree() + audioCacheBytes()) / 1024); // normalize the bounded sound cache
+	else if (what == "linearwithcaches") v = (float)((linearSpaceFree() + audioCacheBytes() + uiTextureBytes()) / 1024);
+	else if (what == "uicache") v = (float)(uiTextureBytes() / 1024);
 	else if (what == "loadedcells") v = (float)w.loaded.size();
 	else if (what == "audiocache") v = (float)(audioCacheBytes() / 1024);   // KB of decoded sounds held in linear memory
 	else if (what == "uiintact") v = uiThemeIntact() ? 1.0f : 0.0f;  // the UI's font and frames still as loaded
@@ -1305,6 +1308,7 @@ static float wanted(const std::string& spec, const std::string& key, bool& ok)
 static int screenByName(const std::string& n)
 {
 	static const struct { const char* name; int scr; } names[] = {
+		{ "displaylook", SCR_DISPLAY_LOOK }, { "classcreate", SCR_CLASS_CREATE },
 		{ "none", SCR_NONE }, { "dialogue", SCR_DIALOGUE }, { "book", SCR_BOOK }, { "container", SCR_CONTAINER },
 		{ "inventory", SCR_INVENTORY }, { "rest", SCR_REST }, { "barter", SCR_BARTER }, { "death", SCR_DEATH },
 		{ "levelup", SCR_LEVELUP },
@@ -2834,7 +2838,7 @@ void TestDriver::fail(const char* why)
 	if (shots < 20)
 	{
 		char path[64];
-		snprintf(path, sizeof(path), "sdmc:/3ds/mw3ds/fail_%02d.bmp", shots++);
+		snprintf(path, sizeof(path), "sdmc:/3ds/chaotic-mw3ds-integration/fail_%02d.bmp", shots++);
 		failShot = path;
 	}
 	kind = NONE;
@@ -4932,7 +4936,7 @@ char why[160];
 		// hammock's box is a sliver of its side out from under it (Caryarel's)
 		static const float kFace[][3] = { { 0.5f, 0.02f, 0.4f }, { 0.5f, 0.98f, 0.4f }, { 0.02f, 0.5f, 0.4f }, { 0.98f, 0.5f, 0.4f },
 			{ 0.5f, 0.02f, 0.15f }, { 0.5f, 0.98f, 0.15f }, { 0.02f, 0.5f, 0.15f }, { 0.98f, 0.5f, 0.15f } };
-		int aimN = s.kitV2() ? 22 : 14, aimK = (int)((lookTimer - 0.3f) / 0.08f) % aimN;
+		int aimN = 22, aimK = (int)((lookTimer - 0.3f) / 0.08f) % aimN;
 		const float* f = aimK < 14 ? kAim[aimK] : kFace[aimK - 14];
 		float ax = r.boxMin[0] + (r.boxMax[0] - r.boxMin[0]) * f[0], ay = r.boxMin[1] + (r.boxMax[1] - r.boxMin[1]) * f[1];
 		float az = r.boxMin[2] + (r.boxMax[2] - r.boxMin[2]) * f[2];
@@ -4953,7 +4957,7 @@ char why[160];
 	// v2 kit: hidden under something (a hammock hung over Caryarel's barrel): crouched (sneak lowers the eye), as a player
 	// would, and look again under it
 	// (not for a person: A pressed crouching is a pickpocket, the container screen, not a talk: Adusamsi Assurnarairan)
-	if (lookTimer > 1.6f && s.kitV2() && !crouchTried && !s.testSneak && r.type != "NPC_")
+	if (lookTimer > 1.6f && !crouchTried && !s.testSneak && r.type != "NPC_")
 	{
 		crouchTried = true;
 		crouchSet = true;
@@ -4964,7 +4968,7 @@ char why[160];
 	}
 	// v2 kit: hidden behind something low (a bed before the barrel, a counter): up a little on the fly item, as a player
 	// would, and look again over it (Caryarel's shack; v1 got the barrel only while its potions still held it up)
-	if (lookTimer > 1.6f && s.kitV2() && !lookUpTried && s.w.itemCount("uber_fly") > 0)
+	if (lookTimer > 2.2f && s.kitV2() && !lookUpTried && viewTries >= 3 && s.w.itemCount("uber_fly") > 0)
 	{
 		lookUpTried = true;
 		logf("drive: %s hidden from here: floating up to look over it", id.c_str());
@@ -4998,7 +5002,7 @@ char why[160];
 			lookTimer = 0.0f;
 		}
 	}
-	if (lookTimer > 1.6f && s.testLegit && viewTries < 3)
+	if (lookTimer > 2.2f && viewTries < 3)
 	{
 		// hidden from here: stand on another side of it (a quarter turn round each time) and look again
 		viewTries++;
@@ -5089,7 +5093,7 @@ char why[160];
 		fail(why.c_str());
 		return false;
 	}
-	if (lookTimer > 1.0f && !s.testLegit)
+	if (lookTimer > 2.2f && !s.testLegit)
 	{
 		// (a player couldn't have: counted apart in the verdict, as warps are)
 		logf("drive: crosshair miss: on %s, not %s: activating it directly", s.target >= 0 ? w.refs[s.target].id.c_str() : "nothing",
@@ -5113,7 +5117,66 @@ bool TestDriver::expect(Session& s, const std::string& spec, bool quiet)
 	bool ok = false;
 	char got[96] = "";
 	const std::string& what = a[0];
-	if (what == "journal" && a.size() >= 4)
+	if (what == "previewprojectiles")
+	{
+		auto saved = std::move(s.projectiles);
+		s.projectiles.clear();
+		const float from[] = {0, 0, 1000000}, dir[] = {1, 0, 0};
+		s.fireProjectile(-1, from, dir, 100, "iron arrow", "", 1, "");
+		s.fireProjectile(-1, from, dir, 100, "", "", 1, "fireball");
+		s.updateProjectiles(0.25f);
+		ok = s.projectiles.size() == 2 && s.projectiles[0].vel[2] < -17
+			&& s.projectiles[0].pos[2] < from[2] - 4 && s.projectiles[1].vel[2] == 0
+			&& s.projectiles[1].pos[2] == from[2] && s.projectiles[0].pos[0] == 25;
+		s.projectiles = std::move(saved);
+	}
+	else if (what == "previewframefeedback" && w.current >= 0)
+	{
+		const float oldWork = s.workCost, oldFrame = s.frameCost, oldScale = s.viewScale;
+		const u64 oldTick = s.adaptTick;
+		const bool oldDynamic = s.dynamicView, oldInterior = w.cells[w.current].interior;
+		s.dynamicView = true; w.cells[w.current].interior = false;
+		s.viewScale = 1; s.workCost = s.frameCost = 20;
+		for (int i = 0; i < 120; ++i) s.adaptView(20, 45);
+		const float slowScale = s.viewScale;
+		ok = slowScale < 0.9f;
+		for (int i = 0; i < 120; ++i) s.adaptView(20, 16);
+		ok = ok && s.viewScale > slowScale;
+		s.dynamicView = false; s.adaptView(40, 45);
+		ok = ok && s.viewScale == 1;
+		s.dynamicView = true; w.cells[w.current].interior = true;
+		s.viewScale = 0.6f; s.adaptView(40, 45);
+		ok = ok && s.viewScale == 1;
+		w.cells[w.current].interior = oldInterior; s.dynamicView = oldDynamic;
+		s.workCost = oldWork; s.frameCost = oldFrame; s.viewScale = oldScale; s.adaptTick = oldTick;
+	}
+	else if (what == "previewcustom" && a.size() >= 2)
+	{
+		ok = w.playerClass() && w.playerClass()->name == spaced(a[1]);
+		snprintf(got, sizeof(got), "%s", w.playerClass() ? w.playerClass()->name.c_str() : "(none)");
+	}
+	else if (what == "previewlook" && a.size() >= 2) ok = g_lookSpeed == atoi(a[1].c_str());
+	else if (what == "previewinvert" && a.size() >= 2) ok = g_invertY == (atoi(a[1].c_str()) != 0);
+	else if (what == "previewgamma" && a.size() >= 2) ok = s.gammaPercent == atoi(a[1].c_str());
+	else if (what == "previewsubtitles" && a.size() >= 2) ok = s.subtitlesEnabled == (atoi(a[1].c_str()) != 0);
+	else if (what == "previewdynamic" && a.size() >= 2) ok = s.dynamicView == (atoi(a[1].c_str()) != 0);
+	else if (what == "previewisolated") ok = std::string(autosavePath()).rfind("sdmc:/3ds/chaotic-mw3ds-integration/", 0) == 0;
+	else if (what == "previewgrounded") ok = w.player.onGround && w.player.fits;
+	else if (what == "previewrecoveryrefusal")
+	{
+		Scene empty; const float wanted[3] = {0, 0, -5000}; float out[3] = {123, 456, 789};
+		ok = !playerRecoveryGround(empty, wanted, 4096, 4096, out) && out[0] == 123 && out[1] == 456 && out[2] == 789;
+	}
+	else if (what == "previewneighbourhood")
+	{
+		ok = w.current >= 0 && !w.cells[w.current].interior;
+		if (ok) for (int x = -1; x <= 1; ++x) for (int y = -1; y <= 1; ++y)
+		{
+			int ci = w.gridCell(w.cells[w.current].gx + x, w.cells[w.current].gy + y);
+			if (ci >= 0 && !w.cells[ci].live) ok = false;
+		}
+	}
+	else if (what == "journal" && a.size() >= 4)
 	{
 		int v = w.getJournal(a[1]);
 		ok = compare((float)v, a[2], (float)atof(a[3].c_str()));
@@ -5454,7 +5517,7 @@ bool TestDriver::expect(Session& s, const std::string& spec, bool quiet)
 	else if (what == "subtitle" && a.size() >= 2)
 	{
 		ok = s.subtitleUntil > w.time && lower(s.subtitle).find(lower(spaced(a[1]))) != std::string::npos;
-		snprintf(got, sizeof(got), "%s", ok ? "visible caption" : "caption absent or different");
+		snprintf(got, sizeof(got), "%.65s (%.1fs left)", s.subtitle.c_str(), s.subtitleUntil - w.time);
 	}
 	else if (what == "message" && a.size() >= 2)
 	{

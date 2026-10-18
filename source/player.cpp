@@ -57,6 +57,37 @@ static bool bodyFits(Scene& scene, const float feet[3])
 	return true;
 }
 
+bool playerRecoveryGround(Scene& scene, const float wanted[3], float above, float below, float out[3])
+{
+	for (float radius : {0.0f, 64.0f, 128.0f, 256.0f, 512.0f})
+		for (int angle = 0; angle < (radius == 0 ? 1 : 16); ++angle)
+		{
+			float at[3] = {wanted[0] + radius * cosf(angle * 0.3926990817f),
+				wanted[1] + radius * sinf(angle * 0.3926990817f), wanted[2]};
+			float top = wanted[2] + above;
+			for (int layer = 0; layer < 12; ++layer)
+			{
+				float z;
+				if (!sampleFloor(scene, at, top, wanted[2] - below, &z)) break;
+				at[2] = z;
+				bool clear = bodyFits(scene, at);
+				for (float height : kBodySpheres)
+				{
+					float center[3] = {at[0], at[1], z + height}, original[3] = {center[0], center[1], center[2]};
+					pushSphere(scene, center, kRadius, true);
+					if (fabsf(center[0] - original[0]) > 0.5f || fabsf(center[1] - original[1]) > 0.5f) clear = false;
+					for (Cell* cell : scene.cells) for (const auto& b : cell->blockers)
+						if (center[2] >= b.min[2] && center[2] <= b.max[2]
+							&& at[0] > b.min[0] - kRadius && at[0] < b.max[0] + kRadius
+							&& at[1] > b.min[1] - kRadius && at[1] < b.max[1] + kRadius) clear = false;
+				}
+				if (clear) { for (int k = 0; k < 3; ++k) out[k] = at[k]; return true; }
+				top = z - 1.0f;
+			}
+		}
+	return false;
+}
+
 static void resolveBody(Player& p, Scene& scene)
 {
 	for (int iter = 0; iter < 2; iter++)

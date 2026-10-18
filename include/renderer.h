@@ -1,4 +1,7 @@
 #pragma once
+// Manual gamma ported from upstream 5e8fac7; 1.0 leaves the shader fast path unchanged.
+void rendererSetGamma(float value);
+unsigned int rendererGammaClear(unsigned int rgba);
 
 #include <vector>
 

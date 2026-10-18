@@ -1,0 +1,11 @@
+# start: Balmora
+2 0 0 0 0 LOAD:owner
+1 0 0 0 0 MSG
+.2 0 0 0 0 EXPECT:cell:Balmora,_Guild_of_Mages+EXPECT:previewisolated+SHOT
+.2 0 0 0 0 SCREEN:inventory
+.2 0 0 0 0 SHOT
+.2 0 0 0 0 SCREEN:none
+.2 0 0 0 0 SAVE:owner-roundtrip
+.2 0 0 0 0 LOAD:owner-roundtrip
+1 0 0 0
+.2 0 0 0 0 EXPECT:cell:Balmora,_Guild_of_Mages+EXPECT:previewisolated

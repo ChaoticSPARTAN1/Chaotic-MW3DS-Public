@@ -1,0 +1,16 @@
+# start: Balmora, Storage Home
+# Owner repro: neighbouring exterior building appears after leaving Storage Home.
+.3 0 0 0 0 MSG+GOD:2
+.3 0 0 0 0 TPIN:-192:-180:-110:3.14
+60 0 0 0 0 DOORTO:Balmora
+.1 0 0 0 0 EXPECT:cell:Balmora+EXPECT:previewneighbourhood+SHOT
+8 0 0 1 0
+.1 0 0 0 0 EXPECT:previewneighbourhood+EXPECT:missingtex:eq:0
+2 0 1 0 0
+2 0 -1 0 0
+1 0 0 0
+.1 0 0 0 0 EXPECT:previewgrounded+EXPECT:uiintact:eq:1+SHOT
+.1 0 0 0 0 SAVE:storage-street
+.1 0 0 0 0 LOAD:storage-street
+2 0 0 0
+.1 0 0 0 0 EXPECT:previewneighbourhood+EXPECT:missingtex:eq:0+EXPECT:previewgrounded

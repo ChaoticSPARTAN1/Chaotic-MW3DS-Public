@@ -1,0 +1,27 @@
+# start: Balmora
+# Full-speed sustained circles with the complete installed profile; no grants or source-data changes.
+3 0 0 0 0 MSG+GOD:2
+.3 0 0 0 0 SEED:11
+.1 0 0 0 0 SCREEN:mods
+.3 0 0 0 0 EXPECT:modcatalogrows:eq:32
+.1 0 0 0 0 SCREEN:none
+.1 0 0 0 0 EXPECT:previewneighbourhood
+8 0 0 1 0
+.3 0 0 0 0 EXPECT:uiintact:eq:1+EXPECT:missingtex:eq:0+SHOT
+8 0 0 -1 0
+.3 0 0 0 0 EXPECT:linearfree:gt:1000
+.3 0 0 0 0 GOTO:Balmora,_Guild_of_Mages
+3 0 0 0
+8 0 0 1 0
+.3 0 0 0 0 EXPECT:missingtex:eq:0+SHOT
+8 0 0 -1 0
+.3 0 0 0 0 GOTO:Balmora
+4 0 0 0
+.1 0 0 0 0 EXPECT:previewneighbourhood
+.3 0 0 0 0 SAVE:camera-stream
+.3 0 0 0 0 LOAD:camera-stream
+3 0 0 0
+.1 0 0 0 0 EXPECT:previewneighbourhood
+8 0 0 1 0
+.3 0 0 0 0 EXPECT:cell:Balmora+EXPECT:uiintact:eq:1+EXPECT:missingtex:eq:0+SHOT
+.3 0 0 0 0 EXPECT:linearfree:gt:1000

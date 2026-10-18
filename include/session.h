@@ -25,6 +25,8 @@ extern float g_profParts[PROF_COUNT];
 enum { CONTROLS_XBOX = 0, CONTROLS_CLASSIC = 1 };
 extern int g_controlLayout;   // button layout (settings.txt controls=xbox|classic)
 extern bool g_faceButtonsSwapped; // physical A/B and X/Y are exchanged before game and menu input
+extern int g_lookSpeed;
+extern bool g_invertY;
 
 enum Screen
 {
@@ -48,6 +50,8 @@ enum Screen
 	SCR_PC_LINK,
 	SCR_EXITS,
 	SCR_PLUGINS,
+	SCR_DISPLAY_LOOK,
+	SCR_CLASS_CREATE,
 };
 
 struct MessageState
@@ -89,7 +93,7 @@ struct Session : ScriptHost
 	int buttonPressed = -1;
 	std::vector<ScriptMenu> pendingMenus;
 	bool wantName = false;            // main loop shows the system keyboard between frames
-	enum { TEXT_NONE, TEXT_MAKENAME, TEXT_SEARCH, TEXT_CONSOLE, TEXT_MAP_SEARCH, TEXT_MAP_NOTE, TEXT_PC_LINK_HOST };
+	enum { TEXT_NONE, TEXT_MAKENAME, TEXT_SEARCH, TEXT_CONSOLE, TEXT_MAP_SEARCH, TEXT_MAP_NOTE, TEXT_PC_LINK_HOST, TEXT_CLASSNAME, TEXT_CLASSDESC };
 	int wantText = TEXT_NONE;         // the same, for the name of the spell / item being made or the journal's search
 	std::string typedText;            // tests: what the system keyboard returns (TYPE:)
 	std::string consoleInput;
@@ -204,6 +208,7 @@ struct Session : ScriptHost
 	int travelCell = -1;              // door to another cell: main loop shows a loading screen, then finishTravel()
 	float travelPos[3] = {}, travelYaw = 0.0f;
 	bool travelToSpawn = false;   // test GOTO into an exterior cell: land at the cell's own spawn spot
+	bool travelRecovery = false;  // validate loaded floor and body clearance before an Unstuck move
 	bool travelTakeFollowers = true;
 	int travelMagickaCost = 0;
 	float boundsNoteUntil = 0.0f;
@@ -400,6 +405,9 @@ struct Session : ScriptHost
 	int bookSpread = 0;
 	int quizIndex = 0, quizCounts[3] = {};
 	std::string pickedClass;
+	ClassDef classDraft = {};
+	bool classDraftReady = false;
+	int classPicking = -1, classPickCursor = 0;
 
 	// world interaction
 	int target = -1;
@@ -432,6 +440,7 @@ struct Session : ScriptHost
 	int hudEyes = 1;                  // passes this frame (2 in 3D)           // this eye's offset of the crosshair / target label (main.cpp, 3D)
 	float aimDepth();                 // how far away what the crosshair points at is
 	std::string subtitle;
+	bool subtitleSpoken = false;
 	float subtitleUntil = 0.0f;
 	std::unordered_map<int, float> sayUntil;
 	float stepTimer = 0.0f;
@@ -585,8 +594,11 @@ struct Session : ScriptHost
 	bool stereoCmdRoom = true;
 	// Adaptive view distance outdoors (fog scale), from the frame's CPU / GPU work
 	static constexpr float kMinViewScale = 0.6f;
-	float viewScale = 1.0f, workCost = 0.0f;
-	void adaptView(float workMs);
+	float viewScale = 1.0f, workCost = 0.0f, frameCost = 0.0f;
+	u64 adaptTick = 0;
+	bool dynamicView = true, subtitlesEnabled = true;
+	int gammaPercent = 100;
+	void adaptView(float workMs, float frameMs = 0.0f);
 	float stereoTarget(float slider, float dt);
 	void noteRenderCost(float cpuMs, float gpuMs, bool stereo, float eyeCmd);
 	void loadSettings();
@@ -596,6 +608,7 @@ struct Session : ScriptHost
 	int difficulty = 0, effectsVolume = 100, musicVolume = 100;
 	float difficultyScale(bool toPlayer) const;   // damage multiplier: to the player / dealt by the player
 	void drawOptions();
+	void drawDisplayLook();
 	void captureBugReport();
 	void notifyBrief(const std::string& text);
 	void drawPcLink();
@@ -766,6 +779,7 @@ struct Session : ScriptHost
 	void drawClassList();
 	void drawClassQuiz();
 	void drawClassResult();
+	void drawClassCreate();
 	void drawBirth();
 	void drawReview();
 	void drawEnd();

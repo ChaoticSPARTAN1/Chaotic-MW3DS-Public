@@ -1,0 +1,17 @@
+# start: Balmora
+# Same real Mages Guild door using a read-only duplicate of the owner's original character.
+.3 0 0 0 0 LOAD:owner
+2 0 0 0 0 MSG+GOD:2
+.1 0 0 0 0 EXPECT:cell:Balmora,_Guild_of_Mages
+60 0 0 0 0 DOORTO:Balmora
+.1 0 0 0 0 EXPECT:cell:Balmora+EXPECT:previewneighbourhood+SHOT
+8 0 0 1 0
+.1 0 0 0 0 EXPECT:previewneighbourhood+EXPECT:missingtex:eq:0
+2 0 1 0 0
+2 0 -1 0 0
+1 0 0 0
+.1 0 0 0 0 EXPECT:previewgrounded+EXPECT:uiintact:eq:1+SHOT
+.1 0 0 0 0 SAVE:owner-mages-exit
+.1 0 0 0 0 LOAD:owner-mages-exit
+2 0 0 0
+.1 0 0 0 0 EXPECT:previewneighbourhood+EXPECT:missingtex:eq:0+EXPECT:previewgrounded

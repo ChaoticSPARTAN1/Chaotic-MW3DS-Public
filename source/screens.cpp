@@ -411,6 +411,7 @@ static void drawNearbyIcon(float x, float y, int kind, u32 color)
 
 void Session::drawSubtitles()
 {
+	if (!subtitlesEnabled && subtitleSpoken) return; // Text-only/missing voice lines stay readable.
 	if (w.time >= subtitleUntil || subtitle.empty()) return;
 	std::vector<std::string> lines = uiWrap(subtitle, 380, 0.5f);
 	float lh = uiLineHeight(0.5f);
@@ -644,12 +645,12 @@ void Session::drawTop()
 		loadMapLocationStyles();
 		// Keep the bearing strip centered and scale every mark with it. Text stays
 		// near its previous size so cardinal directions remain readable on hardware.
-		const float compassScale = 0.84f * compassAppearance.scale / 100.0f;
-		const float barW = fminf(380.0f, 330.0f * compassScale), barH = 23.0f * compassScale;
+		const float compassScale = 0.72f * compassAppearance.scale / 100.0f;
+		const float barW = roundf(fminf(380.0f, 330.0f * compassScale)), barH = roundf(23.0f * compassScale);
 		const float barX = (400.0f - barW) * 0.5f;
 		const float barY = compassAppearance.bottom ? 218.0f - barH : 8.0f;
 		const float labelY = compassAppearance.bottom ? barY - 16.0f : barY + barH + 1.0f;
-		const float textScale = fminf(1.35f, fmaxf(0.85f, compassScale / 0.84f));
+		const float textScale = fminf(1.35f, fmaxf(0.90f, compassScale / 0.84f));
 		const u32 barTint = C2D_Color32(255, 255, 255, (u8)roundf(compassAppearance.barAlpha * 2.55f));
 		const u32 placeTint = compassColor(compassAppearance.iconHue, compassAppearance.iconSaturation,
 			compassAppearance.iconBrightness, compassAppearance.markerAlpha);
@@ -705,7 +706,7 @@ void Session::drawTop()
 				float far = place.style == 1 ? 40000.0f : 25000.0f;
 				if (dist < near || dist > far) continue;
 				float x = bearingX(atan2f(dx, dy));
-				float size = (place.style == 1 ? 22.0f : 14.0f) * compassScale;
+				float size = roundf((place.style == 1 ? 22.0f : 14.0f) * compassScale);
 				if (x < barX + size * 0.5f || x > barX + barW - size * 0.5f) continue;
 				if (bearingCount < 72)
 					bearings[bearingCount++] = { &place, x, size, dist / far };
@@ -756,7 +757,7 @@ void Session::drawTop()
 			float x = bearingX(atan2f(dx, dy));
 			if (x >= 0.0f)
 			{
-				const float marker = 18 * compassScale;
+				const float marker = roundf(18 * compassScale);
 				if (!uiArt("art/compass/quest_marker.t3x", 64, 64,
 					x - marker * 0.5f, barY + (barH - marker) * 0.5f, marker, marker, questTint))
 				{
@@ -882,6 +883,7 @@ void Session::drawBottom()
 	case SCR_CLASS_LIST: drawClassList(); break;
 	case SCR_CLASS_QUIZ: drawClassQuiz(); break;
 	case SCR_CLASS_RESULT: drawClassResult(); break;
+	case SCR_CLASS_CREATE: drawClassCreate(); break;
 	case SCR_BIRTH: drawBirth(); break;
 	case SCR_REVIEW: drawReview(); break;
 	case SCR_REST: drawRest(); break;
@@ -901,6 +903,7 @@ void Session::drawBottom()
 	case SCR_ENCHANT: drawEnchanting(); break;
 	case SCR_RECHARGE: drawRecharge(); break;
 	case SCR_OPTIONS: drawOptions(); break;
+	case SCR_DISPLAY_LOOK: drawDisplayLook(); break;
 	case SCR_PC_LINK: drawPcLink(); break;
 	case SCR_CONTROLS: drawControls(); break;
 	case SCR_MODS: drawMods(); break;
@@ -1216,6 +1219,10 @@ void Session::drawOptions()
 {
 	header(w.game.gmst("soptions", "Options"));
 	const UiInput& in = uiIn();
+	if (uiButton(244, 3, 72, 20, "Display") || (in.down & KEY_X))
+	{
+		closeScreen(); openScreen(SCR_DISPLAY_LOOK); return;
+	}
 	// focus: 0..2 bars, 3..5 toggles, 11..12 heavy load/casting, 6..10 bottom buttons
 	if (in.down & KEY_DOWN) focus = focus >= 11 ? 6 : focus >= 6 ? 0 : focus >= 3 ? 11 : focus + 1;
 	else if (in.down & KEY_UP) focus = focus == 0 ? 6 : focus >= 11 ? 3 : focus >= 6 ? 11 : focus >= 3 ? 2 : focus - 1;
@@ -1350,6 +1357,46 @@ void Session::drawOptions()
 	}
 	else if (b == 4 || (in.down & KEY_B))
 		closeScreen();
+}
+
+void Session::drawDisplayLook()
+{
+	header("Display / Look");
+	const UiInput& in = uiIn();
+	if (in.down & KEY_DOWN) focus = (focus + 1) % 6;
+	if (in.down & KEY_UP) focus = (focus + 5) % 6;
+	bool changed = false;
+	int* values[] = { &g_lookSpeed, &gammaPercent };
+	const int lo[] = {25, 80}, hi[] = {300, 180};
+	const char* labels[] = {"Look speed", "Gamma"};
+	for (int i = 0; i < 2; ++i)
+	{
+		float y = 32 + i * 38;
+		uiText(12, y, 0.43f, col::header, std::string(labels[i]) + ": " + std::to_string(*values[i]) + "%");
+		int value = *values[i];
+		if (focus == i && (in.down & KEY_LEFT)) value -= 5;
+		if (focus == i && (in.down & KEY_RIGHT)) value += 5;
+		const int tx = in.touching ? in.touchX : in.tapX;
+		const int ty = in.touching ? in.touchY : in.tapY;
+		if ((in.touching || in.tapped) && ty >= y + 12 && ty < y + 31)
+		{
+			focus = i;
+			value = lo[i] + (int)roundf(fmaxf(0.0f, fminf(1.0f, (tx - 16) / 288.0f)) * (hi[i] - lo[i]) / 5) * 5;
+		}
+		value = std::max(lo[i], std::min(hi[i], value));
+		if (value != *values[i]) { *values[i] = value; changed = true; }
+		uiRect(16, y + 17, 288, 6, col::panel); uiFrame(16, y + 17, 288, 6);
+		uiRect(16 + 288.0f * (value - lo[i]) / (hi[i] - lo[i]) - 3, y + 13, 6, 14, col::header);
+	}
+	bool* toggles[] = { &g_invertY, &subtitlesEnabled, &dynamicView };
+	const char* names[] = {"Invert vertical look", "Subtitles", "Dynamic exterior view"};
+	for (int i = 0; i < 3; ++i)
+		if (uiButton(12, 112 + i * 28, 296, 24,
+			std::string(names[i]) + (*toggles[i] ? ": On" : ": Off"), focus == i + 2))
+		{ *toggles[i] = !*toggles[i]; changed = true; }
+	if (changed) saveSettings();
+	if (uiButton(12, 208, 296, 28, "Back", focus == 5) || (in.down & KEY_B))
+	{ closeScreen(); openScreen(SCR_OPTIONS); }
 }
 
 static void modListScrollBar(int& first, int total, int visible, float y, float height);

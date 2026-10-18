@@ -11,6 +11,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $project = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+if (Test-Path -LiteralPath (Join-Path $project 'INTEGRATION_PREVIEW.json')) {
+    throw 'Integration review uses a separate Test title. Copy only build/Chaotic-MW3DS-Integration-Test.cia to cias; preserve app saves/settings.'
+}
 $releaseGate = Join-Path $project $(if ($Preview) { '.tools\goty-preview-verified.json' } else { '.tools\goty-release-verified.json' })
 if (-not (Test-Path -LiteralPath $releaseGate -PathType Leaf)) {
     throw $(if ($Preview) { 'Preview checks are incomplete. No MW3DS files will be copied to SD.' }

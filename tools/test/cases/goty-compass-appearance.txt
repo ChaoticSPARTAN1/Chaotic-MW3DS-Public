@@ -69,8 +69,8 @@
 0.3 0 0 0 0 EXPECT:compasssettings:eq:0
 0.3 0 0 0 0 SCREEN:none
 3 0 0 0 0 MSG
-0.3 0 0 0 0 EXPECT:questcompasshudy:ge:179
-0.3 0 0 0 0 EXPECT:questcompasshudy:lt:180
+0.3 0 0 0 0 EXPECT:questcompasshudy:ge:185
+0.3 0 0 0 0 EXPECT:questcompasshudy:lt:186
 0.3 0 0 0 0 EXPECT:questcompasshudwidth:eq:380
 0.3 0 0 0 0 SHOT
 0.3 0 0 0 0 SCREEN:inventory

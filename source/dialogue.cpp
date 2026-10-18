@@ -323,7 +323,7 @@ std::string dialogueSubstitute(World& w, const std::string& text, int ref)
 		{ "%pccrimelevel", std::to_string(w.bounty) },
 		{ "%pcname", w.stats.name },
 		{ "%pcrace", raceName(w, w.stats.race) },
-		{ "%pcclass", className(w, w.stats.cls) },
+		{ "%pcclass", w.playerClass() ? w.playerClass()->name : className(w, w.stats.cls) },     // (a made class has no record)
 		{ "%pcrank", fac.empty() ? "%" : w.game.rankName(fac, std::max(0, pcRank)) },
 		{ "%name", a ? a->name : "" },
 		{ "%race", a ? raceName(w, a->race) : "" },
@@ -599,7 +599,9 @@ static void respond(Dialogue& d, World& w, ScriptHost& host, const Info& info, c
 	std::string voice = info.sound;
 	if (voice.empty() && voiceAllowed && !scriptHasSay(info.script))
 		voice = voicedInfoPath(w, info, d.ref);
-	if (!voice.empty()) host.say(d.ref, voice, text);
+	// Text-only responses must replace the previous ambient greeting's caption
+	// too. Result-script Say lines can then supply their own covered recording.
+	host.say(d.ref, voice, text);
 	w.currentInfo = info.uid;
 	w.currentTopic = logTopic;
 	if (learnFirst)

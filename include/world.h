@@ -262,10 +262,27 @@ struct LevelGainRecord
 	int bonuses[3] = {};
 };
 
+static const char* const kCustomClassId = "$custom";
+inline bool validCustomClass(const ClassDef& c)
+{
+	if (c.id != kCustomClassId || c.name.empty() || c.name.size() > 128 || c.desc.size() > 4096
+		|| c.specialization < 0 || c.specialization > 2 || c.attributes[0] < 0 || c.attributes[0] >= 8
+		|| c.attributes[1] < 0 || c.attributes[1] >= 8 || c.attributes[0] == c.attributes[1]) return false;
+	bool used[27] = {};
+	for (int i = 0; i < 10; ++i)
+	{
+		int skill = i < 5 ? c.major[i] : c.minor[i - 5];
+		if (skill < 0 || skill >= 27 || used[skill]) return false;
+		used[skill] = true;
+	}
+	return true;
+}
+
 struct PlayerStats
 {
 	std::string name = "Stranger";
 	std::string race = "imperial", cls, birthsign;
+	ClassDef customClass = {};
 	std::string head, hair;           // body part ids chosen at character creation ("" = the race's first)
 	bool female = false;
 	int attributes[8] = {};
@@ -394,6 +411,7 @@ struct World
 	// Memory pressure changes slowly compared with a frame. Sampling libctru's heap and
 	// linear free lists every exterior update stalls dense cells on hardware.
 	u64 exteriorMemorySampleAt = 0;
+	u64 exteriorTrimAt = 0;
 	int exteriorHeapUsed = 0;
 	u32 exteriorLinearFree = 0;
 	bool exteriorLoadBlocked = false;

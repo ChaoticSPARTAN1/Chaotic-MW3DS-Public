@@ -3,6 +3,7 @@
 #include "datapath.h"
 
 #include <cstdio>
+#include <cmath>
 #include <cstring>
 #include <malloc.h>
 #include <tex3ds.h>
@@ -353,6 +354,21 @@ bool cellLoad(Cell& cell, const char* dataDir, const char* cellFile, TextureCach
 	}
 	if (ok && h.version >= 4)
 		ok = readBatches(f, cell.sky, cell, h.version);
+	cell.renderBoundsValid = !cell.batches.empty();
+	cell.renderBoundsBatches = cell.batches.size();
+	if (cell.renderBoundsValid)
+	{
+		for (int k = 0; k < 3; ++k)
+		{
+			cell.renderMin[k] = cell.batches[0].bmin[k];
+			cell.renderMax[k] = cell.batches[0].bmax[k];
+			for (const auto& batch : cell.batches)
+			{
+				cell.renderMin[k] = fminf(cell.renderMin[k], batch.bmin[k]);
+				cell.renderMax[k] = fmaxf(cell.renderMax[k], batch.bmax[k]);
+			}
+		}
+	}
 	zclose(f);
 	logf("cell: %s: %d batches, %lu tris, %d doors, %d sky, %d actors, collision %d tris, geometry %lu KB, textures %lu KB (%d missing)",
 		cellFile, (int)cell.batches.size(), cell.numTris, (int)cell.doors.size(), (int)cell.sky.size(), (int)cell.actors.size(),

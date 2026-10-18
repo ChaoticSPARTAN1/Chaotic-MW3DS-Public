@@ -15,6 +15,8 @@
 #include <unistd.h>
 
 static FILE* s_log;
+static Thread s_watchdog = nullptr;
+static LightEvent s_watchdogStop;
 
 const char* volatile g_mainAt = "start";
 const char* volatile g_workerAt = "idle";
@@ -30,7 +32,7 @@ static void watchdogNote(const char* fmt, ...)
 	va_start(args, fmt);
 	vsnprintf(line, sizeof(line), fmt, args);
 	va_end(args);
-	if (FILE* f = fopen("sdmc:/3ds/mw3ds/watchdog.txt", "a"))
+	if (FILE* f = fopen("sdmc:/3ds/chaotic-mw3ds-integration/watchdog.txt", "a"))
 	{
 		fprintf(f, "[%8llu] %s\n", osGetTime() % 100000000ULL, line);
 		fclose(f);
@@ -44,7 +46,7 @@ static void watchdogThread(void*)
 	int still = 0;
 	for (;;)
 	{
-		svcSleepThread(1000000000LL);
+		if (LightEvent_WaitTimeout(&s_watchdogStop, 1000000000LL) == 0) return;
 		unsigned f = g_mainFrames;
 		if (f != last)
 		{
@@ -70,7 +72,7 @@ static void crashNote(const char* what, u32 pc, u32 lr, u32 far)
 	snprintf(reason, sizeof(reason), "%s: pc %08lx lr %08lx address %08lx, main at %.64s, streaming at %.64s",
 		what, (unsigned long)pc, (unsigned long)lr, (unsigned long)far, g_mainAt, g_workerAt);
 	bugItCrashAppend(reason);
-	if (FILE* f = fopen("sdmc:/3ds/mw3ds/crash.txt", "a"))
+	if (FILE* f = fopen("sdmc:/3ds/chaotic-mw3ds-integration/crash.txt", "a"))
 	{
 		fprintf(f, "[%8llu] %s: pc %08lx lr %08lx address %08lx, main at %s, streaming at %s, %s thread\n",
 			osGetTime() % 100000000ULL, what, (unsigned long)pc, (unsigned long)lr, (unsigned long)far, g_mainAt,
@@ -83,6 +85,7 @@ static void crashHandler(ERRF_ExceptionInfo* e, CpuRegisters* r)
 {
 	static const char* kinds[] = { "prefetch abort", "data abort", "undefined instruction", "VFP exception" };
 	crashNote(e->type < 4 ? kinds[e->type] : "exception", r->pc, r->lr, e->far);
+	if (strncmp(g_mainAt, "exit", 4) == 0) svcExitProcess();
 	for (;;)
 		svcSleepThread(1000000000LL);
 }
@@ -122,14 +125,24 @@ void crashHandlerInstall(int slot)
 
 void watchdogStart()
 {
-	threadCreate(watchdogThread, nullptr, 8 * 1024, 0x3F, -2, true);
+	LightEvent_Init(&s_watchdogStop, RESET_STICKY);
+	s_watchdog = threadCreate(watchdogThread, nullptr, 8 * 1024, 0x3F, -2, false);
+}
+
+// Upstream dd59ffe: stop the watchdog before libctru releases its stack/heap.
+void watchdogStop()
+{
+	if (!s_watchdog) return;
+	LightEvent_Signal(&s_watchdogStop);
+	if (threadJoin(s_watchdog, 2000000000ULL) == 0) threadFree(s_watchdog);
+	s_watchdog = nullptr;
 }
 
 void logInit()
 {
 	mkdir("sdmc:/3ds", 0777);
-	mkdir("sdmc:/3ds/mw3ds", 0777);
-	s_log = fopen("sdmc:/3ds/mw3ds/log.txt", "w");
+	mkdir("sdmc:/3ds/chaotic-mw3ds-integration", 0777);
+	s_log = fopen("sdmc:/3ds/chaotic-mw3ds-integration/log.txt", "w");
 }
 
 static void (*s_hook)(const char* line) = nullptr;

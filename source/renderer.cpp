@@ -32,6 +32,21 @@ static C3D_Mtx s_view;                            // of the last rendererDrawWor
 static float s_eyeSnap[3] = { 0.0f, 0.0f, 0.0f }; // its camera position on a 64-unit grid
 static float s_uvOffset[2];
 static C3D_Tex s_fogRamp;
+static int s_uGammaExp = -1;
+static float s_gamma = 1.0f;
+
+void rendererSetGamma(float value) { s_gamma = fmaxf(0.8f, fminf(1.8f, value)); }
+static float gammaChannel(float value)
+{
+	return s_gamma == 1.0f ? value : powf(fmaxf(0.0f, fminf(1.0f, value)), 1.0f / s_gamma);
+}
+unsigned int rendererGammaClear(unsigned int rgba)
+{
+	if (s_gamma == 1.0f) return rgba;
+	u32 result = rgba & 255;
+	for (int shift : {8, 16, 24}) result |= (u32)lroundf(gammaChannel(((rgba >> shift) & 255) / 255.0f) * 255) << shift;
+	return result;
+}
 static void initFogRamp();
 static C3D_Tex s_localTex;                        // local map (rendererDrawLocalMap)
 static C3D_RenderTarget* s_localTarget = nullptr;
@@ -59,6 +74,7 @@ void rendererInit()
 	s_uTint = shaderInstanceGetUniformLocation(s_program.vertexShader, "tint");
 	s_uLightPos = shaderInstanceGetUniformLocation(s_program.vertexShader, "lightPos");
 	s_uLightColor = shaderInstanceGetUniformLocation(s_program.vertexShader, "lightColor");
+	s_uGammaExp = shaderInstanceGetUniformLocation(s_program.vertexShader, "gammaExp");
 	initFogRamp();
 }
 
@@ -186,13 +202,16 @@ void rendererSetDaylight(const float land[3], const float sky[3], const float fo
 {
 	memcpy(s_land, land, sizeof(s_land));
 	memcpy(s_skyTint, sky, sizeof(s_skyTint));
-	s_dayFog = 0xFF000000 | ((u32)(fog[2] * 255) << 16) | ((u32)(fog[1] * 255) << 8) | (u32)(fog[0] * 255);
+	s_dayFog = 0xFF000000 | ((u32)(gammaChannel(fog[2]) * 255) << 16)
+		| ((u32)(gammaChannel(fog[1]) * 255) << 8) | (u32)(gammaChannel(fog[0]) * 255);
 	s_daylight = outdoors;
 }
 
 static void setTint(const float t[3])
 {
 	C3D_FVUnifSet(GPU_VERTEX_SHADER, s_uTint, t[0], t[1], t[2], 1.0f);
+	C3D_FVUnifSet(GPU_VERTEX_SHADER, s_uGammaExp, 1.0f / s_gamma, 0, 0, 0);
+	C3D_BoolUnifSet(GPU_VERTEX_SHADER, 0, s_gamma != 1.0f);
 }
 
 static void initFogRamp()
@@ -222,7 +241,10 @@ static void enableFog(const Cell& cell, float fogStart, float fogEnd)
 {
 	invalidateState();
 	setFogVec(fogStart, fogEnd);
-	s_fogColor = s_daylight ? s_dayFog : 0xFF000000 | (cell.fog[2] << 16) | (cell.fog[1] << 8) | cell.fog[0];    // 0xAABBGGRR
+	s_fogColor = s_daylight ? s_dayFog : 0xFF000000
+		| ((u32)(gammaChannel(cell.fog[2] / 255.0f) * 255) << 16)
+		| ((u32)(gammaChannel(cell.fog[1] / 255.0f) * 255) << 8)
+		| (u32)(gammaChannel(cell.fog[0] / 255.0f) * 255);
 	C3D_TexBind(1, &s_fogRamp);
 	C3D_TexEnv* env = C3D_GetTexEnv(1);
 	C3D_TexEnvInit(env);
@@ -767,6 +789,15 @@ int rendererDrawWorld(World& w, const RenderCamera& cam, float eyeShift, bool se
 	{
 		Cell& cell = w.loaded[k]->cell;
 		visible[k].resize(cell.batches.size());
+		// Only static world batches are skipped; actors, moving doors and extras
+		// retain their independent visibility tests. Changed batch lists fall back.
+		if (cell.renderBoundsValid && cell.renderBoundsBatches == cell.batches.size()
+			&& !boxVisible(fr, cell.renderMin, cell.renderMax))
+		{
+			std::fill(visible[k].begin(), visible[k].end(), 0);
+			total += cell.batches.size();
+			continue;
+		}
 		for (size_t i = 0; i < cell.batches.size(); i++)
 		{
 			const CellBatch& b = cell.batches[i];

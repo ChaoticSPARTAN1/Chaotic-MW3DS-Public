@@ -9,7 +9,7 @@
 #include <cstring>
 #include <sys/stat.h>
 
-static const char* kDir = "sdmc:/3ds/mw3ds/bug-it";
+static const char* kDir = "sdmc:/3ds/chaotic-mw3ds-integration/bug-it";
 static char s_snapshot[512] = "Game state not captured yet.";
 static char s_pendingShot[180] = {};
 
@@ -34,7 +34,7 @@ void bugItSnapshot(const char* cell, float x, float y, float z,
 void bugItCrashAppend(const char* reason)
 {
 	mkdir(kDir, 0777);
-	if (FILE* f = fopen("sdmc:/3ds/mw3ds/bug-it/crash.txt", "a"))
+	if (FILE* f = fopen("sdmc:/3ds/chaotic-mw3ds-integration/bug-it/crash.txt", "a"))
 	{
 		fprintf(f, "[%llu] %s\n%s\n", (unsigned long long)osGetTime(), reason ? reason : "crash", s_snapshot);
 		fclose(f);
@@ -69,7 +69,7 @@ static bool sendToLan(const char* reportPath)
 
 bool bugItCaptureLogs(char* outPath, size_t capacity)
 {
-	const char* paths[] = { "sdmc:/3ds/mw3ds/log.txt", "sdmc:/3ds/mw3ds/bug-it/crash.txt", "sdmc:/3ds/mw3ds/watchdog.txt" };
+	const char* paths[] = { "sdmc:/3ds/chaotic-mw3ds-integration/log.txt", "sdmc:/3ds/chaotic-mw3ds-integration/bug-it/crash.txt", "sdmc:/3ds/chaotic-mw3ds-integration/watchdog.txt" };
 	bool exists = false;
 	for (const auto* path : paths)
 		if (FILE* file = fopen(path, "rb")) { exists = true; fclose(file); }
@@ -100,9 +100,9 @@ bool bugItReport(const char* details, char* outPath, size_t outPathSize, bool* s
 	if (!f) return false;
 	fprintf(f, "MW3DS Bug It report\nreport id: %llu\n%s\n", stamp, s_snapshot);
 	if (details) fprintf(f, "%s\n", details);
-	appendTail(f, "log", "sdmc:/3ds/mw3ds/log.txt", 16384);
-	appendTail(f, "crash", "sdmc:/3ds/mw3ds/bug-it/crash.txt", 4096);
-	appendTail(f, "watchdog", "sdmc:/3ds/mw3ds/watchdog.txt", 4096);
+	appendTail(f, "log", "sdmc:/3ds/chaotic-mw3ds-integration/log.txt", 16384);
+	appendTail(f, "crash", "sdmc:/3ds/chaotic-mw3ds-integration/bug-it/crash.txt", 4096);
+	appendTail(f, "watchdog", "sdmc:/3ds/chaotic-mw3ds-integration/watchdog.txt", 4096);
 	bool fileOk = ferror(f) == 0;
 	fileOk = fclose(f) == 0 && fileOk;
 	if (!fileOk) return false;

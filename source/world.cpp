@@ -2236,8 +2236,20 @@ static bool loadLevelCell(World& w, int index)
 
 // ---- Streaming thread: one exterior cell at a time, while the game keeps running
 
-// Keep upstream's complete 3x3 neighbourhood and its fixed loading order.
+// Keep the complete 3x3 neighbourhood independent of camera direction.
 // Camera turns and temporary memory pressure must not evict admitted neighbours.
+static void sampleExteriorMemory(World& w, bool force)
+{
+	const u64 now = osGetTime();
+	if (!force && w.exteriorMemorySampleAt && now - w.exteriorMemorySampleAt < 3000) return;
+	w.exteriorHeapUsed = mallinfo().uordblks;
+	const u64 afterHeap = osGetTime();
+	w.exteriorLinearFree = linearSpaceFree();
+	w.exteriorMemorySampleAt = osGetTime();
+	if (w.exteriorMemorySampleAt - now > 10)
+		logf("world: exterior memory query heap %llu ms, linear %llu ms", afterHeap - now, w.exteriorMemorySampleAt - afterHeap);
+}
+
 static std::vector<int> exteriorPriority(World& w, bool forceMemorySample = false)
 {
 	if (w.current < 0 || w.cells[w.current].interior)
@@ -2250,22 +2262,18 @@ static std::vector<int> exteriorPriority(World& w, bool forceMemorySample = fals
 		int ci = w.gridCell(here.gx + offset[0], here.gy + offset[1]);
 		if (ci >= 0) result.push_back(ci);
 	}
-	// mallinfo and linearSpaceFree walk fragmented allocator state on the New 3DS.
-	// In dense exteriors that scan took most of every frame, even while no cell
-	// was being loaded. Recheck on transitions and periodically for other users
-	// of memory (scripts, inventory, menus) without delaying ordinary frames.
-	const u64 now = osGetTime();
-	const u64 interval = w.streamJob ? 1000 : 3000;
-	if (forceMemorySample || !w.exteriorMemorySampleAt || now - w.exteriorMemorySampleAt >= interval)
-	{
-		w.exteriorHeapUsed = mallinfo().uordblks;
-		const u64 afterHeap = osGetTime();
-		w.exteriorLinearFree = linearSpaceFree();
-		w.exteriorMemorySampleAt = osGetTime();
-		if (w.exteriorMemorySampleAt - now > 10)
-			logf("world: exterior memory query heap %llu ms, linear %llu ms",
-				afterHeap - now, w.exteriorMemorySampleAt - afterHeap);
-	}
+	// Keep the same resident 3x3 set, but load the closest missing neighbour
+	// first. Fixed north/east order left a westward street absent for seconds.
+	auto distance = [&](int index) {
+		const LevelCell& c = w.cells[index];
+		float dx = fmaxf(fmaxf(c.gx * 8192.0f - w.player.feet[0], w.player.feet[0] - (c.gx + 1) * 8192.0f), 0.0f);
+		float dy = fmaxf(fmaxf(c.gy * 8192.0f - w.player.feet[1], w.player.feet[1] - (c.gy + 1) * 8192.0f), 0.0f);
+		return dx * dx + dy * dy;
+	};
+	if (result.size() > 1) std::stable_sort(result.begin() + 1, result.end(), [&](int a, int b) { return distance(a) < distance(b); });
+	// Query fragmented allocator state only for a transition/load admission,
+	// never periodically while all nearby geometry is already resident.
+	if (forceMemorySample) sampleExteriorMemory(w, true);
 	return result;
 }
 
@@ -2285,7 +2293,7 @@ static bool exteriorCanStartNeighbor(World& w, int index, bool forceMemorySample
 		candidate.streamActorBytes = zDecodedBytes(cellPath(w.dataDir, candidate.geometryFile, ".act").c_str());
 		candidate.streamFootprintReady = true;
 	}
-	exteriorPriority(w, forceMemorySample);
+	sampleExteriorMemory(w, forceMemorySample);
 	const bool allowed = exteriorStreamFits(w.exteriorHeapUsed, __ctru_heap_size, w.exteriorLinearFree,
 		candidate.streamCellBytes, candidate.streamActorBytes);
 	if (w.exteriorLoadBlocked == allowed)
@@ -2615,8 +2623,11 @@ void World::streamExterior(bool all)
 	// The previous cell's references can still occupy the heap after its geometry is
 	// gone. Drop far, unused references before parsing the next cell; keep any
 	// object held by a menu, projectile, follower or script via the session hook.
-	if (exteriorHeapUsed > 78 * 1024 * 1024 && retainRefHook)
+	const bool missingGeometry = std::any_of(priority.begin(), priority.end(), [&](int ci) { return !cells[ci].live; });
+	if (missingGeometry && exteriorHeapUsed > 78 * 1024 * 1024 && retainRefHook
+		&& (all || changedCell || osGetTime() - exteriorTrimAt >= 3000))
 	{
+		exteriorTrimAt = osGetTime();
 		// Leave more room for a collision mesh's next allocation when the heap is
 		// already above 80 MB. A modest trim at 78 MB avoids unnecessary reparses.
 		int budget = exteriorHeapUsed > 80 * 1024 * 1024 ? 2000 : 2400;
@@ -2640,16 +2651,15 @@ void World::streamExterior(bool all)
 		if (!cells[current].live && !loadLevelCell(*this, current))
 			logf("world: failed to load %s", cells[current].file.c_str());
 		priority = exteriorPriority(*this, true);
-		if (cells[current].live && priority.size() > 1 && exteriorCanStartNeighbor(*this, priority[1], true))
+		for (size_t k = 1; cells[current].live && k < priority.size(); ++k)
 		{
-			int next = priority[1];
+			int next = priority[k];
 			const LevelCell& n = cells[next];
-			if (!cells[next].live)
+			if (!cells[next].live && exteriorCanStartNeighbor(*this, next, true))
 			{
-				// Even at the center of a cell the next cell begins only 4096 units
-				// away, well inside the 12000-unit exterior view. Starting its load
-				// after reveal leaves a town facade missing for many seconds on SD.
-				// The memory budget already admitted this one optional neighbour.
+				// Fill every admitted neighbour while the loading art is visible.
+				// Revealing only the north cell let the player enter an absent west
+				// building before its geometry/collision arrived on a slow SD card.
 				logf("world: preload visible neighbour %s before reveal", n.file.c_str());
 				if (!loadLevelCell(*this, next))
 					logf("world: failed to preload %s", n.file.c_str());
@@ -3254,6 +3264,7 @@ const RaceDef* World::race() const
 
 const ClassDef* World::playerClass() const
 {
+	if (stats.cls == kCustomClassId && validCustomClass(stats.customClass)) return &stats.customClass;
 	for (auto& c : game.classes)
 		if (lower(c.id) == lower(stats.cls))
 			return &c;
@@ -3830,6 +3841,51 @@ void doorSwing(const Ref& r, float angle, const float in[3], float out[3])
 		out[i] = in[i] * c + kx[i] * s + k[i] * kv * (1.0f - c);
 }
 
+
+// Bounds already passed. Only a few nearby container meshes reach this narrow
+// phase; use their existing render buffers without allocating or scanning a cell.
+static float rayContainerEntry(const Ref& ref, const Cell& cell, const float eye[3], const float dir[3], float reach, float fallback)
+{
+	bool hasMesh = false;
+	float best = reach + 1.0f;
+	for (const RefRange& range : ref.ranges)
+	{
+		if (range.batch < 0 || range.batch >= (int)cell.batches.size()) continue;
+		const CellBatch& batch = cell.batches[range.batch];
+		if (!batch.verts || !batch.indices || range.first > batch.numIndices
+			|| range.count > batch.numIndices - range.first || range.count < 3) continue;
+		hasMesh = true;
+		for (u32 i = range.first; i + 2 < range.first + range.count; i += 3)
+		{
+			float v[3][3]; bool valid = true;
+			for (int k = 0; k < 3; ++k)
+			{
+				u16 index = batch.indices[i + k];
+				if (index >= batch.numVerts) { valid = false; break; }
+				const u8* vertex = (const u8*)batch.verts + index * batch.stride;
+				for (int axis = 0; axis < 3; ++axis)
+					v[k][axis] = batch.stride == CELL_VERTEX_SIZE_PACKED
+						? batch.posOffset[axis] + ((const s16*)vertex)[axis] * batch.posScale[axis]
+						: ((const float*)vertex)[axis];
+			}
+			if (!valid) continue;
+			float e1[3], e2[3], pv[3], tv[3], qv[3];
+			for (int k = 0; k < 3; ++k) { e1[k] = v[1][k]-v[0][k]; e2[k] = v[2][k]-v[0][k]; tv[k] = eye[k]-v[0][k]; }
+			pv[0] = dir[1]*e2[2]-dir[2]*e2[1]; pv[1] = dir[2]*e2[0]-dir[0]*e2[2]; pv[2] = dir[0]*e2[1]-dir[1]*e2[0];
+			float det = e1[0]*pv[0]+e1[1]*pv[1]+e1[2]*pv[2];
+			if (fabsf(det) < 1e-6f) continue;
+			float inv = 1.0f/det, u = (tv[0]*pv[0]+tv[1]*pv[1]+tv[2]*pv[2])*inv;
+			if (u < -0.001f || u > 1.001f) continue;
+			qv[0] = tv[1]*e1[2]-tv[2]*e1[1]; qv[1] = tv[2]*e1[0]-tv[0]*e1[2]; qv[2] = tv[0]*e1[1]-tv[1]*e1[0];
+			float bary = (dir[0]*qv[0]+dir[1]*qv[1]+dir[2]*qv[2])*inv;
+			if (bary < -0.001f || u+bary > 1.001f) continue;
+			float hit = (e2[0]*qv[0]+e2[1]*qv[1]+e2[2]*qv[2])*inv;
+			if (hit >= 0.0f && hit <= reach && hit < best) best = hit;
+		}
+	}
+	return !hasMesh ? fallback : best <= reach ? best : -1.0f;
+}
+
 int worldPick(const World& w, const float eye[3], const float dir[3], float reach)
 {
 	int best = -1;
@@ -3983,6 +4039,38 @@ int worldPick(const World& w, const float eye[3], const float dir[3], float reac
 				best = item;
 		}
 	}
+	// A small container visible beneath a desk sits inside that desk's broad
+	// pick box. Resolve just this overlap using both visible meshes. Ordinary
+	// containers, moving objects, doors and actors retain their usual picking.
+	if (best >= 0 && w.refs[best].type == "CONT")
+	{
+		const Ref& outer = w.refs[best];
+		auto stationary = [](const Ref& r) {
+			return r.at < 0 && r.objectGroup.empty() && !r.physicsDynamic && !r.ranges.empty()
+				&& r.pos[0] == r.start[0] && r.pos[1] == r.start[1] && r.pos[2] == r.start[2]
+				&& r.rot[0] == r.startRot[0] && r.rot[1] == r.startRot[1] && r.rot[2] == r.start[3];
+		};
+		const LoadedCell* cell = outer.cell >= 0 && outer.cell < (int)w.cells.size() ? w.cells[outer.cell].live : nullptr;
+		if (cell && stationary(outer))
+		{
+			int inner = -1;
+			float nearest = reach;
+			for (int i : w.loadedPickables)
+			{
+				const Ref& r = w.refs[i];
+				if (i == best || r.type != "CONT" || r.cell != outer.cell || !isActivatable(r) || !stationary(r)) continue;
+				bool inside = true;
+				for (int k = 0; k < 3; ++k) inside &= r.boxMin[k] >= outer.boxMin[k]-2 && r.boxMax[k] <= outer.boxMax[k]+2;
+				if (!inside || rayBoxEntry(r, eye, dir, nearest) < 0) continue;
+				float hit = rayContainerEntry(r, cell->cell, eye, dir, nearest, -1);
+				if (hit < 0 || hit >= nearest) continue;
+				float blocked = rayContainerEntry(outer, cell->cell, eye, dir, hit, -1);
+				if (blocked < 0) { inner = i; nearest = hit; }
+			}
+			if (inner >= 0) best = inner;
+		}
+	}
+
 	// An activator is the same (the darts lying on the bed in the Llethri guard quarters): its box covers what lies on it,
 	// where OpenMW picks by the mesh's collision shape. An item whose box lies within the activator's and is on the ray
 	// is what the crosshair means

@@ -58,6 +58,12 @@ int main()
 			if (x*x + y*y <= 400)
 				check(look(x, y).lookX == 0 && look(x, y).lookY == 0, "rest noise moves camera");
 	auto released = look(0, 0);
+	const auto base = look(100, 50);
+	const auto faster = lookPreferences(base, 200, true);
+	check(fabsf(faster.lookX - base.lookX * 2) < 0.00001f && fabsf(faster.lookY + base.lookY * 2) < 0.00001f,
+		"look preference must scale and invert without distorting radial aiming");
+	const auto defaults = lookPreferences(base, 100, false);
+	check(defaults.lookX == base.lookX && defaults.lookY == base.lookY, "default look preferences changed proven aiming");
 	check(released.lookX == 0 && released.lookY == 0, "release must stop immediately");
 	check(look(0, 0, false, KEY_DRIGHT).lookX == 1, "classic D-pad look changed");
 	check(look(0, 0, true, KEY_DRIGHT).lookX == 0, "Xbox quick key causes camera motion");

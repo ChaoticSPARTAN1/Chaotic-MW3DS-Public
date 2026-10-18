@@ -17,5 +17,8 @@
     "tools/build/banner.wav"
   ],
   "history_exported": false,
-  "policy": "Chaotic MW3DS Public"
+  "policy": "Chaotic MW3DS Public",
+  "integration_snapshot": "ec4f93b1c6c7c25f5762665e648d6a0186383a3c",
+  "integration_review_branch": "integration/upstream-20261017",
+  "integration_source_manifest": "docs/integration-source-manifest.json"
 }

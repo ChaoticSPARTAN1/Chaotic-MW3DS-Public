@@ -185,8 +185,8 @@ void logInit()
 {
 	::_mkdir(sdRoot().c_str());
 	::_mkdir((sdRoot() + "/3ds").c_str());
-	::_mkdir((sdRoot() + "/3ds/mw3ds").c_str());
-	s_log = ::fopen((sdRoot() + "/3ds/mw3ds/log.txt").c_str(), "w");
+	::_mkdir((sdRoot() + "/3ds/chaotic-mw3ds-integration").c_str());
+	s_log = ::fopen((sdRoot() + "/3ds/chaotic-mw3ds-integration/log.txt").c_str(), "w");
 }
 void logSetHook(void (*hook)(const char*)) { s_hook = hook; }
 void logf(const char* fmt, ...)

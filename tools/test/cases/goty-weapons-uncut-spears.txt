@@ -1,17 +1,18 @@
 # start: Balmora
 # Weapons UnCut places three long spears in authored interiors. Jump only
 # between distant dungeons; obtain each spear from its actual source ref.
+# Source fixtures stand on validated floor beside each spear, not above ledges.
 3 0 0 0 0 MSG
 0.3 0 0 0 0 GOD:2
 0.3 0 0 0 0 GOTO:Mzahnch_Lower_Level
 60 0 0 0 0 PICKUP:dwarven%long%spear
 0.3 0 0 0 0 EXPECT:item:dwarven%long%spear:eq:1
 0.3 0 0 0 0 GOTO:Forgotten_Vaults_of_Anudnabia,_Forge_of_Hilbongard
-0.3 0 0 0 0 TPIN:3358:6699:-100:0+SHOT
+0.3 0 0 0 0 TPIN:3361:6869:-168:0+SHOT
 60 0 0 0 0 PICKUP:daedric%long%spear
 0.3 0 0 0 0 EXPECT:item:daedric%long%spear:eq:1
 0.3 0 0 0 0 GOTO:Urshilaku,_Fragile_Burial
-0.3 0 0 0 0 TPIN:3852:-1313:0:0+SHOT
+0.3 0 0 0 0 TPIN:3892:-1322:-96:0+SHOT
 60 0 0 0 0 PICKUP:ebony%long%spear
 0.3 0 0 0 0 EXPECT:item:ebony%long%spear:eq:1
 0.3 0 0 0 0 EQUIP:ebony%long%spear

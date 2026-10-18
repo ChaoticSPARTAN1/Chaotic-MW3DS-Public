@@ -1,0 +1,12 @@
+# start: Balmora
+2 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:previewisolated
+.1 0 0 0 0 EXPECT:previewframefeedback
+.1 0 0 0 0 EXPECT:previewprojectiles
+.1 0 0 0 0 SHOT
+.1 0 0 0 0 SCREEN:options
+.1 0 0 0 0 SHOT
+.1 0 0 0 0 X
+.1 0 0 0 0 EXPECT:screen:displaylook+SHOT
+.1 0 0 0 0 TAP:304:91
+.1 0 0 0 0 EXPECT:previewgamma:180+SHOT

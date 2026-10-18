@@ -1,0 +1,93 @@
+LOCAL DRAFT — NOT SUBMITTED — OWNER APPROVAL REQUIRED BEFORE ANY PUBLICATION
+
+Suggested issue title:
+Feature proposal: smooth C-stick aiming, bounded runtime checks, and optional touch/UI improvements
+
+Hello! I maintain an experimental MW3DS fork and have compared it with upstream
+466a0c6 (0.0.1 prerelease). Thank you for the recent work. I would like to propose
+several small improvements for discussion, following your issues-only contribution
+policy. This is a feature proposal; no pull request is being submitted.
+
+1. Smooth C-stick aiming and reduced periodic camera hitches
+
+Reproduction: hold the C-stick fully left or right indoors or outdoors and let the
+camera turn continuously. Our previous implementation showed repeated visible
+hitches and made fast turning harder after a smoothing attempt.
+
+The working approach uses a radial dead zone with a short center ramp, preserves
+the original sensitivity outside that ramp, normalizes excess diagonal input, and
+stops immediately when released. It does not use temporal smoothing. Normal play
+also avoids periodic profiling writes, and texture-integrity checks are spread
+across frames with a 16 KiB budget instead of scanning whole textures at once.
+
+The owner confirmed the revised build fixed the camera stutter on a real New 3DS.
+Standalone tests sweep both layouts around complete stick circles, preserve full
+horizontal speed, check rest noise/release, and exercise bounded checksum scans,
+corruption detection and theme resets. A later integration preview also passes
+these tests with optional speed/invert preferences at their default values.
+
+Would you be interested in discussing these independently, beginning with the
+input mapping and bounded checks? Source-only excerpts and exact test steps can
+be prepared after owner approval and maintainer interest.
+
+2. Optional compact HUD and touch inventory navigation
+
+Our interface has a tiny crisp dot reticle, a smaller low-position swing/charge
+indicator, and a compact inventory scroll rail with a thumb, row steps and drag
+capture. The inventory tests cover seeking, dragging, filtering and avoiding
+accidental item use. These could be optional changes, preserving existing layouts.
+
+3. Readable loading screens
+
+Loading art is separated from the text region. The bottom screen can use a plain
+paper treatment with progress/info kept readable. A source-only implementation
+would need neutral, redistributable art or user-supplied art; no game textures or
+music would be attached to the issue.
+
+4. Clearly optional gameplay preferences
+
+Our fork offers an overencumbered crawl toggle and a quick-casting versus
+ready-then-cast preference. Overencumbered movement and quick casting are gameplay
+options, not claims about vanilla behavior. For upstream, they could default to
+the maintainer's preferred vanilla behavior. Our owner-specific defaults would
+remain local. Tests cover toggling crawl/stopped movement and both casting modes.
+
+5. Larger topics for a separate design discussion
+
+Pack selection, plugin enable/disable UI and mod inventory are broader changes.
+They should be discussed separately from the small camera/UI proposals. Our
+converter/runtime differs from upstream and includes GOTY work; this does not
+establish general compatibility for all mods or scripts. We are not proposing a
+bulk engine/converter replacement or a save-schema migration in this request.
+
+6. Streaming readiness and safe recovery (local follow-up)
+
+An owner test found a building appearing around the player after leaving the
+Balmora Mages Guild. The local revision now loads all admitted nearby cells
+before revealing a travel/loading transition, prioritizes the nearest missing
+neighbours during play, and avoids periodic allocator scans when geometry is
+already resident. This can increase loading-screen time on a slow SD card.
+
+Recovery also uses the exact current cell rather than looking up a repeated
+region name, and validates walkable ground plus body clearance before moving.
+It refuses a move if loaded collision cannot establish a safe destination.
+These are proposed source-only discussion topics, pending owner approval and
+physical-device retesting; emulator success is not a hardware performance claim.
+
+Integration status and limits
+
+The combined preview retains our controls, menus, UI and current asset format.
+It adapts selected upstream save ordering, shutdown, view-distance, static culling,
+display/look, custom-class and physical-projectile changes. Main quest and Tribunal
+native checks pass. The follow-up Bloodmoon route passes all 362 assertions with
+no driver, monitor or load/save errors. The expanded feature/mod matrix passes
+74 cases. These bounded checks do not establish universal mod compatibility or
+replace physical-device performance/stereo testing. All work remains local.
+
+Any future public evidence should include a freshly approved source revision,
+small reproducible cases and redacted logs. No game data, converted assets,
+installers, saves, personal paths, network configuration or large game-content
+screenshots are included with this draft. Required source licenses and attribution
+must be retained in any source contribution.
+
+Would these small, independently reviewable feature discussions fit your plans?

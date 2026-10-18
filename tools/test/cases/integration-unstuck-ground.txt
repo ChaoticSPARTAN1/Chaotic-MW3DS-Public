@@ -1,0 +1,18 @@
+# start: Balmora
+2 0 0 0 0 MSG+GOD:2
+.1 0 0 0 0 SCREEN:pclink
+.1 0 0 0 0 TP:-28572:-20675:1010:0
+.1 0 0 0 0 TAP:260:92
+.1 0 0 0 0 TAP:260:92
+1 0 0 0
+.1 0 0 0 0 EXPECT:terrainpenetration:ge:-24+EXPECT:terrainpenetration:le:24
+.1 0 0 0 0 EXPECT:previewgrounded+EXPECT:playerx:ge:-29100+EXPECT:playerx:le:-28000
+.1 0 0 0 0 EXPECT:playery:ge:-21200+EXPECT:playery:le:-20100
+.1 0 0 0 0 EXPECT:terrainpenetration:ge:-24+EXPECT:terrainpenetration:le:24+SHOT
+.1 0 0 0 0 GOTO:Balmora,_Guild_of_Mages
+.1 0 0 0 0 SCREEN:pclink
+.1 0 0 0 0 TAP:260:92
+.1 0 0 0 0 TAP:260:92
+1 0 0 0
+.1 0 0 0 0 EXPECT:previewgrounded+EXPECT:cell:Balmora,_Guild_of_Mages
+.1 0 0 0 0 EXPECT:previewrecoveryrefusal

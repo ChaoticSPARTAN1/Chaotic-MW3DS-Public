@@ -32,8 +32,8 @@ include $(DEVKITARM)/3ds_rules
 #     - <libctru folder>/default_icon.png
 #---------------------------------------------------------------------------------
 TARGET		:=	mw3ds
-APP_TITLE	:=	MW3DS
-APP_DESCRIPTION	:=	Morrowind engine for New 3DS
+APP_TITLE	:=	Chaotic MW3DS Test
+APP_DESCRIPTION	:=	Isolated upstream integration preview
 APP_AUTHOR	:=	mw3ds
 ICON		:=	
 BUILD		:=	build

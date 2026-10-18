@@ -735,7 +735,7 @@ void C3D_TexEnvColor(C3D_TexEnv* env, u32 color) { env->color = color; }
 
 // ---- renderer.cpp's shader: uniform slots by name, as cell.v.pica declares them
 enum { U_PROJECTION = 0, U_MODELVIEW = 4, U_UVOFFSET = 8, U_FOGVEC, U_POSOFFSET, U_POSSCALE, U_UVSCALE, U_TINT, U_LIGHTPOS,
-	U_LIGHTCOLOR };
+	U_LIGHTCOLOR, U_GAMMAEXP };
 
 DVLB_s* DVLB_ParseFile(u32*, u32) { return new DVLB_s(); }
 void DVLB_Free(DVLB_s* d) { delete d; }
@@ -747,7 +747,7 @@ s8 shaderInstanceGetUniformLocation(shaderInstance_s*, const char* name)
 	static const struct { const char* name; int slot; } kSlots[] = { { "projection", U_PROJECTION },
 		{ "modelView", U_MODELVIEW }, { "uvOffset", U_UVOFFSET }, { "fogVec", U_FOGVEC }, { "posOffset", U_POSOFFSET },
 		{ "posScale", U_POSSCALE }, { "uvScale", U_UVSCALE }, { "tint", U_TINT }, { "lightPos", U_LIGHTPOS },
-		{ "lightColor", U_LIGHTCOLOR } };
+		{ "lightColor", U_LIGHTCOLOR }, { "gammaExp", U_GAMMAEXP } };
 	for (auto& s : kSlots)
 		if (strcmp(s.name, name) == 0)
 			return s.slot;
@@ -980,6 +980,8 @@ static ClipV vertexShader(const u8* v)
 		float c = in[2][k] / 255.0f * u[U_TINT][k];
 		if (k < 3)
 			c += u[U_LIGHTCOLOR][k] * fall;
+		if (k < 3 && u[U_GAMMAEXP][0] > 0.0f && u[U_GAMMAEXP][0] != 1.0f)
+			c = powf(std::max(0.001f, c), u[U_GAMMAEXP][0]);
 		o.a[k] = clamp01(c);
 	}
 	o.a[7] = 0.0f;

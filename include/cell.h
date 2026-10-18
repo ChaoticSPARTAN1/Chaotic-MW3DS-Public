@@ -101,6 +101,10 @@ struct Cell
 	std::vector<std::string> textureNames;
 	std::vector<CellBatch> batches;
 	CollisionMesh collision;
+	// Runtime-only union of static batches, upstream 2787785 whole-cell culling.
+	float renderMin[3] = {}, renderMax[3] = {};
+	bool renderBoundsValid = false;
+	size_t renderBoundsBatches = 0;
 	std::vector<CellActor> actors;
 	std::vector<DoorMesh> doors;
 	std::vector<CollisionBox> blockers;

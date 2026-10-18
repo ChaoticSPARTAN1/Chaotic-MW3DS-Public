@@ -12,8 +12,10 @@
 0.3 0 0 0 0 TAP:60:183
 0.3 0 0 0 0 EXPECT:questpins:eq:1
 0.3 0 0 0 0 SCREEN:none
-5 0 0 0 0 MSG
+3600 0 0 0 0 UNTIL:notices:eq:0
+0.3 0 0 0 0 SHOT
 0.5 0 0 0 0 EXPECT:questcompassshown:eq:1
+0.5 0 0 0 0 EXPECT:questcompasshudwidth:eq:238
 0.5 0 0 0 0 EXPECT:questcompasshudart:eq:1
 0.5 0 0 0 0 EXPECT:questcompassplaces:gt:0
 0.3 0 0 0 0 SHOT

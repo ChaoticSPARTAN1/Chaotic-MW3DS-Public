@@ -1,16 +1,17 @@
-# Builds build\mw3ds.cia with the converted game data packed into its RomFS.
-# -HomeArtwork writes build\mw3ds-home-preview.cia separately for private SD testing.
+# Builds build/Chaotic-MW3DS-Integration-Test.cia as an isolated, code-only Test title.
 # New 3DS settings: 178MB app memory mode, bounded regular heap, 804MHz CPU, L2 cache.
-#   -NoData   the program only (~2 MB): the game reads its data from sdmc:/3ds/mw3ds/data
-#             (the whole island copied there by card reader); no Wi-Fi update checks either
-#   -HomeArtwork  use the private HOME Menu icon, banner and title music in a separate CIA
-#   -Data out\world  pack that data (default out\data, the Balmora area)
+# Game assets are loaded from sdmc:/3ds/mw3ds/data and never embedded by this branch.
+# -NoData is retained for command compatibility and is always enabled here.
+# -HomeArtwork uses locally supplied private artwork and banner audio.
+# -Data is retained for command compatibility; no data directory is packaged here.
 param([switch]$NoData, [switch]$HomeArtwork, [switch]$ReuseHomeBanner, [string]$Data = 'out\data',
-      [ValidateRange(1, 65535)][int]$HomeTitleVersion = 2)
+      [ValidateRange(1, 65535)][int]$HomeTitleVersion = 4)
 $ErrorActionPreference = 'Stop'
 if ($HomeArtwork -and -not $NoData) { throw 'Use -HomeArtwork with -NoData for a private SD preview.' }
 if ($ReuseHomeBanner -and -not $HomeArtwork) { throw 'Use -ReuseHomeBanner only with -HomeArtwork.' }
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+# This review branch always builds the isolated Test title without game data.
+$NoData = $true
 . (Join-Path $PSScriptRoot 'env.ps1')
 Set-Location $root
 $stage = [IO.Path]::GetFullPath((Join-Path $root 'build\romfs\data'))
@@ -27,13 +28,14 @@ if ($makeCode -ne 0) {
     exit 1
 }
 
+New-Item -ItemType Directory -Path (Join-Path $build 'romfs') -Force | Out-Null
 if ($NoData) {
     Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
 } else {
     robocopy (Join-Path $root $Data) $stage /MIR /NJH /NJS /NFL /NDL /NP | Out-Null
 }
 $defs = @{
-    APP_TITLE = 'MW3DS'; APP_PRODUCT_CODE = 'CTR-P-MW3D'; APP_UNIQUE_ID = '0xF3D50'
+    APP_TITLE = 'MW3DSTST'; APP_PRODUCT_CODE = 'CTR-P-MW3T'; APP_UNIQUE_ID = '0xF3D51'
     APP_ROMFS = 'build/romfs'; APP_CATEGORY = 'Application'; APP_USE_ON_SD = 'true'; APP_ENCRYPTED = 'false'
     APP_MEMORY_TYPE = 'Application'; APP_SYSTEM_MODE = '64MB'; APP_SYSTEM_MODE_EXT = '178MB'
     APP_CPU_SPEED = '804MHz'; APP_ENABLE_L2_CACHE = 'true'; APP_VERSION_MAJOR = '0'
@@ -51,7 +53,7 @@ if (-not $HomeArtwork) {
     if ($LASTEXITCODE -ne 0) { throw 'Neutral banner build failed.' }
 }
 $iconPath = 'mw3ds.smdh'
-$ciaPath = if ($HomeArtwork) { 'build\mw3ds-home-preview.cia' } else { 'build\mw3ds.cia' }
+$ciaPath = 'build\Chaotic-MW3DS-Integration-Test.cia'
 $bannerTool = Join-Path $root '.tools\bannertool\windows-x86_64\bannertool.exe'
 $bannerMusic = Join-Path $root 'game-files\Data Files\Music\Special\morrowind title.mp3'
 if ($HomeArtwork) {
@@ -71,7 +73,7 @@ if ($HomeArtwork) {
     }
     $bannerPath = 'build\banner-goty.bnr'
     $iconPath = 'build\mw3ds-home.smdh'
-    & $bannerTool makesmdh -s 'MW3DS' -l 'Morrowind on New 3DS' -p 'MW3DS' `
+    & $bannerTool makesmdh -s 'Chaotic MW3DS Test' -l 'Isolated upstream integration test' -p 'Chaotic MW3DS' `
         -f 'visible,allow3d,recordusage,extendedbanner' -i 'assets\mw3ds-home-icon-48.png' -o $iconPath
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $iconPath -PathType Leaf)) {
         throw 'Private HOME icon build failed.'
@@ -84,7 +86,7 @@ if ($HomeArtwork) {
 }
 $args = @('-f', 'cia', '-o', $ciaPath, '-elf', 'mw3ds.elf', '-rsf', 'tools\build\mw3ds.rsf',
           '-icon', $iconPath, '-banner', $bannerPath, '-exefslogo', '-target', 't')
-if ($HomeArtwork) { $args += @('-ver', "$HomeTitleVersion") }
+$args += @('-ver', "$HomeTitleVersion")
 foreach ($k in $defs.Keys) { $args += "-D$k=$($defs[$k])" }
 & (Join-Path (Get-MwEnv 'MW3DS_CTR_TOOLS_DIR' 'the folder with makerom.exe') 'makerom.exe') @args
 $makeromCode = $LASTEXITCODE

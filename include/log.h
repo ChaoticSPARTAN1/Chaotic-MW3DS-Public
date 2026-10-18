@@ -2,7 +2,7 @@
 
 #include <3ds.h>
 
-// Append-only log at sdmc:/3ds/mw3ds/log.txt. Flushed every line so the
+// Append-only log at sdmc:/3ds/chaotic-mw3ds-integration/log.txt. Flushed every line so the
 // file survives crashes and the emulator being killed.
 void logInit();
 // The socket service, started once for the log and the dev updater
@@ -23,6 +23,7 @@ extern const char* volatile g_workerAt;     // the streaming thread's mark
 extern volatile bool g_workerOutOfMemory;   // lets the main thread join a failed stream job
 #define MARK(where) (g_mainAt = (where))
 void watchdogStart();
+void watchdogStop();
 // A finer mark for a scope (a file read, a save write) on this thread's watchdog variable, the old
 // one back when it ends: a hang inside an SD operation names itself in watchdog.txt. Main or
 // streaming thread only (any other thread would write over the streaming thread's mark)

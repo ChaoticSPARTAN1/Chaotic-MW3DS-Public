@@ -2315,7 +2315,10 @@ static void aiSettle(Ref& r)
 // The player's recent footsteps: a point every 120 units walked, numbered as they come. A follower that is held up
 // (the player out of sight behind a rock, or a ledge in the straight way) goes along them, the way the player went
 // (OpenMW steers with a navigation mesh; the wilds have none here)
-static const int kTrailMax = 48;
+// Keep a walked route across the resident exterior neighbourhood. The former
+// 48 steps expired around 5,760 units: a slower follower could lose the safe
+// way round a hill while still active within the 6,000-unit actor range.
+static const int kTrailMax = 256;
 static float sTrail[kTrailMax][3];
 static unsigned sTrailNum[kTrailMax];
 static int sTrailCount = 0, sTrailHead = 0;      // points kept, and the slot of the next one

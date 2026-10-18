@@ -176,6 +176,7 @@ int shaderProgramInit(shaderProgram_s* p);
 int shaderProgramFree(shaderProgram_s* p);
 int shaderProgramSetVsh(shaderProgram_s* p, DVLE_s* dvle);
 s8 shaderInstanceGetUniformLocation(shaderInstance_s* si, const char* name);
+inline void C3D_BoolUnifSet(int, int, bool) {} // Gamma is represented by its captured exponent in native draws.
 
 bool C3D_Init(size_t);
 void C3D_Fini();

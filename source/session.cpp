@@ -37,7 +37,7 @@ static bool safePackName(const std::string& name)
 static std::vector<std::string> availablePacks()
 {
 	std::vector<std::string> packs(1, ""); // default CIA or SD data
-	const char* root = "sdmc:/3ds/mw3ds/packs";
+	const char* root = "sdmc:/3ds/chaotic-mw3ds-integration/packs";
 	DIR* dir = opendir(root);
 	if (!dir) return packs;
 	while (struct dirent* entry = readdir(dir))
@@ -64,8 +64,8 @@ static std::vector<std::string> availablePacks()
 bool Session::saveSelectedPack(const std::string& name)
 {
 	if (!name.empty() && !safePackName(name)) return false;
-	mkdir("sdmc:/3ds/mw3ds", 0777);
-	FILE* file = fopen("sdmc:/3ds/mw3ds/active-pack.txt", "wb");
+	mkdir("sdmc:/3ds/chaotic-mw3ds-integration", 0777);
+	FILE* file = fopen("sdmc:/3ds/chaotic-mw3ds-integration/active-pack.txt", "wb");
 	if (!file) return false;
 	int wrote = fprintf(file, "%s\n", name.c_str());
 	int closed = fclose(file);
@@ -237,7 +237,7 @@ bool Session::start(const char* dataDir, const std::string& startCell, const cha
 	packChoices = availablePacks();
 	packChoiceScroll = 0;
 	loadedPack.clear();
-	const std::string prefix = "sdmc:/3ds/mw3ds/packs/";
+	const std::string prefix = "sdmc:/3ds/chaotic-mw3ds-integration/packs/";
 	std::string dir = dataDir;
 	if (dir.rfind(prefix, 0) == 0 && dir.size() > prefix.size() + 5 && dir.substr(dir.size() - 5) == "/data")
 		loadedPack = dir.substr(prefix.size(), dir.size() - prefix.size() - 5);
@@ -838,24 +838,31 @@ float Session::stereoTarget(float slider, float dt)
 
 // Outdoors, the fog (and with it what is drawn) closes in while a frame's work runs past 30 fps
 // and eases back out once there is room again; indoors the view stays whole
-void Session::adaptView(float workMs)
+void Session::adaptView(float workMs, float frameMs)
 {
+	u64 tick = svcGetSystemTick();
+	if (frameMs <= 0.0f)
+		frameMs = adaptTick ? (float)(tick - adaptTick) * 1000.0f / SYSCLOCK_ARM11 : workMs;
+	adaptTick = tick;
 	// One long frame (a cell arriving) shouldn't shrink the view: each counts at most as a slow one
 	workCost += (fminf(workMs, 45.0f) - workCost) * 0.1f;
-	if (w.current < 0 || w.cells[w.current].interior)
+	frameCost += (fminf(frameMs, 45.0f) - frameCost) * 0.1f;
+	if (!dynamicView || w.current < 0 || w.cells[w.current].interior)
 	{
 		viewScale = 1.0f;
 		return;
 	}
-	if (workCost > 34.0f)
+	if (frameCost > 34.5f)
 		viewScale = fmaxf(kMinViewScale, viewScale - 0.004f);
-	else if (workCost < 30.0f)
+	else if (workCost < 27.0f)
 		viewScale = fminf(1.0f, viewScale + 0.002f);
 }
 
-static const char* kSettingsPath = "sdmc:/3ds/mw3ds/settings.txt";
+static const char* kSettingsPath = "sdmc:/3ds/chaotic-mw3ds-integration/settings.txt";
 int g_controlLayout = CONTROLS_XBOX;
 bool g_faceButtonsSwapped = false;
+int g_lookSpeed = 100;
+bool g_invertY = false;
 
 void Session::captureBugReport()
 {
@@ -991,14 +998,14 @@ void Session::drawPcLink()
 		if (!pcLinkUnstuckConfirm)
 		{
 			pcLinkUnstuckConfirm = true;
-			notifyBrief("Tap Unstuck again to move to this cell's entry.");
+			notifyBrief("Tap Unstuck again to find nearby safe ground.");
 		}
 		else
 		{
 			pcLinkUnstuckConfirm = false;
 			bool ready = unstuckFromBugIt();
 			if (ready) closeScreen();
-			notifyBrief(ready ? "Moving to the cell entry." : "No safe cell entry is available.");
+			notifyBrief(ready ? "Checking nearby safe ground..." : "No recovery area is available.");
 		}
 	}
 	bool linkEnabled = remoteAssistEnabled();
@@ -1041,20 +1048,14 @@ void Session::drawPcLink()
 bool Session::unstuckFromBugIt()
 {
 	if (w.current < 0 || w.current >= (int)w.cells.size()) return false;
-	travelCell = -1;
+	// Region names repeat across many exterior grid cells. Never resolve recovery
+	// through testGoto(name), which could choose a different cell or an unsafe spawn.
+	travelCell = w.current;
 	travelToSpawn = false;
-	const LevelCell& cell = w.cells[w.current];
-	if (!cell.interior && cell.name.empty())
-	{
-		travelCell = w.current;
-		travelPos[0] = (cell.gx + 0.5f) * 8192.0f;
-		travelPos[1] = (cell.gy + 0.5f) * 8192.0f;
-		travelPos[2] = 0.0f;
-		travelYaw = w.player.yaw;
-		travelToSpawn = true;
-	}
-	else testGoto(cell.name);
-	return travelCell >= 0;
+	travelRecovery = true;
+	memcpy(travelPos, w.player.feet, sizeof(travelPos));
+	travelYaw = w.player.yaw;
+	return true;
 }
 
 void Session::loadEspSettings()
@@ -1067,7 +1068,7 @@ bool Session::readEspChoices(std::unordered_set<std::string>& choices) const
 	choices.clear();
 	const std::string name = loadedPack.empty() ? "default" : loadedPack;
 	if (!safePackName(name)) return false;
-	const std::string path = "sdmc:/3ds/mw3ds/disabled-esps-" + name + ".txt";
+	const std::string path = "sdmc:/3ds/chaotic-mw3ds-integration/disabled-esps-" + name + ".txt";
 	FILE* file = fopen(path.c_str(), "rb");
 	if (!file) file = fopen((path + ".bak").c_str(), "rb");
 	if (!file) return true;
@@ -1114,7 +1115,7 @@ bool Session::saveEspChoices()
 	if (!espChoiceError.empty()) return false;
 	for (const auto& id : espPendingDisabled) if (!validEspId(id))
 	{ espChoiceError = "A plugin choice has an invalid ID."; return false; }
-	const std::string path = "sdmc:/3ds/mw3ds/disabled-esps-" + name + ".txt";
+	const std::string path = "sdmc:/3ds/chaotic-mw3ds-integration/disabled-esps-" + name + ".txt";
 	const std::string temporary = path + ".tmp", backup = path + ".bak";
 	auto exists = [](const std::string& file) { FILE* input = fopen(file.c_str(), "rb");
 		if (!input) return false; fclose(input); return true; };
@@ -1166,6 +1167,11 @@ void Session::loadSettings()
 		else if (strncmp(line, "qa.pc_hud=", 10) == 0) pcLinkHudVisible = atoi(line + 10) != 0;
 		else if (strncmp(line, "controls=classic", 16) == 0) g_controlLayout = CONTROLS_CLASSIC;
 		else if (strncmp(line, "controls.face_swap=", 19) == 0) g_faceButtonsSwapped = atoi(line + 19) != 0;
+		else if (strncmp(line, "lookspeed=", 10) == 0) g_lookSpeed = std::max(25, std::min(300, atoi(line + 10)));
+		else if (strncmp(line, "invertlook=", 11) == 0) g_invertY = atoi(line + 11) != 0;
+		else if (strncmp(line, "gamma=", 6) == 0) gammaPercent = std::max(80, std::min(180, atoi(line + 6)));
+		else if (strncmp(line, "subtitles=", 10) == 0) subtitlesEnabled = atoi(line + 10) != 0;
+		else if (strncmp(line, "dynamicview=", 12) == 0) dynamicView = atoi(line + 12) != 0;
 		else if (strncmp(line, "combat=gbac", 11) == 0) combatMode = COMBAT_GBAC;
 		else if (strncmp(line, "numbers=on", 10) == 0) hitIndicators = true;
 		else if (strncmp(line, "numbers=off", 11) == 0) hitIndicators = false;
@@ -1243,6 +1249,8 @@ void Session::saveSettings()
 	fprintf(f, "qa.pc_hud=%d\n", pcLinkHudVisible ? 1 : 0);
 	fprintf(f, "controls=%s\n", g_controlLayout == CONTROLS_CLASSIC ? "classic" : "xbox");
 	fprintf(f, "controls.face_swap=%d\n", g_faceButtonsSwapped ? 1 : 0);
+	fprintf(f, "lookspeed=%d\ninvertlook=%d\ngamma=%d\nsubtitles=%d\ndynamicview=%d\n",
+		g_lookSpeed, g_invertY ? 1 : 0, gammaPercent, subtitlesEnabled ? 1 : 0, dynamicView ? 1 : 0);
 	fprintf(f, "combat=%s\n", combatMode == COMBAT_GBAC ? "gbac" : "vanilla");
 	fprintf(f, "numbers=%s\n", hitIndicators ? "on" : "off");
 	fprintf(f, "movement.overloaded_crawl=%d\n", overloadedCrawl ? 1 : 0);
@@ -1277,6 +1285,8 @@ void Session::finishTravel()
 {
 	int dest = travelCell;
 	travelCell = -1;
+	const bool recovering = travelRecovery;
+	travelRecovery = false;
 	bool takeFollowers = travelTakeFollowers;
 	travelTakeFollowers = true;
 	int magickaCost = travelMagickaCost;
@@ -1352,6 +1362,28 @@ void Session::finishTravel()
 	}
 	float eye[3] = { travelPos[0], travelPos[1], travelPos[2] + PLAYER_EYE_HEIGHT };
 	Scene scene = w.scene();
+	if (recovering)
+	{
+		float safe[3];
+		const float rise = w.cells[dest].interior ? 128.0f : 4096.0f;
+		bool found = playerRecoveryGround(scene, travelPos, rise, 4096.0f, safe);
+		if (!found)
+		{
+			const float* spawn = w.here().spawn;
+			float fallback[3] = {spawn[0], spawn[1], spawn[2] - PLAYER_EYE_HEIGHT};
+			found = playerRecoveryGround(scene, fallback, 128.0f, 2048.0f, safe);
+		}
+		if (!found)
+		{
+			memcpy(w.player.feet, fromFeet, sizeof(fromFeet)); w.player.yaw = fromYaw;
+			notifyBrief("No clear floor found. Your position was not changed.");
+			logf("recovery: refused unsafe destination in %s", w.cells[dest].file.c_str());
+			return;
+		}
+		for (int k = 0; k < 3; ++k) eye[k] = safe[k];
+		eye[2] += PLAYER_EYE_HEIGHT;
+		logf("recovery: verified ground in %s at %.0f %.0f %.0f", w.cells[dest].file.c_str(), safe[0], safe[1], safe[2]);
+	}
 	playerSpawn(w.player, scene, eye, travelYaw, 0.0f);
 	for (size_t k = 0; k < followers.size(); k++)
 	{
@@ -1392,6 +1424,12 @@ void Session::setText(bool confirmed, const std::string& text)
 	if (!confirmed)
 		return;
 	bool blank = text.find_first_not_of(' ') == std::string::npos;
+	if (kind == TEXT_CLASSNAME || kind == TEXT_CLASSDESC)
+	{
+		if (kind == TEXT_CLASSNAME && !blank) classDraft.name = text.substr(0, 128);
+		if (kind == TEXT_CLASSDESC) classDraft.desc = blank ? "" : text.substr(0, 4096);
+		return;
+	}
 	if (kind == TEXT_MAKENAME && !blank)
 	{
 		makeName = text;
@@ -1545,6 +1583,8 @@ void Session::setText(bool confirmed, const std::string& text)
 
 std::string Session::textNow()
 {
+	if (wantText == TEXT_CLASSNAME || wantText == TEXT_CLASSDESC)
+		return wantText == TEXT_CLASSNAME ? classDraft.name : classDraft.desc;
 	return wantText == TEXT_SEARCH ? journalSearch : wantText == TEXT_CONSOLE ? consoleInput
 		: wantText == TEXT_PC_LINK_HOST ? []() { char server[48] = {}; if (!remoteAssistServer(server, sizeof(server))) return std::string(); std::string host(server); return host.substr(0, host.find(':')); }()
 		: wantText == TEXT_MAP_SEARCH ? mapSearch : wantText == TEXT_MAP_NOTE ? "" : makeName;
@@ -1733,7 +1773,7 @@ void Session::executeConsole(const std::string& input)
 			say("tgm / ToggleGodMode : on or off");
 			say("tcl / ToggleCollision : walk through walls");
 			say("player->SetHealth value : set health");
-			say("unstuck / fixme : move to cell entry");
+			say("unstuck / fixme : find nearby safe ground");
 			say("fillmap : reveal all world map cells");
 			say("getpos / getcell : current location");
 			say("set <global> to <number>; show <global>");
@@ -1899,7 +1939,7 @@ void Session::executeConsole(const std::string& input)
 	{
 		if (!refId.empty() || args.size() != 1) { say("Usage: unstuck (or fixme)"); return; }
 		if (!unstuckFromBugIt()) { say("No safe entry found for this cell."); return; }
-		say("Moving to the cell entry.");
+		say("Checking nearby safe ground...");
 		closeScreen();
 		return;
 	}
@@ -2337,7 +2377,7 @@ bool Session::worldPaused() const
 	switch (screen)
 	{
 	case SCR_INVENTORY: case SCR_MAGIC: case SCR_SPELLS: case SCR_STATS: case SCR_MAP: case SCR_JOURNAL:
-	case SCR_SAVES: case SCR_OPTIONS: case SCR_PC_LINK: case SCR_CONTROLS: case SCR_MODS: case SCR_PLUGINS: case SCR_PACKS: case SCR_PACK_ORDER: case SCR_CONSOLE: case SCR_PHYSICS: case SCR_VOICE: case SCR_GAMEMENU: case SCR_BOOK: case SCR_CONTAINER:
+	case SCR_DISPLAY_LOOK: case SCR_SAVES: case SCR_OPTIONS: case SCR_PC_LINK: case SCR_CONTROLS: case SCR_MODS: case SCR_PLUGINS: case SCR_PACKS: case SCR_PACK_ORDER: case SCR_CONSOLE: case SCR_PHYSICS: case SCR_VOICE: case SCR_GAMEMENU: case SCR_BOOK: case SCR_CONTAINER:
 		return true;
 	default:
 		return false;
@@ -3727,6 +3767,7 @@ void Session::say(int ref, const std::string& file, const std::string& text)
 	{
 		std::string who = ref >= 0 && w.refs[ref].actor >= 0 ? w.game.actors[w.refs[ref].actor].name + ": " : "";
 		subtitle = who + caption;
+		subtitleSpoken = channel >= 0;
 		subtitleUntil = w.time + fmaxf(duration, 1.0f + caption.size() * 0.06f) + 0.5f;
 	}
 }
@@ -4261,6 +4302,10 @@ void Session::monitorActors(float dt)
 		float leaderDist = w.distanceToPlayer(i);
 		if (fighting && r.duelFoe >= 0 && r.duelFoe < (int)w.refs.size())
 			leaderDist = hypotf(w.refs[r.duelFoe].pos[0] - r.pos[0], w.refs[r.duelFoe].pos[1] - r.pos[1]);
+		// Distant combat first retries a blocked path, then retreats or abandons
+		// it after eight seconds (npcCombat). Measure persistent failure after
+		// that recovery window, rather than reporting during its normal retry.
+		if (fighting && leaderDist > 1500.0f && r.chaseStill < 8.0f) going = false;
 		if ((r.aiPackage == AIPKG_FOLLOW || r.aiPackage == AIPKG_ESCORT) && !fighting && r.aiTarget != "player"
 			&& !r.aiTarget.empty())
 		{

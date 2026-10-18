@@ -9,20 +9,20 @@
 
 namespace
 {
-std::string g_autosavePath = "sdmc:/3ds/mw3ds/save.json";
-std::string g_saveDir = "sdmc:/3ds/mw3ds/saves";
+std::string g_autosavePath = "sdmc:/3ds/chaotic-mw3ds-integration/save.json";
+std::string g_saveDir = "sdmc:/3ds/chaotic-mw3ds-integration/saves";
 std::string g_packRoot;
 }
 
 void savesSetPack(const std::string& pack)
 {
 	// The pack selector accepts only a single safe directory component.
-	g_packRoot = pack.empty() ? "" : "sdmc:/3ds/mw3ds/pack-save/" + pack;
-	g_autosavePath = g_packRoot.empty() ? "sdmc:/3ds/mw3ds/save.json" : g_packRoot + "/save.json";
-	g_saveDir = g_packRoot.empty() ? "sdmc:/3ds/mw3ds/saves" : g_packRoot + "/saves";
+	g_packRoot = pack.empty() ? "" : "sdmc:/3ds/chaotic-mw3ds-integration/pack-save/" + pack;
+	g_autosavePath = g_packRoot.empty() ? "sdmc:/3ds/chaotic-mw3ds-integration/save.json" : g_packRoot + "/save.json";
+	g_saveDir = g_packRoot.empty() ? "sdmc:/3ds/chaotic-mw3ds-integration/saves" : g_packRoot + "/saves";
 	if (!g_packRoot.empty())
 	{
-		mkdir("sdmc:/3ds/mw3ds/pack-save", 0777);
+		mkdir("sdmc:/3ds/chaotic-mw3ds-integration/pack-save", 0777);
 		mkdir(g_packRoot.c_str(), 0777);
 	}
 }
@@ -41,12 +41,27 @@ static std::string formatTime(u64 ms)
 	return buf;
 }
 
+static bool readInfo(const std::string& path, SaveInfo& out);
+static std::vector<std::string> jsonFiles(const std::string& dir);
+
 void writeSaveMeta(const char* savePath, const std::string& name, const std::string& place, int level, u64 timeMs)
 {
+	// Upstream bdaeba8: order survives a reset clock. Our list combines manual
+	// saves and autosaves, so both receive a count. Include the overwritten slot
+	// to keep the sequence increasing when repeatedly saving into the same slot.
+	u64 order = 0;
+	SaveInfo old;
+	if (readInfo(autosavePath(), old)) order = old.order;
+	for (const auto& path : jsonFiles(g_saveDir))
+	{
+		SaveInfo item;
+		if (readInfo(path, item) && item.order > order) order = item.order;
+	}
+	++order;
 	std::string meta = std::string(savePath) + ".meta";
 	if (FILE* f = fopen(meta.c_str(), "w"))
 	{
-		fprintf(f, "%s\t%s\t%d\t%llu\n", name.c_str(), place.c_str(), level, timeMs);
+		fprintf(f, "%s\t%s\t%d\t%llu\t%llu\n", name.c_str(), place.c_str(), level, timeMs, order);
 		fclose(f);
 	}
 }
@@ -56,6 +71,7 @@ static bool readInfo(const std::string& path, SaveInfo& out)
 	struct stat st;
 	if (stat(path.c_str(), &st) != 0)
 		return false;
+	out = SaveInfo{};
 	out.path = path;
 	out.title = path.substr(path.find_last_of('/') + 1);
 	// Older saves have no .meta file. Use their file time so they still appear
@@ -69,9 +85,9 @@ static bool readInfo(const std::string& path, SaveInfo& out)
 	if (fgets(line, sizeof(line), f))
 	{
 		line[strcspn(line, "\r\n")] = 0;
-		char* fields[4] = {};
+		char* fields[5] = {};
 		int n = 0;
-		for (char* p = line; n < 4; n++)
+		for (char* p = line; n < 5; n++)
 		{
 			fields[n] = p;
 			char* tab = strchr(p, '\t');
@@ -92,6 +108,7 @@ static bool readInfo(const std::string& path, SaveInfo& out)
 			u64 recorded = strtoull(fields[3], nullptr, 10);
 			if (recorded) out.time = recorded;
 		}
+		if (n >= 5) out.order = strtoull(fields[4], nullptr, 10);
 	}
 	fclose(f);
 	return true;
@@ -130,6 +147,7 @@ std::vector<SaveInfo> savesList(const char* dataDir)
 			mine.push_back(s);
 	}
 	std::sort(mine.begin(), mine.end(), [](const SaveInfo& a, const SaveInfo& b) {
+		if (a.order != b.order) return a.order > b.order;
 		if (a.time != b.time) return a.time > b.time;
 		return a.path > b.path;
 	});
@@ -158,10 +176,10 @@ std::vector<SaveInfo> savesList(const char* dataDir)
 std::string saveNewPath()
 {
 	mkdir("sdmc:/3ds", 0777);
-	mkdir("sdmc:/3ds/mw3ds", 0777);
+	mkdir("sdmc:/3ds/chaotic-mw3ds-integration", 0777);
 	if (!g_packRoot.empty())
 	{
-		mkdir("sdmc:/3ds/mw3ds/pack-save", 0777);
+		mkdir("sdmc:/3ds/chaotic-mw3ds-integration/pack-save", 0777);
 		mkdir(g_packRoot.c_str(), 0777);
 	}
 	mkdir(g_saveDir.c_str(), 0777);
