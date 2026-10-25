@@ -1,4 +1,4 @@
-"""Chaotic MW2DS Converter: native, local-only desktop front end."""
+"""Chaotic MW3DS Converter: native, local-only desktop front end."""
 from __future__ import annotations
 
 import argparse
@@ -225,7 +225,7 @@ class Converter(tk.Tk):
             chosen = filedialog.askopenfilename(title="Select trusted main-build CIA", filetypes=[("CIA installer", "*.cia")])
         elif key == "output":
             parent = filedialog.askdirectory(title="Choose parent folder for a NEW installation package")
-            chosen = str(Path(parent) / "Chaotic-MW2DS-Package") if parent else ""
+            chosen = str(Path(parent) / "Chaotic-MW3DS-Package") if parent else ""
         else:
             chosen = filedialog.askdirectory(title="Select GOTY installation" if key == "game" else "Select unpacked mods folder")
         if chosen:

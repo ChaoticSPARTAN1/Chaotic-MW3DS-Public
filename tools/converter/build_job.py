@@ -13,7 +13,7 @@ import sys
 import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
-TITLE = "Chaotic MW2DS Converter"
+TITLE = "Chaotic MW3DS Converter"
 MAIN_TITLE = "000400000F3D5000"
 
 

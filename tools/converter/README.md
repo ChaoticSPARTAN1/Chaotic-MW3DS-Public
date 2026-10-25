@@ -1,6 +1,6 @@
-# Chaotic MW2DS Converter
+# Chaotic MW3DS Converter
 
-Run `Chaotic-MW2DS-Converter.cmd` from the checkout. Requires Python with Tk;
+Run `Chaotic-MW3DS-Converter.cmd` from the checkout. Requires Python with Tk;
 install `requirements.txt` into your local virtual environment for
 game conversion. Pillow improves the optional artwork preview.
 
@@ -20,7 +20,7 @@ Structural validation is not a trust or
 signature guarantee.
 
 Settings, manifests, staging files and logs live in the operating system's local
-application-data folder under `Chaotic MW2DS Converter`, outside source control.
+application-data folder under `Chaotic MW3DS Converter`, outside source control.
 Displayed converter logs replace selected input paths with labels. The underlying
 conversion manifest and diagnostic log remain private local files.
 

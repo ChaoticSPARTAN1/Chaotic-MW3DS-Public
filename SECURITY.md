@@ -15,7 +15,7 @@ Private-only policy is in VISIBILITY_POLICY.md and REPOSITORY_POLICY.json.
 
 ## Converter privacy and upload gates
 
-Chaotic MW2DS Converter keeps folder choices, manifests, staging files and logs
+Chaotic MW3DS Converter keeps folder choices, manifests, staging files and logs
 in OS local application storage outside Git. Artwork previews and engine CIAs
 are local inputs. The installation output contains owned assets and must never
 be uploaded. Preview mode uses generic folder placeholders for screenshots.
