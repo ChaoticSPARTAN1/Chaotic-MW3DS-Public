@@ -11,6 +11,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from build_job import ROOT, TITLE, home_icon_ppm, redact, run_job, state_dir
+from catalog_model import COMPATIBILITY, default_plugins, load_catalog, scan_sources, source_status
 
 BG, PANEL, INPUT = "#171411", "#241f19", "#30281f"
 TEXT, GOLD, MUTED, RUST = "#f3e7ce", "#c7a16a", "#c9b899", "#784c36"
@@ -21,7 +22,7 @@ class Converter(tk.Tk):
         super().__init__()
         self.preview, self.busy = preview, False
         self.events = queue.Queue()
-        self.title(TITLE)
+        self.title(TITLE + " — Prototype / WIP")
         self.configure(bg=BG)
         self.geometry(f"1060x{min(930, self.winfo_screenheight() - 100)}")
         self.minsize(1020, min(820, self.winfo_screenheight() - 100))
@@ -30,6 +31,16 @@ class Converter(tk.Tk):
         self.option_add("*selectForeground", TEXT)
         self.values = {name: tk.StringVar() for name in ("game", "mods", "cia", "output", "plugins", "artwork")}
         self.modular = tk.BooleanVar(value=True)
+        self.use_defaults = tk.BooleanVar(value=True)
+        self.catalog_rows = load_catalog()
+        self.default_plugin_count = sum(row["default"] and row["kind"] == "plugin" for row in self.catalog_rows)
+        lua_count = sum(row["default"] and row["kind"] == "lua" for row in self.catalog_rows)
+        disabled_count = sum(not row["default"] for row in self.catalog_rows)
+        self.mod_sources = {}
+        self.mods_scanned = False
+        self.catalog_window = None
+        self.default_status = tk.StringVar(value=f"Default reference: {self.default_plugin_count} plugins, "
+                                          f"{lua_count} partial Lua/native integrations, {disabled_count} disabled entries.")
         self.progress_text = tk.StringVar(value="Ready to choose your files")
         self.controls = []
         if not preview:
@@ -62,6 +73,8 @@ class Converter(tk.Tk):
                 self.values[key].set(value)
             self.progress_text.set("Design preview · conversion is disabled")
         self.make_ui()
+        if not preview and self.values["mods"].get():
+            self.refresh_mods()
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.after(100, self.poll)
 
@@ -97,9 +110,15 @@ class Converter(tk.Tk):
         self.bind("<MouseWheel>", lambda event: canvas.yview_scroll(-int(event.delta / 120), "units"))
         header = tk.Frame(content, bg=BG)
         header.pack(fill="x", padx=30, pady=(16, 12))
-        self.label(header, "CHAOTIC", font=("Cambria", 11, "bold"), color=GOLD).pack(anchor="w")
+        self.label(header, "CHAOTIC   ·   PROTOTYPE / WORK IN PROGRESS", font=("Cambria", 11, "bold"), color=GOLD).pack(anchor="w")
         self.label(header, TITLE, font=("Cambria", 28), color=TEXT).pack(anchor="w", pady=(2, 5))
         self.label(header, "Bring your Morrowind GOTY world to your handheld.", color=MUTED).pack(anchor="w")
+        self.label(header, "Successful conversion does not guarantee mod compatibility. Custom native ports are partial; "
+                   "this GUI does not enable OpenMW Lua. Other installed mods are not automatically carried forward.",
+                   wraplength=950, justify="left", color=TEXT).pack(anchor="w", pady=(10, 7))
+        catalog_button = self.button(header, "Default mod catalog & compatibility limits", self.open_catalog)
+        catalog_button.pack(anchor="w")
+        self.controls.remove(catalog_button)  # Read-only information remains available in preview and during work.
         tk.Frame(content, bg=RUST, height=2).pack(fill="x", padx=30)
 
         body = tk.Frame(content, bg=BG)
@@ -159,8 +178,17 @@ class Converter(tk.Tk):
                          disabledforeground=MUTED)
         entry.pack(side="left", fill="x", expand=True, padx=10, ipady=7)
         self.controls.append(entry)
-        self.label(options, "Separate .esp / .esm names with semicolons. Leave blank for GOTY only. Lua mods need compatibility review.",
+        self.label(options, "Separate .esp / .esm names with semicolons. Leave blank for GOTY only. Review the default catalog before changing mods.",
                    color=MUTED, font=("Segoe UI", 9)).pack(anchor="w")
+        defaults = tk.Checkbutton(options, text="Select available default plugins when I choose a mods folder",
+                                  variable=self.use_defaults, bg=BG, fg=TEXT, disabledforeground=TEXT,
+                                  activebackground=BG, activeforeground=TEXT, selectcolor=INPUT,
+                                  bd=0, highlightthickness=0)
+        defaults.pack(anchor="w", pady=(8, 0))
+        self.controls.append(defaults)
+        self.button(options, "Use available defaults", lambda: self.refresh_mods(apply_defaults=True)).pack(anchor="w", pady=(5, 3))
+        tk.Label(options, textvariable=self.default_status, bg=BG, fg=MUTED, anchor="w",
+                 justify="left", wraplength=950, font=("Segoe UI", 9)).pack(anchor="w")
         check = tk.Checkbutton(options, text="Keep plugin choices available in the game’s Mods menu",
                                variable=self.modular, bg=BG, fg=TEXT, activebackground=BG,
                                activeforeground=TEXT, disabledforeground=TEXT,
@@ -185,7 +213,7 @@ class Converter(tk.Tk):
         self.log_widget = tk.Text(footer, height=4, bg=BG, fg=MUTED, font=("Consolas", 9),
                                   bd=0, relief="flat", wrap="word", state="disabled")
         self.log_widget.pack(fill="both", expand=True)
-        self.append("Settings and logs stay on this PC. Share source code only — never game data or installers.")
+        self.append("PROTOTYPE / WIP · Review mod compatibility before conversion. Settings and logs stay on this PC.")
         if self.preview:
             for control in self.controls:
                 control.configure(state="disabled")
@@ -220,6 +248,118 @@ class Converter(tk.Tk):
             return
         self.icon_label.configure(image=self.home_icon, text="", width=96, height=96)
 
+    def refresh_mods(self, apply_defaults=False):
+        value = self.values["mods"].get().strip()
+        try:
+            self.mod_sources = scan_sources(Path(value) if value else None)
+            self.mods_scanned = bool(value)
+        except (OSError, ValueError) as error:
+            self.mod_sources = {}
+            self.mods_scanned = False
+            self.default_status.set("Mod folder could not be scanned. Choose an existing unpacked mods folder.")
+            if apply_defaults:
+                messagebox.showerror(TITLE, "Choose an existing unpacked mods folder before applying defaults.")
+            return
+        available = default_plugins(self.catalog_rows, self.mod_sources)
+        missing = sum(row["default"] and row["kind"] == "plugin" and
+                      not self.mod_sources.get(row["filename"].casefold()) for row in self.catalog_rows)
+        self.default_status.set(f"{len(available)} of {self.default_plugin_count} default plugins available; {missing} not supplied. "
+                                "Lua entries are reference only and are not enabled by this GUI.")
+        if apply_defaults:
+            if not self.mods_scanned:
+                messagebox.showinfo(TITLE, "Choose your unpacked mods folder first. The catalog does not bundle mod files.")
+                return
+            self.values["plugins"].set("; ".join(available))
+        if self.catalog_window is not None and self.catalog_window.winfo_exists():
+            self.populate_catalog()
+
+    def open_catalog(self):
+        if self.catalog_window is not None and self.catalog_window.winfo_exists():
+            self.catalog_window.lift()
+            return
+        window = self.catalog_window = tk.Toplevel(self)
+        window.title("Chaotic MW3DS — Default mods & compatibility — Prototype / WIP")
+        window.configure(bg=BG)
+        window.geometry(f"1000x{min(830, self.winfo_screenheight() - 100)}")
+        window.minsize(920, 680)
+        window.transient(self)
+        self.label(window, "DEFAULT MOD CATALOG   ·   PROTOTYPE / WIP", color=GOLD,
+                   font=("Cambria", 17)).pack(anchor="w", padx=20, pady=(16, 6))
+        self.label(window, "Reference lists what is in the development profile. Mod files are not bundled. "
+                   "“Found” confirms a source file exists, not that it is compatible.",
+                   wraplength=940, justify="left").pack(anchor="w", padx=20, pady=(0, 10))
+        style = ttk.Style(self)
+        style.configure("Catalog.TNotebook", background=BG, borderwidth=0)
+        style.configure("Catalog.TNotebook.Tab", background=INPUT, foreground=TEXT, padding=(14, 9))
+        style.map("Catalog.TNotebook.Tab", background=[("selected", GOLD)], foreground=[("selected", BG)])
+        tabs = ttk.Notebook(window, style="Catalog.TNotebook")
+        tabs.pack(fill="both", expand=True, padx=20, pady=(0, 14))
+        listing, limits = tk.Frame(tabs, bg=PANEL), tk.Frame(tabs, bg=PANEL)
+        tabs.add(listing, text="Default mods & native ports")
+        tabs.add(limits, text="Compatibility & limitations")
+        table = tk.Frame(listing, bg=PANEL)
+        table.pack(fill="both", expand=True, padx=10, pady=10)
+        style.configure("Catalog.Treeview", background=INPUT, fieldbackground=INPUT, foreground=TEXT,
+                        rowheight=28, font=("Segoe UI", 10))
+        style.configure("Catalog.Treeview.Heading", background=PANEL, foreground=TEXT,
+                        font=("Segoe UI", 10, "bold"))
+        style.map("Catalog.Treeview", background=[("selected", GOLD)], foreground=[("selected", BG)])
+        self.catalog_tree = ttk.Treeview(table, columns=("name", "transfer", "source", "default"),
+                                        show="headings", height=12, style="Catalog.Treeview")
+        for column, label, width in (("name", "Mod / feature", 280), ("transfer", "Transfer status", 290),
+                                     ("source", "Local source", 210), ("default", "Reference", 90)):
+            self.catalog_tree.heading(column, text=label)
+            self.catalog_tree.column(column, width=width, minwidth=70)
+        scroll = ttk.Scrollbar(table, orient="vertical", command=self.catalog_tree.yview)
+        self.catalog_tree.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        self.catalog_tree.pack(side="left", fill="both", expand=True)
+        self.catalog_detail = tk.Text(listing, bg=BG, fg=TEXT, font=("Segoe UI", 10),
+                                      height=7, wrap="word", relief="flat", padx=12, pady=10,
+                                      state="disabled")
+        self.catalog_detail.pack(fill="x", padx=10, pady=(0, 10))
+        self.catalog_tree.bind("<<TreeviewSelect>>", self.show_catalog_detail)
+        text = tk.Text(limits, bg=PANEL, fg=TEXT, font=("Segoe UI", 11), wrap="word",
+                       padx=18, pady=18, relief="flat")
+        text_scroll = ttk.Scrollbar(limits, orient="vertical", command=text.yview)
+        text.configure(yscrollcommand=text_scroll.set)
+        text_scroll.pack(side="right", fill="y")
+        text.pack(fill="both", expand=True)
+        text.insert("1.0", COMPATIBILITY)
+        text.configure(state="disabled")
+        self.populate_catalog()
+
+    def populate_catalog(self):
+        self.catalog_tree.delete(*self.catalog_tree.get_children())
+        self.displayed_mods = self.catalog_rows[:]
+        known = {row["filename"].casefold() for row in self.catalog_rows}
+        for name, sources in self.mod_sources.items():
+            if name in known or name in {"morrowind.esm", "tribunal.esm", "bloodmoon.esm"}:
+                continue
+            self.displayed_mods.append(dict(name=sources[0].name, filename=sources[0].name,
+                kind="lua" if name.endswith(".omwscripts") else "plugin", default=False,
+                transfer="Unreviewed — compatibility unknown", coverage="No classification in the default catalog.",
+                limits="Requires a separate dependency, scripting and gameplay review. Conversion success does not guarantee compatibility."))
+        for i, row in enumerate(self.displayed_mods):
+            self.catalog_tree.insert("", "end", iid=str(i), values=(row["name"], row["transfer"],
+                source_status(row, self.mod_sources, self.mods_scanned), "Enabled" if row["default"] else "Not enabled"))
+        if self.displayed_mods:
+            self.catalog_tree.selection_set("0")
+            self.show_catalog_detail()
+
+    def show_catalog_detail(self, event=None):
+        selection = self.catalog_tree.selection()
+        if not selection:
+            return
+        row = self.displayed_mods[int(selection[0])]
+        text = (f"{row['name']}  ·  {row['filename']}\n"
+                f"Evidence: {row['coverage']}\nRemaining limits: {row['limits']}\n"
+                "Reference = baseline profile status; it does not mean this GUI has selected or enabled the mod.")
+        self.catalog_detail.configure(state="normal")
+        self.catalog_detail.delete("1.0", "end")
+        self.catalog_detail.insert("1.0", text)
+        self.catalog_detail.configure(state="disabled")
+
     def browse(self, key):
         if key == "cia":
             chosen = filedialog.askopenfilename(title="Select trusted main-build CIA", filetypes=[("CIA installer", "*.cia")])
@@ -233,6 +373,8 @@ class Converter(tk.Tk):
             if key == "cia":
                 self.icon_source = chosen
                 self.refresh_icon()
+            elif key == "mods":
+                self.refresh_mods(apply_defaults=self.use_defaults.get())
 
     def append(self, text):
         self.log_widget.configure(state="normal")

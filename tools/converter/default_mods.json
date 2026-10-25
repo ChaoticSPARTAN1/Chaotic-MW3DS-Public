@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "stage": "Prototype / work in progress",
+  "reference": "Development pack catalog reviewed 2026-10-24; targeted checks are not full compatibility certification.",
+  "mods": [
+    {
+      "name": "Accurate Attack",
+      "filename": "Accurate Attack v1.2.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Custom integration / converted data",
+      "coverage": "Attack parity and on/off checks.",
+      "limits": "Retest conflicts with combat overhauls; not every mod combination is covered."
+    },
+    {
+      "name": "Area Effect Arrows",
+      "filename": "AreaEffectArrows.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data + native support",
+      "coverage": "Projectile burst checks.",
+      "limits": "Coverage is targeted; other projectile or magic overhauls need review."
+    },
+    {
+      "name": "Chillrend",
+      "filename": "Chillrend.ESP",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / needs gameplay review",
+      "coverage": "Included in the converted development profile.",
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+    },
+    {
+      "name": "EBQ_Artifact",
+      "filename": "EBQ_Artifact.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / needs gameplay review",
+      "coverage": "Included in the converted development profile.",
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+    },
+    {
+      "name": "LeFemmArmor",
+      "filename": "LeFemmArmor.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / needs gameplay review",
+      "coverage": "Included in the converted development profile.",
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+    },
+    {
+      "name": "OpenMW LuaHelper records",
+      "filename": "OpenMW_luahelper.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Helper records / partial API",
+      "coverage": "Selected helper APIs and native integrations tested.",
+      "limits": "Loading the ESP does not provide the complete OpenMW Lua runtime."
+    },
+    {
+      "name": "OpenMW LuaHelper dialogue",
+      "filename": "OpenMW_luahelper_dialog.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Helper records / partial API",
+      "coverage": "Selected dialogue/helper integrations.",
+      "limits": "Arbitrary dependent Lua mods are not automatically supported."
+    },
+    {
+      "name": "PFMR magicka regeneration",
+      "filename": "PFMR Exponential Willpower stunted fix fast.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Custom integration / converted data",
+      "coverage": "Regeneration, toggle, menu time and Atronach checks.",
+      "limits": "The tested variant is the filename shown; other PFMR versions need review."
+    },
+    {
+      "name": "Restore Magicka spell and enchant",
+      "filename": "Restore magicka spell and enchant.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / targeted checks",
+      "coverage": "Trader stock and restoration checks.",
+      "limits": "Other versions and gameplay combinations need review."
+    },
+    {
+      "name": "Siege at Firemoth",
+      "filename": "Siege at Firemoth.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / needs gameplay review",
+      "coverage": "Included in the converted development profile.",
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+    },
+    {
+      "name": "VoV unique dialogue plugin",
+      "filename": "VoV-uniqueDialogOnly.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Custom native audio integration",
+      "coverage": "Voice, subtitle and preference checks.",
+      "limits": "Requires matching voice assets. This does not establish full OpenMW Lua parity."
+    },
+    {
+      "name": "Weapons UnCut",
+      "filename": "Weapons UnCut.ESP",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / targeted checks",
+      "coverage": "Source record and authored spear pickup checks.",
+      "limits": "Not an exhaustive review of every added weapon or interaction."
+    },
+    {
+      "name": "Balmora Storage Home",
+      "filename": "a1x_BalmoraStorageHome.ESP",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / targeted checks",
+      "coverage": "Scripted teleports, containers and exterior streaming checks.",
+      "limits": "Hardware streaming and changes from other Balmora mods need retesting."
+    },
+    {
+      "name": "adamantiumarmor",
+      "filename": "adamantiumarmor.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / needs gameplay review",
+      "coverage": "Included in the converted development profile.",
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+    },
+    {
+      "name": "bcsounds",
+      "filename": "bcsounds.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / needs gameplay review",
+      "coverage": "Included in the converted development profile.",
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+    },
+    {
+      "name": "entertainers",
+      "filename": "entertainers.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / needs gameplay review",
+      "coverage": "Included in the converted development profile.",
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+    },
+    {
+      "name": "master_index",
+      "filename": "master_index.esp",
+      "kind": "plugin",
+      "default": true,
+      "transfer": "Converted data / needs gameplay review",
+      "coverage": "Included in the converted development profile.",
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+    },
+    {
+      "name": "Advanced World Map — Tracking",
+      "filename": "Advanced World Map - Tracking.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native visited cells, map tracking and transport routes.",
+      "limits": "Original Lua tracking/location state is partial; data preparation may be required."
+    },
+    {
+      "name": "Advanced World Map",
+      "filename": "Advanced World Map.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native map layers, pins, touch navigation and travel checks.",
+      "limits": "Original Lua UI, fog textures and custom location state are not fully mapped."
+    },
+    {
+      "name": "HUDMarkers",
+      "filename": "HUDMarkers.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native detection markers, nearby labels and compass checks.",
+      "limits": "Original Lua target/hint behavior is partial; custom art needs prepared data."
+    },
+    {
+      "name": "Perfectionist",
+      "filename": "Perfectionist.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native level progress/history and save checks.",
+      "limits": "Original OpenMW widgets/preferences are not reproduced."
+    },
+    {
+      "name": "ZModUtils",
+      "filename": "ZModUtils.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Helper API / partial",
+      "coverage": "Selected native mod integrations.",
+      "limits": "This is not a general-purpose replacement for every dependent Lua script."
+    },
+    {
+      "name": "Completionist",
+      "filename": "Completionist.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native checklist, manual marks and save checks.",
+      "limits": "Needs a prepared completionist.tsv catalog. This GUI does not stage it from Lua."
+    },
+    {
+      "name": "Impact Effects",
+      "filename": "Impact Effects.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native impact effects, actor/projectile and toggle checks.",
+      "limits": "Needs prepared sounds/data. Material identification is approximate; Lua callbacks are not replayed."
+    },
+    {
+      "name": "LuaPhysicsEngine",
+      "filename": "LuaPhysicsEngine.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native loose-item physics and contact checks.",
+      "limits": "Destructible callbacks, timers and actor state remain partial; not the full Lua mod."
+    },
+    {
+      "name": "OpenMW LuaHelper",
+      "filename": "OpenMW_luahelper.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Helper API / partial",
+      "coverage": "Selected native APIs, contexts, async timers and reload checks.",
+      "limits": "Arbitrary OpenMW callbacks/APIs are not available; GUI leaves Lua disabled."
+    },
+    {
+      "name": "Voices of Vvardenfell",
+      "filename": "VoV OpenMW.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native dialogue audio, subtitles and voice controls.",
+      "limits": "Requires supplied voice assets; original Lua callbacks/cache are not replayed."
+    },
+    {
+      "name": "ProximityTool",
+      "filename": "proximityTool.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native nearby-location/marker checks.",
+      "limits": "Original custom marker state is partial; GUI leaves Lua disabled."
+    },
+    {
+      "name": "Quest Markers Plus",
+      "filename": "quest_markers_plus.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native quest leads, map targets and compass checks.",
+      "limits": "Needs supplied questData; hints are not a full port of original quest logic."
+    },
+    {
+      "name": "Simple Exit Detector",
+      "filename": "simple-exit-detector.omwscripts",
+      "kind": "lua",
+      "default": true,
+      "transfer": "Custom native port / partial",
+      "coverage": "Native exit picker and grouped-route checks.",
+      "limits": "Native routing differs from original Lua behavior; custom marker state is partial."
+    },
+    {
+      "name": "Money Generator",
+      "filename": "Money Generator.ESP",
+      "kind": "plugin",
+      "default": false,
+      "transfer": "Disabled in reference profile",
+      "coverage": "Not enabled in the current reference pack.",
+      "limits": "Not selected by defaults; requires separate compatibility review."
+    },
+    {
+      "name": "Advanced World Map - Gridmap",
+      "filename": "Advanced World Map - Gridmap.omwscripts",
+      "kind": "lua",
+      "default": false,
+      "transfer": "Disabled in reference profile",
+      "coverage": "Not enabled in the current reference pack.",
+      "limits": "Not selected by defaults; requires separate compatibility review."
+    }
+  ]
+}
