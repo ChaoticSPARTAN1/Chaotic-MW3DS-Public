@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_model import COMPATIBILITY, default_plugins, load_catalog, scan_sources, source_status
+from catalog_model import valid_link
 
 
 class DefaultCatalogTests(unittest.TestCase):
@@ -44,6 +45,16 @@ class DefaultCatalogTests(unittest.TestCase):
         sources = {lua['filename'].casefold(): [Path(lua['filename'])]}
         self.assertEqual(source_status(lua, sources, True), 'Found; Lua not enabled')
         self.assertEqual(default_plugins(rows, sources), [])
+
+    def test_every_reference_has_consistent_safe_links(self):
+        for row in load_catalog():
+            for key in ('source_url', 'download_url', 'permissions_url'):
+                self.assertTrue(valid_link(row[key]))
+            self.assertTrue(row['redistribution'])
+        self.assertFalse(valid_link('file:///private.txt'))
+        credential_url = 'https://' + 'user:password@github.com/project'
+        self.assertFalse(valid_link(credential_url))
+        self.assertFalse(valid_link('https://github.com.example.invalid/project'))
 
 
 if __name__ == '__main__':

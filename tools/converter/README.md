@@ -35,8 +35,9 @@ plugin choices remain editable. Unknown discovered mods are labeled unreviewed.
 
 Converted baseline data and custom native implementations are labeled separately.
 Native features require a matching engine and sometimes separately prepared
-catalogs, sounds or icons. The GUI does not stage these Lua-specific resources or
-enable original OpenMW Lua callbacks. Existing installed mods are not automatically
+catalogs, sounds or icons. The permitted companion pack requests native Impact
+Effects asset preparation; other Lua-specific resources need separate staging.
+The GUI does not enable original OpenMW Lua callbacks. Existing installed mods are not automatically
 carried forward; supply their source files and review the selected list.
 
 The **Compatibility & limitations** tab explains missing dependency errors,
@@ -68,3 +69,27 @@ personal paths or secrets belong in a source release.
 The source-only repositories enforce this through their pre-commit/pre-push
 policy checks. Run the checks before every upload. Never bypass a failed check;
 remove private material from both the proposed tree and history first.
+
+## Permitted tester modpack
+
+`make_tester_modpack.py` creates a separate, credited companion archive outside
+Git, using explicit reviewed file scopes. It includes Balmora Storage Home,
+Weapons UnCut and its Chillrend addon, Impact Effects, and OpenMW Lua helper
+sources under their authors' published reupload permissions. Original credits
+and source links stay with the pack. These assets must not be sold.
+
+Extract the companion beside the converter launcher; `bundled-mods/Data Files`
+is found automatically on a fresh setup. Supply your own GOTY installation and
+trusted matching CIA. Native Impact Effects assets are prepared from the bundle
+without enabling original Lua scripts. Other Lua-specific data still needs
+separate preparation. This subset is not the complete private mod profile.
+
+Every reference catalog entry has the same **Mod page**, **Get files** and
+**Permissions** actions, including bundled entries. Downloads open the original
+site, which may require sign-in. Files marked restricted or not fully audited
+are not included in the tester archive. There is no automatic rehosting or
+permission bypass. Unknown user-discovered mods require identification first.
+
+The owner-only personal backup is maintained solely by Chaotic MW3DS Private.
+It can contain the complete installed mod set and owned game data for personal
+restoration. It grants no redistribution rights and is never a tester export.

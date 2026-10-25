@@ -7,11 +7,12 @@ import os
 from pathlib import Path
 import queue
 import threading
+import webbrowser
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from build_job import ROOT, TITLE, home_icon_ppm, redact, run_job, state_dir
-from catalog_model import COMPATIBILITY, default_plugins, load_catalog, scan_sources, source_status
+from catalog_model import COMPATIBILITY, default_plugins, load_catalog, scan_sources, source_status, valid_link
 
 BG, PANEL, INPUT = "#171411", "#241f19", "#30281f"
 TEXT, GOLD, MUTED, RUST = "#f3e7ce", "#c7a16a", "#c9b899", "#784c36"
@@ -73,6 +74,11 @@ class Converter(tk.Tk):
                 self.values[key].set(value)
             self.progress_text.set("Design preview · conversion is disabled")
         self.make_ui()
+        if not preview and not self.values["mods"].get():
+            bundled = ROOT / "bundled-mods" / "Data Files"
+            if bundled.is_dir():
+                self.values["mods"].set(str(bundled))
+                self.refresh_mods(apply_defaults=not bool(self.values["plugins"].get()))
         if not preview and self.values["mods"].get():
             self.refresh_mods()
         self.protocol("WM_DELETE_WINDOW", self.close)
@@ -285,7 +291,7 @@ class Converter(tk.Tk):
         window.transient(self)
         self.label(window, "DEFAULT MOD CATALOG   ·   PROTOTYPE / WIP", color=GOLD,
                    font=("Cambria", 17)).pack(anchor="w", padx=20, pady=(16, 6))
-        self.label(window, "Reference lists what is in the development profile. Mod files are not bundled. "
+        self.label(window, "Reference lists the development profile. The permitted companion pack includes a subset. "
                    "“Found” confirms a source file exists, not that it is compatible.",
                    wraplength=940, justify="left").pack(anchor="w", padx=20, pady=(0, 10))
         style = ttk.Style(self)
@@ -318,6 +324,16 @@ class Converter(tk.Tk):
                                       height=7, wrap="word", relief="flat", padx=12, pady=10,
                                       state="disabled")
         self.catalog_detail.pack(fill="x", padx=10, pady=(0, 10))
+        links = tk.Frame(listing, bg=PANEL)
+        links.pack(fill="x", padx=10, pady=(0, 10))
+        self.catalog_link_buttons = []
+        for label, key in (("Mod page", "source_url"), ("Get files", "download_url"), ("Permissions", "permissions_url")):
+            button = self.button(links, label, lambda field=key: self.open_mod_link(field))
+            button.pack(side="left", padx=(0, 8))
+            self.controls.remove(button)
+            self.catalog_link_buttons.append((button, key))
+        self.label(links, "Opens the author's site. Downloads may require sign-in.", color=MUTED,
+                   font=("Segoe UI", 9)).pack(side="left", padx=8)
         self.catalog_tree.bind("<<TreeviewSelect>>", self.show_catalog_detail)
         text = tk.Text(limits, bg=PANEL, fg=TEXT, font=("Segoe UI", 11), wrap="word",
                        padx=18, pady=18, relief="flat")
@@ -339,7 +355,8 @@ class Converter(tk.Tk):
             self.displayed_mods.append(dict(name=sources[0].name, filename=sources[0].name,
                 kind="lua" if name.endswith(".omwscripts") else "plugin", default=False,
                 transfer="Unreviewed — compatibility unknown", coverage="No classification in the default catalog.",
-                limits="Requires a separate dependency, scripting and gameplay review. Conversion success does not guarantee compatibility."))
+                limits="Requires a separate dependency, scripting and gameplay review. Conversion success does not guarantee compatibility.",
+                redistribution="Not bundled; source and permissions must be identified."))
         for i, row in enumerate(self.displayed_mods):
             self.catalog_tree.insert("", "end", iid=str(i), values=(row["name"], row["transfer"],
                 source_status(row, self.mod_sources, self.mods_scanned), "Enabled" if row["default"] else "Not enabled"))
@@ -354,11 +371,21 @@ class Converter(tk.Tk):
         row = self.displayed_mods[int(selection[0])]
         text = (f"{row['name']}  ·  {row['filename']}\n"
                 f"Evidence: {row['coverage']}\nRemaining limits: {row['limits']}\n"
+                f"Files: {row.get('redistribution', 'Not reviewed')}\n"
                 "Reference = baseline profile status; it does not mean this GUI has selected or enabled the mod.")
         self.catalog_detail.configure(state="normal")
         self.catalog_detail.delete("1.0", "end")
         self.catalog_detail.insert("1.0", text)
         self.catalog_detail.configure(state="disabled")
+        for button, key in self.catalog_link_buttons:
+            button.configure(state="normal" if valid_link(row.get(key, "")) else "disabled")
+
+    def open_mod_link(self, field):
+        selection = self.catalog_tree.selection()
+        if selection:
+            url = self.displayed_mods[int(selection[0])].get(field, "")
+            if valid_link(url):
+                webbrowser.open_new_tab(url)
 
     def browse(self, key):
         if key == "cia":
@@ -417,7 +444,7 @@ class Converter(tk.Tk):
                              Path(values["cia"]), Path(values["output"]),
                              [item.strip() for item in values["plugins"].split(";") if item.strip()], modular, log)
             self.events.put(("done", str(output)))
-        except Exception as error:
+        except (Exception, SystemExit) as error:
             self.events.put(("error", redact(str(error), replacements)))
 
     def poll(self):

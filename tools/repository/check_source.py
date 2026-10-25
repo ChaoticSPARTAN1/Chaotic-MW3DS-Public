@@ -14,7 +14,7 @@ DENIED = {'.iso','.rom','.nds','.3ds','.cia','.cxi','.3dsx','.elf','.smdh','.bsa
           '.esm','.esp','.omwaddon','.omwscripts','.sav','.nif','.dds','.tga',
           '.png','.jpg','.jpeg','.bmp','.wav','.mp3','.ogg','.bnr','.zip','.7z',
           '.rar','.exe','.dll','.a','.o','.pem','.key','.p12','.pfx'}
-DIRECTORIES = {'build','out','data','game-files','assets','.tools','.venv','local','internal','sd'}
+DIRECTORIES = {'build','out','data','game-files','assets','.tools','.venv','local','internal','sd','bundled-mods'}
 
 
 def run(*args):

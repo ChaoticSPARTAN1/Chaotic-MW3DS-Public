@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -132,6 +133,28 @@ class ConverterTests(unittest.TestCase):
         with patch.dict(os.environ, {"LOCALAPPDATA": str(checkout)}):
             with self.assertRaisesRegex(ValueError, "Git checkout"):
                 job.state_dir()
+
+    def test_fresh_pc_selection_reaches_goty_validation_without_env(self):
+        # A child process avoids cached converter imports and inherited .env.
+        code = (
+            "import os, sys; from pathlib import Path; "
+            "sys.path.insert(0, sys.argv[1]); "
+            "os.environ.pop('MW3DS_MORROWIND_DIR', None); "
+            "import build_job, envfile; envfile.load=lambda:None; "
+            "build_job.run_job(Path(sys.argv[2]), None, Path('fixture.cia'), "
+            "Path(sys.argv[2])/'new-output', [], True, print)"
+        )
+        # envfile lives beside the original converter and must import without
+        # loading project-local settings for this fresh-PC check.
+        environment = os.environ.copy()
+        environment.pop('MW3DS_MORROWIND_DIR', None)
+        environment['PYTHONPATH'] = str(job.ROOT / 'tools/convert')
+        result = subprocess.run([sys.executable, '-c', code,
+                                 str(Path(__file__).resolve().parent), str(self.root)],
+                                env=environment, capture_output=True, text=True, timeout=20)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Select the Morrowind GOTY installation folder', result.stderr)
+        self.assertNotIn('MW3DS_MORROWIND_DIR is not set', result.stderr)
 
     def test_log_redaction(self):
         home = "C:" + "\\Users\\" + "Example Person"

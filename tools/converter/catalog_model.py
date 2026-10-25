@@ -3,11 +3,19 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 CATALOG_FILE = Path(__file__).with_name("default_mods.json")
+LINK_HOSTS = {"www.nexusmods.com", "github.com", "help.bethesda.net"}
+
+
+def valid_link(url: str) -> bool:
+    parsed = urlsplit(url)
+    return parsed.scheme == "https" and parsed.hostname in LINK_HOSTS and not parsed.username and not parsed.password
 COMPATIBILITY = (
     "PROTOTYPE / WORK IN PROGRESS\n\n"
-    "The default mod catalog describes the development profile; it does not include mod files. "
+    "The default mod catalog describes the development profile. A separate permitted tester pack "
+    "can supply a credited subset; remaining mods need separate downloads. "
     "Supply your own GOTY installation and mod assets. Default selection uses only matching plugins "
     "found in your selected folder. Other installed mods are not automatically carried forward.\n\n"
     "Converted data: ESP/ESM records and supported assets are converted on the PC. Missing masters, "
@@ -15,7 +23,8 @@ COMPATIBILITY = (
     "guarantee that every script, quest or asset works in the game.\n\n"
     "Custom native ports: matching Chaotic engine builds provide selected replacements for mod "
     "features. These are partial implementations, not full OpenMW Lua compatibility. This GUI does "
-    "not enable .omwscripts or automatically stage their Lua-specific catalogs, sounds or icons. "
+    "not enable .omwscripts. A reviewed tester pack can request native Impact Effects asset preparation; "
+    "other Lua-specific catalogs, sounds or icons are not staged automatically. "
     "Some native features need a separately prepared data pack. Original Lua callbacks, dependencies "
     "and saved state may still need adapter work.\n\n"
     "Unreviewed mods: there is no comprehensive per-mod compatibility scanner yet. Unsupported "
@@ -40,6 +49,9 @@ def load_catalog() -> list[dict]:
         for key in ("name", "transfer", "coverage", "limits"):
             if not isinstance(row[key], str) or not row[key]:
                 raise ValueError("Incomplete mod catalog entry")
+        for key in ("source_url", "download_url", "permissions_url"):
+            if not valid_link(row.get(key, "")):
+                raise ValueError("Invalid catalog link")
     return rows
 
 

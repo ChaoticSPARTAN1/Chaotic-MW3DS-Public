@@ -70,7 +70,10 @@ def stage_visuals(data_files: Path, output: Path, game_dir: Path | None, previou
     from mwfiles import Archives
     from textures import TextureSet, encode_one, tex3ds_path, texture_out_name
 
-    archive = Archives()
+    # mwfiles is imported before command-line arguments are parsed. Pass these
+    # explicitly so a fresh invocation does not silently omit the selected mod.
+    archive = Archives(data_files=game_dir / "Data Files" if game_dir else None,
+                       overlays=[data_files])
     textures = TextureSet(archive)
     fp = FirstPerson({"objects": {}}, archive, textures, output / "fp")
     models = {"impact_dust": "cloudSmall.nif", "impact_snow": "cloudLarge.nif",

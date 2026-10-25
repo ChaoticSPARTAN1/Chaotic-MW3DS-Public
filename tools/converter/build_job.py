@@ -185,10 +185,20 @@ def assemble(data: Path, cia: Path, output: Path, info: dict) -> None:
 
 def run_job(game: Path, mods: Path | None, cia: Path, output: Path,
             plugin_names: list[str], modular: bool, log) -> Path:
-    sys.path.insert(0, str(ROOT / "tools" / "convert"))
-    import create_pack
-    output = validate_destination(output)
     game = game.expanduser().resolve()
+    sys.path.insert(0, str(ROOT / "tools" / "convert"))
+    # The converter's settings module initializes on import. A fresh PC has no
+    # .env yet: use the chosen GOTY folder instead of aborting the GUI worker.
+    previous_game = os.environ.get("MW3DS_MORROWIND_DIR")
+    os.environ["MW3DS_MORROWIND_DIR"] = str(game)
+    try:
+        import create_pack
+    finally:
+        if previous_game is None:
+            os.environ.pop("MW3DS_MORROWIND_DIR", None)
+        else:
+            os.environ["MW3DS_MORROWIND_DIR"] = previous_game
+    output = validate_destination(output)
     create_pack.game_files(game)
     state = state_dir()
     if mods is None:
@@ -213,6 +223,7 @@ def run_job(game: Path, mods: Path | None, cia: Path, output: Path,
     packs = state / "packs"
     environment = os.environ.copy()
     environment["MW3DS_PACKS_DIR"] = str(packs)
+    environment["MW3DS_MORROWIND_DIR"] = str(game)
     interpreter = Path(sys.executable)
     if os.name == "nt" and interpreter.name.casefold() == "pythonw.exe":
         interpreter = interpreter.with_name("python.exe")
@@ -232,6 +243,30 @@ def run_job(game: Path, mods: Path | None, cia: Path, output: Path,
         if process.wait():
             raise ValueError("Conversion failed. Check the local conversion log; nothing was marked ready.")
     data = packs / name / "data"
+    for asset_root in (mods, mods / "Data Files"):
+        marker = asset_root / "native-ports.json"
+        if not marker.is_file():
+            continue
+        ports = json.loads(marker.read_text(encoding="utf-8"))
+        if ports.get("version") != 1 or ports.get("ports") != ["impact-effects"]:
+            raise ValueError("Unrecognized native data preparation request")
+        incomplete = data / "INCOMPLETE.txt"
+        incomplete.write_text("Preparing bundled native mod assets. Do not install.\n", encoding="utf-8")
+        log("Preparing credited native Impact Effects assets; original OpenMW Lua stays disabled…")
+        command = [str(interpreter), "-u", str(ROOT / "tools/convert/stage_impact.py"),
+                   "--data-files", str(asset_root), "--out", str(data), "--game-dir", str(game)]
+        with subprocess.Popen(command, cwd=ROOT, env=environment, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
+                              creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0) as process:
+            for line in process.stdout:
+                log(redact(line.rstrip(), replacements))
+            if process.wait():
+                raise ValueError("Native mod asset preparation failed; installation output was not created")
+        if not (data / "impact-effects.json").is_file():
+            raise ValueError("Native Impact Effects metadata was not created")
+        incomplete.unlink()
+        info["native_ports"] = ["impact-effects"]
+        break
     log("Assembling SD folders and checking the installer copy…")
     assemble(data, cia, output, info)
     return output

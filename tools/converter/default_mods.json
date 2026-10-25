@@ -10,7 +10,12 @@
       "default": true,
       "transfer": "Custom integration / converted data",
       "coverage": "Attack parity and on/off checks.",
-      "limits": "Retest conflicts with combat overhauls; not every mod combination is covered."
+      "limits": "Retest conflicts with combat overhauls; not every mod combination is covered.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/23746",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/23746?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/23746?tab=description",
+      "redistribution": "Separate download required; reupload restricted",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "Area Effect Arrows",
@@ -19,7 +24,12 @@
       "default": true,
       "transfer": "Converted data + native support",
       "coverage": "Projectile burst checks.",
-      "limits": "Coverage is targeted; other projectile or magic overhauls need review."
+      "limits": "Coverage is targeted; other projectile or magic overhauls need review.",
+      "source_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "download_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "permissions_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "redistribution": "Supply original official plugin files; not included in tester bundle",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "Chillrend",
@@ -28,7 +38,12 @@
       "default": true,
       "transfer": "Converted data / needs gameplay review",
       "coverage": "Included in the converted development profile.",
-      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/56979",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/56979?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/56979?tab=description",
+      "redistribution": "Permitted with credit; noncommercial tester bundle",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "EBQ_Artifact",
@@ -37,7 +52,12 @@
       "default": true,
       "transfer": "Converted data / needs gameplay review",
       "coverage": "Included in the converted development profile.",
-      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset.",
+      "source_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "download_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "permissions_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "redistribution": "Supply original official plugin files; not included in tester bundle",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "LeFemmArmor",
@@ -46,7 +66,12 @@
       "default": true,
       "transfer": "Converted data / needs gameplay review",
       "coverage": "Included in the converted development profile.",
-      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset.",
+      "source_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "download_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "permissions_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "redistribution": "Supply original official plugin files; not included in tester bundle",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "OpenMW LuaHelper records",
@@ -55,7 +80,12 @@
       "default": true,
       "transfer": "Helper records / partial API",
       "coverage": "Selected helper APIs and native integrations tested.",
-      "limits": "Loading the ESP does not provide the complete OpenMW Lua runtime."
+      "limits": "Loading the ESP does not provide the complete OpenMW Lua runtime.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/54629",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/54629?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/54629?tab=description",
+      "redistribution": "Permitted with credit; noncommercial tester bundle",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "OpenMW LuaHelper dialogue",
@@ -64,7 +94,12 @@
       "default": true,
       "transfer": "Helper records / partial API",
       "coverage": "Selected dialogue/helper integrations.",
-      "limits": "Arbitrary dependent Lua mods are not automatically supported."
+      "limits": "Arbitrary dependent Lua mods are not automatically supported.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/54629",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/54629?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/54629?tab=description",
+      "redistribution": "Permitted with credit; noncommercial tester bundle",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "PFMR magicka regeneration",
@@ -73,7 +108,12 @@
       "default": true,
       "transfer": "Custom integration / converted data",
       "coverage": "Regeneration, toggle, menu time and Atronach checks.",
-      "limits": "The tested variant is the filename shown; other PFMR versions need review."
+      "limits": "The tested variant is the filename shown; other PFMR versions need review.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/49040",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/49040?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/49040?tab=description",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "Restore Magicka spell and enchant",
@@ -82,7 +122,12 @@
       "default": true,
       "transfer": "Converted data / targeted checks",
       "coverage": "Trader stock and restoration checks.",
-      "limits": "Other versions and gameplay combinations need review."
+      "limits": "Other versions and gameplay combinations need review.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/41730",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/41730?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/41730?tab=description",
+      "redistribution": "Separate download required; reupload restricted",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "Siege at Firemoth",
@@ -91,7 +136,12 @@
       "default": true,
       "transfer": "Converted data / needs gameplay review",
       "coverage": "Included in the converted development profile.",
-      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset.",
+      "source_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "download_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "permissions_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "redistribution": "Supply original official plugin files; not included in tester bundle",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "VoV unique dialogue plugin",
@@ -100,7 +150,12 @@
       "default": true,
       "transfer": "Custom native audio integration",
       "coverage": "Voice, subtitle and preference checks.",
-      "limits": "Requires matching voice assets. This does not establish full OpenMW Lua parity."
+      "limits": "Requires matching voice assets. This does not establish full OpenMW Lua parity.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/52279",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/52279?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/52279?tab=description",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "Weapons UnCut",
@@ -109,7 +164,12 @@
       "default": true,
       "transfer": "Converted data / targeted checks",
       "coverage": "Source record and authored spear pickup checks.",
-      "limits": "Not an exhaustive review of every added weapon or interaction."
+      "limits": "Not an exhaustive review of every added weapon or interaction.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/56979",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/56979?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/56979?tab=description",
+      "redistribution": "Permitted with credit; noncommercial tester bundle",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "Balmora Storage Home",
@@ -118,7 +178,12 @@
       "default": true,
       "transfer": "Converted data / targeted checks",
       "coverage": "Scripted teleports, containers and exterior streaming checks.",
-      "limits": "Hardware streaming and changes from other Balmora mods need retesting."
+      "limits": "Hardware streaming and changes from other Balmora mods need retesting.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/45566",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/45566?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/45566?tab=description",
+      "redistribution": "Permitted with credit; noncommercial tester bundle",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "adamantiumarmor",
@@ -127,7 +192,12 @@
       "default": true,
       "transfer": "Converted data / needs gameplay review",
       "coverage": "Included in the converted development profile.",
-      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset.",
+      "source_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "download_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "permissions_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "redistribution": "Supply original official plugin files; not included in tester bundle",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "bcsounds",
@@ -136,7 +206,12 @@
       "default": true,
       "transfer": "Converted data / needs gameplay review",
       "coverage": "Included in the converted development profile.",
-      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset.",
+      "source_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "download_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "permissions_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "redistribution": "Supply original official plugin files; not included in tester bundle",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "entertainers",
@@ -145,7 +220,12 @@
       "default": true,
       "transfer": "Converted data / needs gameplay review",
       "coverage": "Included in the converted development profile.",
-      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset.",
+      "source_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "download_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "permissions_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "redistribution": "Supply original official plugin files; not included in tester bundle",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "master_index",
@@ -154,7 +234,12 @@
       "default": true,
       "transfer": "Converted data / needs gameplay review",
       "coverage": "Included in the converted development profile.",
-      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset."
+      "limits": "Conversion is known, but this catalog does not certify every quest, script or asset.",
+      "source_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "download_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "permissions_url": "https://help.bethesda.net/app/answers/detail/a_id/17471/",
+      "redistribution": "Supply original official plugin files; not included in tester bundle",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "Advanced World Map — Tracking",
@@ -163,7 +248,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native visited cells, map tracking and transport routes.",
-      "limits": "Original Lua tracking/location state is partial; data preparation may be required."
+      "limits": "Original Lua tracking/location state is partial; data preparation may be required.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/58324",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/58324?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/58324?tab=description",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "Advanced World Map",
@@ -172,7 +262,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native map layers, pins, touch navigation and travel checks.",
-      "limits": "Original Lua UI, fog textures and custom location state are not fully mapped."
+      "limits": "Original Lua UI, fog textures and custom location state are not fully mapped.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/57881",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/57881?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/57881?tab=description",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "HUDMarkers",
@@ -181,7 +276,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native detection markers, nearby labels and compass checks.",
-      "limits": "Original Lua target/hint behavior is partial; custom art needs prepared data."
+      "limits": "Original Lua target/hint behavior is partial; custom art needs prepared data.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/57112",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/57112?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/57112?tab=description",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "Perfectionist",
@@ -190,7 +290,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native level progress/history and save checks.",
-      "limits": "Original OpenMW widgets/preferences are not reproduced."
+      "limits": "Original OpenMW widgets/preferences are not reproduced.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/58120",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/58120?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/58120?tab=description",
+      "redistribution": "Separate download required; reupload restricted",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "ZModUtils",
@@ -199,7 +304,12 @@
       "default": true,
       "transfer": "Helper API / partial",
       "coverage": "Selected native mod integrations.",
-      "limits": "This is not a general-purpose replacement for every dependent Lua script."
+      "limits": "This is not a general-purpose replacement for every dependent Lua script.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/56795",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/56795?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/56795?tab=description",
+      "redistribution": "Separate download required; reupload restricted",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "Completionist",
@@ -208,7 +318,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native checklist, manual marks and save checks.",
-      "limits": "Needs a prepared completionist.tsv catalog. This GUI does not stage it from Lua."
+      "limits": "Needs a prepared completionist.tsv catalog. This GUI does not stage it from Lua.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/58020",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/58020?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/58020?tab=description",
+      "redistribution": "Separate download required; reupload restricted",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "Impact Effects",
@@ -217,7 +332,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native impact effects, actor/projectile and toggle checks.",
-      "limits": "Needs prepared sounds/data. Material identification is approximate; Lua callbacks are not replayed."
+      "limits": "Needs prepared sounds/data. Material identification is approximate; Lua callbacks are not replayed.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/55508",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/55508?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/55508?tab=description",
+      "redistribution": "Permitted with credit; noncommercial tester bundle",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "LuaPhysicsEngine",
@@ -226,7 +346,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native loose-item physics and contact checks.",
-      "limits": "Destructible callbacks, timers and actor state remain partial; not the full Lua mod."
+      "limits": "Destructible callbacks, timers and actor state remain partial; not the full Lua mod.",
+      "source_url": "https://github.com/MaxYari/OpenMWLuaPhysics",
+      "download_url": "https://github.com/MaxYari/OpenMWLuaPhysics",
+      "permissions_url": "https://github.com/MaxYari/OpenMWLuaPhysics",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "OpenMW LuaHelper",
@@ -235,7 +360,12 @@
       "default": true,
       "transfer": "Helper API / partial",
       "coverage": "Selected native APIs, contexts, async timers and reload checks.",
-      "limits": "Arbitrary OpenMW callbacks/APIs are not available; GUI leaves Lua disabled."
+      "limits": "Arbitrary OpenMW callbacks/APIs are not available; GUI leaves Lua disabled.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/54629",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/54629?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/54629?tab=description",
+      "redistribution": "Permitted with credit; noncommercial tester bundle",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "Voices of Vvardenfell",
@@ -244,7 +374,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native dialogue audio, subtitles and voice controls.",
-      "limits": "Requires supplied voice assets; original Lua callbacks/cache are not replayed."
+      "limits": "Requires supplied voice assets; original Lua callbacks/cache are not replayed.",
+      "source_url": "https://github.com/retro-meister/vov-openmw",
+      "download_url": "https://github.com/retro-meister/vov-openmw",
+      "permissions_url": "https://github.com/retro-meister/vov-openmw",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "ProximityTool",
@@ -253,7 +388,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native nearby-location/marker checks.",
-      "limits": "Original custom marker state is partial; GUI leaves Lua disabled."
+      "limits": "Original custom marker state is partial; GUI leaves Lua disabled.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/57286",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/57286?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/57286?tab=description",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "Quest Markers Plus",
@@ -262,7 +402,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native quest leads, map targets and compass checks.",
-      "limits": "Needs supplied questData; hints are not a full port of original quest logic."
+      "limits": "Needs supplied questData; hints are not a full port of original quest logic.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/58701",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/58701?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/58701?tab=description",
+      "redistribution": "Separate download required; reupload restricted",
+      "permissions_reviewed": "2026-10-24"
     },
     {
       "name": "Simple Exit Detector",
@@ -271,7 +416,12 @@
       "default": true,
       "transfer": "Custom native port / partial",
       "coverage": "Native exit picker and grouped-route checks.",
-      "limits": "Native routing differs from original Lua behavior; custom marker state is partial."
+      "limits": "Native routing differs from original Lua behavior; custom marker state is partial.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/57286",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/57286?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/57286?tab=description",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "Money Generator",
@@ -280,7 +430,12 @@
       "default": false,
       "transfer": "Disabled in reference profile",
       "coverage": "Not enabled in the current reference pack.",
-      "limits": "Not selected by defaults; requires separate compatibility review."
+      "limits": "Not selected by defaults; requires separate compatibility review.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/48685",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/48685?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/48685?tab=description",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     },
     {
       "name": "Advanced World Map - Gridmap",
@@ -289,7 +444,13 @@
       "default": false,
       "transfer": "Disabled in reference profile",
       "coverage": "Not enabled in the current reference pack.",
-      "limits": "Not selected by defaults; requires separate compatibility review."
+      "limits": "Not selected by defaults; requires separate compatibility review.",
+      "source_url": "https://www.nexusmods.com/morrowind/mods/57881",
+      "download_url": "https://www.nexusmods.com/morrowind/mods/57881?tab=files",
+      "permissions_url": "https://www.nexusmods.com/morrowind/mods/57881?tab=description",
+      "redistribution": "Separate download; package rights/assets not fully audited",
+      "permissions_reviewed": "Pending full package review"
     }
-  ]
+  ],
+  "distribution_note": "Personal restore bundles are owner-only and never grant redistribution rights. Tester bundles include only reviewed permitted files; source links are provided for every catalog entry."
 }

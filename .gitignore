@@ -90,3 +90,5 @@ pairing.json
 paired-device.json
 credentials.json
 secrets.json
+
+/bundled-mods/
