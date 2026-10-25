@@ -19,7 +19,7 @@ from pathlib import Path
 from prepare_plugins import masters
 
 ROOT = Path(__file__).resolve().parents[2]
-PACKS = ROOT / ".tools" / "user-packs"
+PACKS = Path(os.environ.get("MW3DS_PACKS_DIR", ROOT / ".tools" / "user-packs"))
 SUFFIXES = {".esp", ".esm"}
 WINDOWS_DEVICE_NAMES = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)),
                         *(f"lpt{i}" for i in range(1, 10))}

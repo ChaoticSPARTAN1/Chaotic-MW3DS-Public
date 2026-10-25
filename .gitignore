@@ -75,3 +75,18 @@ game-files/
 web-tool/local/
 web-tool/dist/
 web-tool/build/
+
+# Local converter state, saves and secrets never belong in a source export.
+*.omwsave
+*.omwsave.*
+*.ess
+*.log
+*.p12
+*.pfx
+*.sqlite
+*.db
+settings.json
+pairing.json
+paired-device.json
+credentials.json
+secrets.json

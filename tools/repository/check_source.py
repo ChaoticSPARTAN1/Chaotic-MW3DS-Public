@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import sys
 
+from privacy import content_issues, path_issue
+
 ROOT = Path(__file__).resolve().parents[2]
 DENIED = {'.iso','.rom','.nds','.3ds','.cia','.cxi','.3dsx','.elf','.smdh','.bsa',
           '.esm','.esp','.omwaddon','.omwscripts','.sav','.nif','.dds','.tga',
@@ -22,6 +24,7 @@ def run(*args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pre-push',nargs=2,metavar=('REMOTE','URL'))
+    parser.add_argument('--history', action='store_true', help='Audit historical blob contents offline too')
     args = parser.parse_args()
     policy = json.loads((ROOT/'REPOSITORY_POLICY.json').read_text())
     files = run('git','ls-files','-z').split('\0')
@@ -42,6 +45,7 @@ def main():
     errors = []
     for name in filter(None,files):
         p = Path(name)
+        if issue := path_issue(name):errors.append(f'Forbidden private file: {name} ({issue})')
         if p.suffix.lower() in DENIED or p.parts[0] in DIRECTORIES or (p.parts[0]=='web-tool' and any(v in {'local','dist','build','__pycache__'} for v in p.parts[1:])) or (p.name.startswith('.env') and p.name!='.env.example'):
             errors.append(f'Forbidden tracked path: {name}')
             continue
@@ -50,8 +54,30 @@ def main():
             errors.append(f'Binary or oversized tracked file: {name}')
         try:data.decode('utf-8-sig')
         except UnicodeDecodeError:errors.append(f'Non-text tracked file: {name}')
+        for issue in content_issues(data):
+            errors.append(f'Private content rejected: {name} ({issue}; value redacted)')
     for name in ('LICENSE','NOTICE.md','SECURITY.md','VISIBILITY_POLICY.md','AGENTS.md','third_party/LuaJIT-COPYRIGHT.txt'):
         if name not in files:errors.append(f'Missing license/policy: {name}')
+    if args.history or args.pre_push:
+        # Scan every reachable blob, including deleted files. Report object IDs
+        # and categories only: diagnostics must not repeat a leaked value/path.
+        objects = run('git','rev-list','--objects','--all').splitlines()
+        ids = [line.split(' ', 1)[0] for line in objects if line]
+        batch = subprocess.run(['git','cat-file','--batch'],cwd=ROOT,
+                               input=('\n'.join(ids)+'\n').encode(),
+                               stdout=subprocess.PIPE,check=True)
+        history = io.BytesIO(batch.stdout)
+        for oid in ids:
+            header = history.readline().split()
+            if len(header)!=3:raise ValueError('Cannot inspect historical object')
+            data = history.read(int(header[2]))
+            if history.read(1)!=b'\n':raise ValueError('Invalid history batch framing')
+            if header[1]!=b'blob':continue
+            if b'\0' in data or len(data)>800000:
+                errors.append(f'Binary/oversized historical blob: {oid[:12]}')
+                continue
+            for issue in content_issues(data):
+                errors.append(f'Private historical content: {oid[:12]} ({issue}; value redacted)')
     if args.pre_push:
         remote,url = args.pre_push
         repo = policy['github_repository']
