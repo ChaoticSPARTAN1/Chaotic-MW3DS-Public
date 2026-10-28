@@ -485,3 +485,7 @@ default icon. CIA packaging generates plain Chaotic MW3DS banner art and
 silence locally; install `bannertool.exe` in
 `.tools/bannertool/windows-x86_64/` or `MW3DS_CTR_TOOLS_DIR`. Custom private
 HOME art/music require your own local inputs and must stay out of Git.
+
+## Ownership and publication
+
+See [game ownership, licenses and publication boundaries](LEGAL.md) for the maintainer's legal-backup declaration, Xbox/Microsoft and Bethesda references, and the remaining release requirements. Both repositories remain private; game files are not authorized for upload by this declaration.
