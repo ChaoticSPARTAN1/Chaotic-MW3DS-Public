@@ -17,3 +17,7 @@ to commercial game/mod assets or trademarks.
 Required third-party notices above are retained for license compliance.
 Visible project branding and original modifications are by Kevin Boggs.
 No legal clearance is asserted by an automated source scan.
+
+## Game inputs and publisher references
+
+The maintainer's personal legal-backup declaration and the official publisher/licensing references are recorded in [LEGAL.md](LEGAL.md). No redistribution grant or publisher endorsement is asserted.

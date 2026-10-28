@@ -496,3 +496,7 @@ separate mutable storage; no game data or installers are committed.
 See [integration proposal and build steps](docs/integration-proposal-20261017.md),
 [test report](docs/integration-report-20261017.html) and
 [upstream request draft](docs/upstream-feature-request-draft.txt).
+
+## Ownership and publication
+
+See [game ownership, licenses and publication boundaries](LEGAL.md) for the maintainer's legal-backup declaration, Xbox/Microsoft and Bethesda references, and the remaining release requirements. Both repositories remain private; game files are not authorized for upload by this declaration.
