@@ -29,7 +29,9 @@ The source license remains [GNU GPL v3 or later](LICENSE), subject to the compon
 
 Mod-author permissions and documentation/image licenses are separate from ownership of Morrowind. Bundle only material whose exact license permits redistribution with the required notices; otherwise provide the original author's download link and let the user supply it locally. A private repository is not a substitute for those permissions. Each guidebook page, map, diagram and image also needs an applicable license/provenance review before distribution.
 
-Chaotic MW3DS is an independent fan project, not endorsed by or affiliated with Bethesda Softworks, ZeniMax, Microsoft, Xbox or Nintendo. Names are used to identify the game, compatibility and rights holders; no endorsement or trademark license is claimed.
+## Disclaimer of Non-Affiliation
+
+Chaotic MW3DS is a fan-made creation. It is not officially developed, supported, or endorsed by Bethesda Softworks or ZeniMax Media, and is not affiliated with either company. It is also not endorsed by or affiliated with Microsoft, Xbox or Nintendo. Names are used to identify the game, compatibility and rights holders; no endorsement or trademark license is claimed.
 
 ## Before a future public release
 

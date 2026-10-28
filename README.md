@@ -1,5 +1,9 @@
 # Chaotic MW3DS Public
 
+## Disclaimer of Non-Affiliation
+
+Chaotic MW3DS is a fan-made creation. It is not officially developed, supported, or endorsed by Bethesda Softworks or ZeniMax Media, and is not affiliated with either company. See [LEGAL.md](LEGAL.md) for ownership and licensing information.
+
 
 
 **PRIVATE STAGING REPOSITORY — NOT A PUBLIC RELEASE.**
