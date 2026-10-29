@@ -31,7 +31,7 @@ Mod-author permissions and documentation/image licenses are separate from owners
 
 ## Disclaimer of Non-Affiliation
 
-Chaotic MW3DS is a fan-made creation. It is not officially developed, supported, or endorsed by Bethesda Softworks or ZeniMax Media, and is not affiliated with either company. It is also not endorsed by or affiliated with Microsoft, Xbox or Nintendo. Names are used to identify the game, compatibility and rights holders; no endorsement or trademark license is claimed.
+Chaotic MW3DS is a fan-made creation. It is not officially developed, supported, or endorsed by Bethesda Softworks or ZeniMax Media, and is not affiliated with either company. Neither this project nor its maintainer is affiliated with, sponsored by, authorized by, endorsed by, or officially associated with Nintendo Co., Ltd., its subsidiaries, or its affiliates. It is also not endorsed by or affiliated with Microsoft or Xbox. Names are used to identify the game, compatibility and rights holders; no endorsement or trademark license is claimed.
 
 ## Before a future public release
 
