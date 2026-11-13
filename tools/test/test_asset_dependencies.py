@@ -14,6 +14,16 @@ from mwfiles import Archives, Record  # noqa: E402
 
 
 class DependencyTests(unittest.TestCase):
+    def test_texture_cache_can_create_its_parent(self):
+        import textures
+
+        with tempfile.TemporaryDirectory(prefix="mw3ds-fresh-texture-cache-") as temp:
+            root = Path(temp)
+            cache = root / "out" / "texture_cache.json"
+            with patch.object(textures, "CACHE", cache), patch.object(textures, "OUT", root / "export"):
+                textures.TextureSet(None).encode()
+            self.assertEqual(json.loads(cache.read_text(encoding="utf-8")), {})
+
     def test_content_presence_and_nested_capture(self):
         with tempfile.TemporaryDirectory(prefix="mw3ds-asset-dependency-") as temp:
             root = Path(temp).resolve()
