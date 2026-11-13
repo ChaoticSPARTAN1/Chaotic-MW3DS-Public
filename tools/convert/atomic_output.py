@@ -5,6 +5,7 @@ from pathlib import Path
 
 
 def write_bytes(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.mw3ds-', dir=path.parent) as tmp:
         output = Path(tmp) / path.name
         output.write_bytes(data)
