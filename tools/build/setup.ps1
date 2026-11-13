@@ -17,7 +17,7 @@ if (-not (Test-Path '.env')) {
 
 "== Python"
 $py = Get-Command python -ErrorAction SilentlyContinue
-if (-not $py) { Fix 'python 3.10+ (https://www.python.org/downloads/)' }
+if (-not $py) { Fix 'python 3.11+ (https://www.python.org/downloads/)' }
 else {
     $venvPython = Join-Path $root '.venv\Scripts\python.exe'
     Ok (python --version)

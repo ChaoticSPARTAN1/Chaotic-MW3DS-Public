@@ -776,6 +776,7 @@ static float call(Ctx& c, const Node& n)
 			r->scale = fmaxf(0.01f, fminf(10.0f, n.func == F_SETSCALE ? value : r->scale + value));
 			r->fitBox();
 			r->moved = true;
+			if (r->actor < 0) w.pickIndexDirty = true;
 			w.syncActor(ref);
 		}
 		return 0.0f;
@@ -927,6 +928,7 @@ static float call(Ctx& c, const Node& n)
 		{
 			r->moved = true;
 			r->fitBox();
+			if (r->actor < 0) w.pickIndexDirty = true;
 			if (r->actor >= 0)
 				w.syncActor(ref);
 		}
@@ -939,6 +941,7 @@ static float call(Ctx& c, const Node& n)
 			r->rot[2] = r->start[3];
 			r->fitBox();
 			r->moved = true;
+			if (r->actor < 0) w.pickIndexDirty = true;
 			if (r->actor >= 0)
 				w.syncActor(ref);
 		}
@@ -1130,8 +1133,10 @@ static float call(Ctx& c, const Node& n)
 						item.count = 1;
 						if (w.dropItemAt(item, w.player.feet, w.player.yaw, 50.0f) < 0) return 0.0f;
 					}
+					std::string gemId = w.inventory[i].id;
 					if (--w.inventory[i].count <= 0)
 						w.inventory.erase(w.inventory.begin() + i);
+					w.itemLeft(gemId);
 					return 1.0f;
 				}
 			}
@@ -2208,6 +2213,23 @@ static void exec(Ctx& c, const Node& block)
 
 void scriptsRun(World& w, ScriptHost& host, float dt)
 {
+	// Repair stale equipment locals before any item script (also after reload).
+	// Script-operated items, including those using PCSkipEquip, clear their own.
+	for (auto& s : w.scripts)
+	{
+		if (s.item.empty() || !s.running) continue;
+		float* on = s.local("onpcequip");
+		if (!on || *on == 0.0f) continue;
+		float* skip = s.local("pcskipequip");
+		if (skip && *skip != 0.0f) continue;
+		const Object* o = w.game.object(s.item);
+		if (!o || (o->type != "WEAP" && o->type != "ARMO" && o->type != "CLOT" && o->type != "LIGH"
+			&& o->type != "LOCK" && o->type != "PROB")) continue;
+		bool equipped = false;
+		for (const auto& it : w.inventory)
+			if (it.equipped && it.id == s.item) { equipped = true; break; }
+		if (!equipped) *on = 0.0f;
+	}
 	// Index loop: StartScript / AddItem can append instances while we run. The local scripts run first,
 	// then the global ones (OpenMW's frame)
 	for (int pass = 0; pass < 2; pass++)
@@ -2255,7 +2277,7 @@ void scriptsRun(World& w, ScriptHost& host, float dt)
 			Ctx c{ w, host, (int)i, ref >= 0 || !w.scripts[i].item.empty() ? ref : w.scripts[i].target, dt };
 			MARK(w.scripts[i].script->name.c_str());
 			exec(c, w.scripts[i].script->body);
-			// OnActivate lasts one frame; OnPCAdd / OnPCEquip stay set until the script clears them
+			// OnActivate lasts one frame. Equipment locals are reconciled before each script pass.
 			w.scripts[i].activated = false;
 		}
 	}

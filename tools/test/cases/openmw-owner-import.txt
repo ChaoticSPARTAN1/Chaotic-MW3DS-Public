@@ -1,0 +1,12 @@
+# start: Balmora, Guild of Mages
+.2 0 0 0 0 LOAD:openmw-owner
+.3 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:level:eq:58+EXPECT:attr:strength:eq:409+EXPECT:attr:endurance:eq:409+EXPECT:attr:speed:eq:300
+.1 0 0 0 0 EXPECT:item:probe_secretmaster:eq:2+EXPECT:equipped:daedric%dagger_mtas:eq:1
+.1 0 0 0 0 EXPECT:magickamax:gt:200+EXPECT:health:gt:440
+.1 0 0 0 0 EXPECT:spell:corprus%immunity+EXPECT:spell:levitate+EXPECT:spell:$dynamic6+EXPECT:spellnot:$dynamic7+EXPECT:madespells:eq:1
+.1 0 0 0 0 SAVE:openmw-roundtrip
+.1 0 0 0 0 LOAD:openmw-roundtrip
+.1 0 0 0 0 EXPECT:level:eq:58+EXPECT:attr:strength:eq:409+EXPECT:attr:endurance:eq:409
+.1 0 0 0 0 EXPECT:item:probe_secretmaster:eq:2
+.1 0 0 0 0 EXPECT:spell:corprus%immunity+EXPECT:spell:levitate+EXPECT:spell:$dynamic6+EXPECT:spellnot:$dynamic7+EXPECT:madespells:eq:1

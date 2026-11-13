@@ -99,6 +99,7 @@ void ViewModel::free(World& w)
 		set.actors[0].meshes.clear();
 	textures.clear();
 	builtFor.clear();
+	inputsFor.clear();
 	ready = false;
 	visible = false;
 }
@@ -324,6 +325,21 @@ void ViewModel::rebuild(World& w, const std::string& weaponId, const std::string
 	if (!ready)
 		return;
 	int female = w.stats.female ? 1 : 0;
+	// Adapt upstream 1b9b19d: skip three inventory/record passes while the
+	// appearance is unchanged. Data loads and runtime enchantments invalidate
+	// this key, and incomplete textures still retry on their original schedule.
+	std::string inputs;
+	auto append = [&](const std::string& value) { inputs += std::to_string(value.size()) + ":" + value; };
+	append(w.stats.race); append(female ? "f" : "m");
+	append(weaponId); append(shieldId); append(werewolf ? "wolf" : "human");
+	for (const auto& item : w.inventory) if (item.equipped) append(item.id);
+	u32 now = (u32)osGetTime();
+	bool retry = incomplete && (s32)(now - retryAt) >= 0;
+	if (inputs == inputsFor && inputsGeneration == g_gameGeneration
+		&& inputsRevision == w.game.appearanceRevision && !retry)
+		return;
+	inputsFor = inputs; inputsGeneration = g_gameGeneration; inputsRevision = w.game.appearanceRevision;
+	++appearanceResolves;
 	std::string part[32];
 	u32 glow[32] = {};                // enchanted items glow
 	const FirstPersonDef& fp = w.game.firstPerson;
@@ -387,9 +403,8 @@ void ViewModel::rebuild(World& w, const std::string& weaponId, const std::string
 	}
 	std::string key;
 	for (int s : kSlots)
-		key += part[s] + (glow[s] ? "*|" : "|");
-	u32 now = (u32)osGetTime();
-	if (key == builtFor && !(incomplete && now >= retryAt))
+		key += part[s] + ":" + std::to_string(glow[s]) + "|";
+	if (key == builtFor && !retry)
 		return;
 	builtFor = key;
 	incomplete = false;

@@ -1,0 +1,23 @@
+# start: Balmora
+# A fresh fixture proves preview/field editing do not apply an item command.
+# Leave the normal console in Lua mode; guide commands must use MWScript and restore it.
+3 0 0 0 0 MSG+SETITEM:gold_001:0
+.2 0 0 0 0 SCREEN:console
+.2 0 0 0 0 TYPE:luap
+.2 0 0 0 0 TAP:50:222
+.2 0 0 0 0 EXPECT:consolemode:eq:1
+.2 0 0 0 0 SCREEN:gamemenu
+.2 0 0 0 0 TAP:160:177
+.2 0 0 0 0 GUIDE:command:player->AddItem%"gold_001"%1
+.2 0 0 0 0 EXPECT:guidebookpreview:eq:1+EXPECT:item:gold_001:eq:0
+.2 0 0 0 0 TAP:45:185
+.2 0 0 0 0 EXPECT:guidebookform:eq:1+EXPECT:guidebookargs:eq:2+EXPECT:item:gold_001:eq:0+SHOT
+.2 0 0 0 0 TYPE:3
+.2 0 0 0 0 TAP:190:117
+.2 0 0 0 0 EXPECT:item:gold_001:eq:0+EXPECT:guidebookform:eq:1+SHOT
+.2 0 0 0 0 TAP:195:185
+.2 0 0 0 0 EXPECT:item:gold_001:eq:3+EXPECT:consolemode:eq:1+SHOT
+.2 0 0 0 0 TAP:272:185
+.2 0 0 0 0 TAP:270:15
+.2 0 0 0 0 EXPECT:screen:gamemenu+EXPECT:uiintact:eq:1
+1 0 0 0

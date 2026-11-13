@@ -634,8 +634,9 @@ bool Session::instantEffect(int effect, float magnitude)
 		removeSpells(4, false);                           // (OpenMW: curse-type spells)
 		return true;
 	case EFF_MARK:
-		w.markCell = w.current;
-		w.markFile = w.cells[w.current].file;
+		if (w.current < 0) return false;
+		w.markCell = w.cellAtPosition(w.current, w.player.feet);
+		w.markFile = w.cells[w.markCell].file;
 		memcpy(w.markPos, w.player.feet, sizeof(w.markPos));
 		w.markYaw = w.player.yaw;
 		notify("This place is marked for Recall.");
@@ -644,7 +645,12 @@ bool Session::instantEffect(int effect, float magnitude)
 		if (w.markCell < 0)
 			notify(w.markFile.empty() ? "You have not marked a place to Recall to." : "Your marked area is unavailable in this pack.");
 		else
+		{
+			// Also repair a Mark stored by an older build just over a cell seam.
+			w.markCell = w.cellAtPosition(w.markCell, w.markPos);
+			w.markFile = w.cells[w.markCell].file;
 			teleportPlayer(w.markCell, w.markPos, w.markYaw);
+		}
 		return true;
 	case EFF_DIVINE_INTERVENTION: case EFF_ALMSIVI_INTERVENTION:
 	{
@@ -759,7 +765,7 @@ void Session::applyEffectToActor(int ri, const SpellEffect& e, bool byPlayer, fl
 			if (mag <= 0.0f)
 			{
 				logf("magic: %s resists %d", r.id.c_str(), e.effect);
-				if (!r.dead)
+				if (!r.dead && byPlayer && !friendlyHit(ri))
 				{
 					bool peaceful = r.ai != AI_COMBAT;
 					makeHostile(ri);
@@ -922,7 +928,7 @@ void Session::applyEffectToActor(int ri, const SpellEffect& e, bool byPlayer, fl
 			timed(fmaxf(1.0f, dur));
 		break;
 	}
-	if (harmful(e.effect) && !r.dead)
+	if (harmful(e.effect) && !r.dead && byPlayer && !friendlyHit(ri))
 	{
 		bool peaceful = r.ai != AI_COMBAT;
 		makeHostile(ri);
@@ -1052,7 +1058,10 @@ void Session::endPlayerEffect(size_t i)
 		w.removeItem(a.item, w.itemCount(a.item));
 		for (auto& it : w.inventory)
 			if (!a.prev.empty() && it.id == a.prev)
+			{
 				it.equipped = true;
+				w.setItemScriptLocal(it.id, "onpcequip", 1.0f);
+			}
 	}
 }
 

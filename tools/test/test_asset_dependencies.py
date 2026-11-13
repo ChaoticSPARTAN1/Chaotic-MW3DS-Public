@@ -161,7 +161,21 @@ def real_check():
             metadata.write_text(json.dumps(legacy), encoding="utf-8")
             convert()
             assert converter.cached == 3
-        print("real Balmora cache: 14 same-path mesh/collision replacements, absence and restoration PASS")
+            metadata.write_text("{", encoding="utf-8")
+            convert()
+            assert converter.cached == 3 and cell.read_bytes() == baseline
+            cell.write_bytes(baseline[:32])
+            convert()
+            assert converter.cached == 3 and cell.read_bytes() == baseline
+            from level import compress_file
+            compress_file(cell)
+            assert cell.read_bytes()[:4] == b"MWZ1"
+            convert()
+            assert converter.cached == 4
+            cell.write_bytes(cell.read_bytes()[:8])
+            convert()
+            assert converter.cached == 4 and cell.read_bytes() == baseline
+        print("real Balmora cache: mesh changes, malformed metadata, raw and compressed truncation PASS")
 
 
 if __name__ == "__main__":

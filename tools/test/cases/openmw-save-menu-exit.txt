@@ -1,0 +1,10 @@
+# start: Balmora, Guild of Mages
+# Supply a copied converted save as test_openmw-owner.sav in the isolated fixture.
+# Exercise the real New Save button; the ARM runner then taps Save and quit.
+.2 0 0 0 0 LOAD:openmw-owner
+.3 0 0 0 0 MSG
+.1 0 0 0 0 EXPECT:level:gt:0
+.2 0 0 0 0 SCREEN:saves
+.2 0 0 0 0 TAP:30:220
+.2 0 0 0 0 EXPECT:saves:eq:1
+.2 0 0 0 0 SCREEN:none

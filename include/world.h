@@ -48,6 +48,7 @@ struct Ref
 	std::string key;
 	int cell = 0;                 // index into World::cells; -1: a free slot (its cell's objects left memory)
 	u32 baseHash = 0;             // refHash as read from the cell file: saves keep only what changed
+	bool savedContents = false;  // authoritative saved contents, including an emptied levelled container
 	int at = -1;                  // moved to another cell (PositionCell): the cell it stands in now
 	bool seamHandoff = false;     // transient: follower carried across an evicted exterior cell boundary
 	bool spawnedRef = false;      // placed while playing (World::spawned owns the slot)
@@ -519,6 +520,7 @@ struct World
 	float retryTimer = 0.0f;
 	int cellIndex(const std::string& name) const;       // by name or file; -1 when the level doesn't include it
 	int gridCell(int gx, int gy) const;                 // exterior cell at that grid position, or -1
+	int cellAtPosition(int cell, const float pos[3]) const;
 	const std::string& cellName() const { return cells[current].name; }
 	bool isStartCell() const;
 	// The cell the player is in (an empty stand-in if it failed to load, so nothing crashes)
@@ -597,6 +599,8 @@ struct World
 	void respawnCell(int cellIndex);
 	std::unordered_map<std::string, int> cellLevel;   // the player's level when a cell's objects were first read (saved)                // DisableTeleporting: no Mark / Recall / Interventions (saved)
 	std::vector<std::string> madeItems;           // items the player enchanted (objects added to game.objects; saved)
+	std::vector<std::string> importedObjects;     // bounded save-local records; existing artwork, exact imported stats
+	bool compactSave = false;                  // v2 keeps unloaded cells as raw strings; v1 saves retain their format
 	std::vector<std::string> madeSpells;          // spells the player made (ids added to game.spells; saved)
 	std::vector<std::string> brewed;              // potions the player made (ids of objects added to game.objects; saved)
 	// Moves a reference to a spot in another (or the same) cell: PositionCell / Position
@@ -663,6 +667,13 @@ struct World
 	// Actors, swinging doors and usable objects of the loaded cells, rebuilt when cells load or unload
 	// (per-frame loops use these instead of every loaded reference)
 	std::vector<int> loadedActors, loadedDoors, loadedPickables;
+	// Cached broad-phase for the activation ray. Kept per World, never in saves.
+	mutable bool pickIndexDirty = true;
+	mutable unsigned pickIndexCooldown = 0;
+	mutable std::vector<u64> pickSquares;
+	mutable std::vector<int> pickAlways, pickNearby;
+	mutable u64 pickCandidatesExamined = 0, pickFullCandidates = 0;
+	const std::vector<int>& pickCandidates(const float eye[3], float reach) const;
 	void rebuildLoadedLists();
 	template <typename Fn> void forLoadedActors(Fn fn)
 	{
@@ -707,6 +718,7 @@ struct World
 	void addItem(const std::string& id, int count);
 	void addStack(const InventoryItem& item);           // a whole item (a soul gem with its soul) joins the stack it fits
 	int removeItem(const std::string& id, int count);   // how many were removed
+	void itemLeft(const std::string& id); // stop carried scripts only after the last copy leaves; retain locals
 	// The same for a container's or an actor's own contents (AddItem / RemoveItem / GetItemCount on them)
 	int refItemCount(const Ref& r, const std::string& id) const;
 	void refAddItem(Ref& r, const std::string& id, int count);
@@ -754,7 +766,7 @@ struct World
 };
 
 // Nearest activatable reference along the view ray within reach, or -1.
-int worldPick(const World& w, const float eye[3], const float dir[3], float reach);
+int worldPick(const World& w, const float eye[3], const float dir[3], float reach, bool verify = false);
 // A vector turned by `angle` about a door's own swing axis (its local up, tilted with the door: a slave pod's lid)
 void doorSwing(const Ref& r, float angle, const float in[3], float out[3]);
 // Whether the crosshair can find an actor where it stands: a look from 100 units off (on the player's side)

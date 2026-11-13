@@ -1,0 +1,16 @@
+# Repeated real New saves update the warm list without a directory rescan.
+3 0 0 0 0 MSG+GOD:2
+0.3 0 0 0 0 SCREEN:saves
+0.3 0 0 0 0 SNAP:savelistreads
+0.3 0 0 0 0 A
+0.3 0 0 0 0 EXPECT:saves:eq:1
+0.3 0 0 0 0 EXPECT:savelistreads:eq:@
+0.3 0 0 0 0 A
+0.3 0 0 0 0 EXPECT:saves:eq:2
+0.3 0 0 0 0 EXPECT:savelistreads:eq:@
+0.3 0 0 0 0 SAVESEL:newest
+0.3 0 0 0 0 TAP:96:222
+0.3 0 0 0 0 TAP:92:146
+0.3 0 0 0 0 EXPECT:saves:eq:2
+0.3 0 0 0 0 EXPECT:savelistreads:eq:@
+0.3 0 0 0 0 SCREEN:none

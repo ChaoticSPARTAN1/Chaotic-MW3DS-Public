@@ -402,6 +402,7 @@ struct GameData
 	struct ExitRoute { std::string door, exit, path; float pos[3] = {}; int hops = 0; };
 	std::unordered_map<std::string, std::vector<ExitRoute>> exitRoutes; // cell file -> first doors on shortest routes outside
 	FirstPersonDef firstPerson;
+	u64 appearanceRevision = 0; // runtime item/enchantment edits; not part of the saved game data
 	SkyBodiesDef skyBodies;
 	ArtDef art;
 

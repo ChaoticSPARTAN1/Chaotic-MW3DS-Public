@@ -38,6 +38,9 @@ static C2D_TextBuf s_buf;
 static UiInput s_in;
 static float s_lineFeed = 30.0f;
 static bool s_systemFontOn = false;
+static bool s_forceSystemFont = false;
+bool uiUseSystemFont(bool enabled)
+{bool previous=s_forceSystemFont;s_forceSystemFont=enabled&&s_systemFontOn;return previous;}
 static bool s_loadingFontOn = false;
 static C3D_Tex s_loadingFontTex;
 static u32 s_frame = 0;
@@ -120,6 +123,36 @@ static IncrementalChecksum s_fontCheck, s_atlasCheck;
 static u32 texelSum(const C3D_Tex& t);
 struct ArtTex { C3D_Tex tex; bool ok; };
 static std::unordered_map<std::string, ArtTex*> s_art;
+static ArtTex s_transientArt = {};
+static std::string s_transientPath;
+
+void uiTransientArtFree()
+{
+	LinearGuard guard;
+	if (s_transientArt.ok) C3D_TexDelete(&s_transientArt.tex);
+	s_transientArt.ok = false;
+	s_transientPath.clear();
+}
+unsigned long uiTransientArtBytes()
+{return s_transientArt.ok?C3D_TexCalcTotalSize(s_transientArt.tex.size,s_transientArt.tex.maxLevel):0;}
+
+bool uiTransientArt(const std::string& path, int w, int h, float x, float y, float dw, float dh)
+{
+	if (path != s_transientPath)
+	{
+		uiTransientArtFree();
+		s_transientPath = path;
+		s_transientArt.ok = loadTex(path, &s_transientArt.tex, GPU_LINEAR);
+	}
+	if (!s_transientArt.ok || w <= 0 || h <= 0 || w > 1024 || h > 1024
+		|| w > s_transientArt.tex.width || h > s_transientArt.tex.height) return false;
+	Tex3DS_SubTexture sub = { (u16)w, (u16)h, 0.0f, 1.0f,
+		(float)w / s_transientArt.tex.width, 1.0f - (float)h / s_transientArt.tex.height };
+	C2D_Image image = { &s_transientArt.tex, &sub };
+	g_uiDraws++;
+	C2D_DrawImageAt(image, x, y, 0.5f, nullptr, dw / w, dh / h);
+	return true;
+}
 
 bool uiArt(const std::string& file, int w, int h, float x, float y, float dw, float dh, u32 color)
 {
@@ -166,6 +199,7 @@ bool uiArtRegion(const std::string& file, int w, int h, int sx, int sy, int sw, 
 
 void uiArtFree()
 {
+	uiTransientArtFree();
 	LinearGuard guard;
 	for (auto& a : s_art)
 	{
@@ -179,6 +213,7 @@ void uiArtFree()
 unsigned long uiTextureBytes()
 {
 	unsigned long bytes = 0;
+	bytes += uiTransientArtBytes();
 	if (s_loadingFontOn) bytes += C3D_TexCalcTotalSize(s_loadingFontTex.size, s_loadingFontTex.maxLevel);
 	if (s_fontOn) bytes += C3D_TexCalcTotalSize(s_fontTex.size, s_fontTex.maxLevel);
 	if (s_atlasOn) bytes += C3D_TexCalcTotalSize(s_atlasTex.size, s_atlasTex.maxLevel);
@@ -321,7 +356,7 @@ static const UiGlyph* glyphOf(u32 cp)
 
 float uiLineHeight(float scale)
 {
-	if (s_fontOn)
+	if (s_fontOn && !s_forceSystemFont)
 		return s_def.fontLine * fontScale(scale);
 	return s_lineFeed * scale;
 }
@@ -335,7 +370,7 @@ static float glyphWidth(u32 cp, float scale)
 
 float uiTextWidth(const std::string& s, float scale)
 {
-	if (s_fontOn)
+	if (s_fontOn && !s_forceSystemFont)
 	{
 		float k = fontScale(scale), w = 0.0f;
 		const u8* p = (const u8*)s.c_str();
@@ -372,7 +407,7 @@ std::vector<std::string> uiWrap(const std::string& text, float width, float scal
 {
 	auto& cache = s_wrapCache;
 	char key[32];
-	snprintf(key, sizeof(key), "%.1f|%.3f|", width, scale);
+	snprintf(key, sizeof(key), "%d|%.1f|%.3f|", s_forceSystemFont ? 1 : 0, width, scale);
 	std::string k = key + text;
 	auto it = cache.find(k);
 	if (it != cache.end())
@@ -420,7 +455,7 @@ void uiText(float x, float y, float scale, u32 color, const std::string& s)
 {
 	if (s.empty())
 		return;
-	if (s_fontOn)
+	if (s_fontOn && !s_forceSystemFont)
 	{
 		float k = fontScale(scale);
 		bool crisp = k == 1.0f;
@@ -877,7 +912,7 @@ void uiTextBox(UiScroll& s, float x, float y, float w, float h, const std::strin
 }
 
 int uiLinkTextBox(UiLinkText& t, long revision, float x, float y, float w, float h, const std::string& text,
-	const std::vector<UiLink>& links, float scale, bool keys)
+	const std::vector<UiLink>& links, float scale, bool keys, bool preserveSpaces)
 {
 	float lh = uiLineHeight(scale);
 	if (t.revision != revision)
@@ -904,6 +939,7 @@ int uiLinkTextBox(UiLinkText& t, long revision, float x, float y, float w, float
 			}
 			if (text[i] == ' ')
 			{
+				if (preserveSpaces && (i == 0 || text[i - 1] == ' ' || text[i - 1] == '\n')) cx += space;
 				i++;
 				continue;
 			}
@@ -913,6 +949,24 @@ int uiLinkTextBox(UiLinkText& t, long revision, float x, float y, float w, float
 				e++;
 			std::string word = text.substr(i, e - i);
 			float ww = uiTextWidth(word, scale);
+			if (preserveSpaces && ww > w - 8)
+			{
+				if (cx > 0) { cx = 0; cy += lh; }
+				for (size_t start = 0; start < word.size();)
+				{
+					size_t end = start, fit = start;
+					while (end < word.size())
+					{
+						end++; while (end < word.size() && ((unsigned char)word[end] & 0xc0) == 0x80) end++;
+						if (uiTextWidth(word.substr(start, end - start), scale) > w - 8 && fit > start) break;
+						fit = end;
+					}
+					std::string piece = word.substr(start, fit - start); float pw = uiTextWidth(piece, scale);
+					t.words.push_back({ piece, 0, cy, pw, linkAt[i], i + start });
+					start = fit; cx = pw + space; if (start < word.size()) cy += lh;
+				}
+				i = e; continue;
+			}
 			bool joined = i > 0 && text[i - 1] != ' ' && text[i - 1] != '\n';    // the rest of a word a link split
 			if (!joined && cx > 0.0f && cx + ww > w - 8)
 			{
@@ -921,7 +975,7 @@ int uiLinkTextBox(UiLinkText& t, long revision, float x, float y, float w, float
 			}
 			if (joined && !t.words.empty())
 				cx = t.words.back().x + t.words.back().w;
-			t.words.push_back({ word, cx, cy, ww, linkAt[i] });
+			t.words.push_back({ word, cx, cy, ww, linkAt[i], i });
 			cx += ww + space;
 			i = e;
 		}

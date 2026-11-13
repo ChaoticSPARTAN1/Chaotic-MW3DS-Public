@@ -1,0 +1,14 @@
+# start: Balmora
+# Candidate count and full-scan parity, including a newly dropped object.
+3 0 0 0 0 MSG+GOD:2
+.2 0 0 0 0 SEED:11
+3 0 0 0
+.2 0 0 0 0 EXPECT:pickcandidates:gt:0+EXPECT:pickfullcandidates:gt:0
+.2 0 0 0 0 SNAP:pickcandidates+SNAP:pickfullcandidates
+5 0 0 1 0
+.2 0 0 0 0 EXPECT:pickcandidates:lt:@120000+EXPECT:pickfullcandidates:gt:@120000
+.2 0 0 0 0 GIVE:iron_longsword:1
+.2 0 0 0 0 DROP:iron_longsword
+.2 0 0 0 0 EXPECT:count:iron_longsword:eq:0
+30 0 0 0 0 PICKUP:iron_longsword
+.2 0 0 0 0 EXPECT:count:iron_longsword:eq:1

@@ -1,0 +1,23 @@
+# start: Seyda Neen
+3 0 0 0 0 MSG+GOD:2
+0.3 0 0 0 0 GIVEPOTION:BookSkill_Alchemy2
+0.3 0 0 0 0 SCREEN:inventory
+0.3 0 0 0 0 TAP:228:32
+0.3 0 0 0 0 INVSEL:BookSkill_Alchemy2
+0.3 0 0 0 0 EXPECT:inventorytab:eq:4
+0.3 0 0 0 0 SNAP:inventoryselected
+0.3 0 0 0 0 A
+0.3 0 0 0 0 EXPECT:screen:book
+0.3 0 0 0 0 R
+0.3 0 0 0 0 EXPECT:bookspread:eq:1
+0.3 0 0 0 0 B
+0.3 0 0 0 0 EXPECT:screen:inventory
+0.3 0 0 0 0 EXPECT:inventorytab:eq:4
+0.3 0 0 0 0 EXPECT:inventoryselected:eq:@
+0.3 0 0 0 0 EXPECT:inventorytouchheld:eq:0
+0.3 0 0 0 0 EXPECT:inventorydragging:eq:0
+0.3 0 0 0 0 SCREEN:none
+# Quick-key/script reads still close back to play.
+0.3 0 0 0 0 READ:BookSkill_Alchemy2
+0.3 0 0 0 0 B
+0.3 0 0 0 0 EXPECT:screen:none

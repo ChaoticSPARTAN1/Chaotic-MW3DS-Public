@@ -26,6 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
+from atomic_output import write_json
 from mwfiles import Record, cell_refs
 from meshes import (FLAG_BLEND, FLAG_DECAL, FLAG_SCROLL, FLAG_TEST, FLAG_TWO_SIDED,
                     collision_triangles, extract_shapes, find_node, ref_matrix)
@@ -37,6 +38,18 @@ from actors import (actor_mesh, merge_meshes, skeleton_export, write_actor_libra
 from textures import shard_dir, texture_out_name
 from terrain import CELL_SIZE, CHUNK_QUADS, QUAD, TILE_SIZE, ltex_path
 from textures import OUT, texels_needed
+
+
+def cell_output_size(path):
+    # A finished pack may have compressed the cache's raw output in place.
+    with path.open('rb') as stream:
+        header = stream.read(8)
+    if len(header) != 8:
+        return -1
+    size = path.stat().st_size
+    if header[:4] == b'MWZ1':
+        return struct.unpack_from('<I', header, 4)[0] if size >= 16 else -1
+    return size
 
 # Morrowind.ini light attenuation defaults: linear only, 3 / radius
 LINEAR_ATTEN = 3.0
@@ -917,7 +930,17 @@ class Converter:
                                       default=str, sort_keys=True).encode(), usedforsecurity=False).hexdigest()
         meta_path = self.cache_dir / (file + ".json")
         if meta_path.exists() and base.with_suffix(".cel").exists() and base.with_suffix(".act").exists():
-            meta = json.loads(meta_path.read_text())
+            try:
+                meta = json.loads(meta_path.read_text(encoding='utf-8'))
+                if (not isinstance(meta, dict) or not isinstance(meta.get("key"), str)
+                        or not isinstance(meta.get("geometry_bytes"), int)
+                        or not all(isinstance(meta.get(k), list) for k in (
+                            "refs", "npc_ids", "textures", "tex_requests", "skeletons"))
+                        or meta.get("output_bytes") != [cell_output_size(base.with_suffix(ext))
+                                                        for ext in (".cel", ".act")]):
+                    meta = {}
+            except (ValueError, OSError):
+                meta = {}
             compatible = any(
                 meta.get("key") == hashlib.sha1(json.dumps([old, cell_name, refs, plain, env.get("weather"), spawn],
                                                  default=str, sort_keys=True).encode(), usedforsecurity=False).hexdigest()
@@ -960,7 +983,7 @@ class Converter:
                     and self.npcs.arch.dependencies_current(meta.get("actor_asset_dependencies", {}))):
                 if compatible:
                     meta["key"] = key
-                    meta_path.write_text(json.dumps(meta, default=float))
+                    write_json(meta_path, meta, default=float)
                 for path, px, alpha in meta["tex_requests"]:
                     self.textures.request(path, px, alpha)
                 for path in meta["skeletons"]:
@@ -969,6 +992,9 @@ class Converter:
                 self.cached += 1
                 return {"refs": meta["refs"], "npcs": [self.db["objects"][i] for i in meta["npc_ids"]],
                         "file": file, "textures": meta["textures"], "geometry_bytes": meta["geometry_bytes"]}
+        # Remove the old completion record before overwriting either output.
+        # An interrupted conversion cannot bless a half-written .cel/.act pair.
+        meta_path.unlink(missing_ok=True)
         self.textures.log, self.cell_skeletons, self.cell_actors = [], set(), {}
         try:
             with self.arch.capture_dependencies() as dependencies, self.npcs.arch.capture_dependencies() as actor_dependencies:
@@ -979,11 +1005,12 @@ class Converter:
         self.actor_skeleton.update(self.cell_actors)
         meta = {"key": key, "refs": out["refs"], "npc_ids": [r.id.lower() for r in out["npcs"]],
                 "textures": out["textures"], "geometry_bytes": out["geometry_bytes"],
+                "output_bytes": [base.with_suffix(ext).stat().st_size for ext in (".cel", ".act")],
                 "tex_requests": self.textures.log, "skeletons": sorted(self.cell_skeletons),
                 "actor_skeletons": self.cell_actors, "asset_dependencies": dependencies,
                 "actor_asset_dependencies": actor_dependencies if self.arch is not self.npcs.arch else {}}
         self.textures.log = None
-        meta_path.write_text(json.dumps(meta, default=float))
+        write_json(meta_path, meta, default=float)
         return out
 
     def load_nif(self, model):

@@ -1,0 +1,24 @@
+# start: Balmora
+# The guide opens through its real pause-menu button, without changing the save.
+3 0 0 0 0 MSG
+.2 0 0 0 0 SCREEN:gamemenu
+.3 0 0 0 0 TAP:160:177
+.3 0 0 0 0 EXPECT:screen:guidebook+EXPECT:guidebookrows:gt:10000+EXPECT:guidebooklinks:gt:5+SHOT
+.2 0 0 0 0 TYPE:Balmora
+.2 0 0 0 0 TAP:180:15
+.3 0 0 0 0 EXPECT:guidebookpage:eq:-1+EXPECT:guidebooklinks:gt:0+SHOT
+.2 0 0 0 0 GUIDE:Morrowind:Balmora
+.3 0 0 0 0 EXPECT:guidebookpage:gt:0+EXPECT:uiintact:eq:1+SHOT
+.2 0 0 0 0 TAP:185:210
+.2 0 0 0 0 TAP:270:210
+.3 0 0 0 0 EXPECT:guidebookpage:eq:-2+EXPECT:guidebooklinks:eq:1+SHOT
+.2 0 0 0 0 TAP:50:86
+.3 0 0 0 0 EXPECT:guidebookpage:gt:0
+.2 0 0 0 0 GUIDE:command:player->GetLevel
+.3 0 0 0 0 EXPECT:guidebookpreview:eq:1+SHOT
+.2 0 0 0 0 TAP:195:185
+.3 0 0 0 0 EXPECT:guidebookpreview:eq:1+EXPECT:console:player->GetLevel+EXPECT:uiintact:eq:1+SHOT
+.2 0 0 0 0 TAP:264:185
+.2 0 0 0 0 TAP:268:15
+.3 0 0 0 0 EXPECT:screen:gamemenu
+1 0 0 0

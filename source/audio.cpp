@@ -570,7 +570,9 @@ static bool fillStream(int i)
 			u32 n = kStreamSamples - got < s_musicLeft ? kStreamSamples - got : s_musicLeft;
 			// bytes still needed: a pending low nibble covers the first sample
 			u32 bytes = (n + (s_musicState.low ? 0 : 1)) / 2;
-			u8 packed[kStreamSamples / 2 + 1];
+			// Music streaming runs on the main thread. Keep this 8 KiB scratch
+			// buffer off its small stack, including during nested initial loads.
+			static u8 packed[kStreamSamples / 2 + 1];
 			u32 read = fread(packed, 1, bytes, s_musicFile);
 			if (read < bytes)
 				n = read * 2 + (s_musicState.low ? 1 : 0) < n ? read * 2 + (s_musicState.low ? 1 : 0) : n;

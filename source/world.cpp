@@ -1884,7 +1884,7 @@ bool World::load(const char* dir, const std::string& startCell)
 		lc.noSleep = c.noSleep;
 		lc.region = c.region;
 		if (!c.interior)
-			gridIndex[((long long)c.gx << 32) ^ (unsigned)c.gy] = cells.size();
+			gridIndex[static_cast<long long>((u64(u32(c.gx)) << 32) | u32(c.gy))] = cells.size();
 		cells.push_back(lc);
 	}
 	// Cells' objects are read when a cell is first needed (ensureRefs), not all at start
@@ -2030,8 +2030,17 @@ int World::cellIndex(const std::string& name) const
 
 int World::gridCell(int gx, int gy) const
 {
-	auto it = gridIndex.find(((long long)gx << 32) ^ (unsigned)gy);
+	auto it = gridIndex.find(static_cast<long long>((u64(u32(gx)) << 32) | u32(gy)));
 	return it == gridIndex.end() ? -1 : it->second;
+}
+
+int World::cellAtPosition(int cell, const float pos[3]) const
+{
+	if (cell < 0 || cell >= (int)cells.size() || cells[cell].interior) return cell;
+	const float gx = floorf(pos[0] / 8192.0f), gy = floorf(pos[1] / 8192.0f);
+	if (!(gx >= -32768 && gx <= 32767 && gy >= -32768 && gy <= 32767)) return cell;
+	int actual = gridCell((int)gx, (int)gy);
+	return actual < 0 ? cell : actual;
 }
 
 bool World::isStartCell() const
@@ -2910,6 +2919,7 @@ void World::setPhysicsDynamic(int ri)
 	if (ref.dropped || ref.physicsDynamic)
 		return;
 	ref.physicsDynamic = true;
+	pickIndexDirty = true;
 	ref.physicsResting = false;
 	hideRanges(*this, ref);
 }
@@ -3022,12 +3032,27 @@ int World::removeItem(const std::string& id, int count)
 				i++;
 	if (wornGone)
 		refreshStats();                // its constant effects go with it
-	// An item's script runs while it is carried: with the last one gone it stops
-	if (want > count && itemCount(l) == 0)
-		for (auto& s : scripts)
-			if (s.item == l)
-				s.running = false;
+	if (want > count) itemLeft(l);
 	return want - count;
+}
+
+// Upstream 5d93cb7, adapted to every inventory exit in our engine. Retain
+// script locals for reacquisition and keep partial-stack scripts running.
+void World::itemLeft(const std::string& id)
+{
+	std::string l = lower(id);
+	if (itemCount(l) != 0) return;
+	for (auto& s : scripts)
+		if (s.item == l)
+			s.running = false;
+	// Once the last gauntlet leaves, its local script can no longer clear this global.
+	if (l == "wraithguard" || l == "wraithguard_jury_rig")
+	{
+		const bool worn = std::any_of(inventory.begin(), inventory.end(), [](const InventoryItem& it) {
+			return it.equipped && (it.id == "wraithguard" || it.id == "wraithguard_jury_rig");
+		});
+		setGlobal("wraithguardequipped", worn ? 1.0f : 0.0f);
+	}
 }
 
 int World::refItemCount(const Ref& r, const std::string& id) const
@@ -3693,6 +3718,7 @@ float angleDelta(float a, float b)
 
 void World::rebuildLoadedLists()
 {
+	pickIndexDirty = true;
 	loadedActors.clear();
 	loadedDoors.clear();
 	loadedPickables.clear();
@@ -3886,11 +3912,72 @@ static float rayContainerEntry(const Ref& ref, const Cell& cell, const float eye
 	return !hasMesh ? fallback : best <= reach ? best : -1.0f;
 }
 
-int worldPick(const World& w, const float eye[3], const float dir[3], float reach)
+namespace
+{
+constexpr float kPickSquare = 512.0f;
+u32 pickSquare(int x, int y) { return (u32(x & 0xffff) << 16) | u32(y & 0xffff); }
+}
+
+const std::vector<int>& World::pickCandidates(const float eye[3], float reach) const
+{
+	// Long Telekinesis rays and invalid coordinates use the unchanged picker.
+	if (!(reach >= 0 && reach < 4096 && fabsf(eye[0]) < 15000000 && fabsf(eye[1]) < 15000000))
+		return loadedPickables;
+	if (pickIndexCooldown) --pickIndexCooldown;
+	if (pickIndexDirty)
+	{
+		// A scripted moving object must not cause a full rebuild every frame.
+		if (pickIndexCooldown) return loadedPickables;
+		pickSquares.clear();
+		pickAlways.clear();
+		for (size_t i = 0; i < loadedPickables.size(); ++i)
+		{
+			const Ref& r = refs[loadedPickables[i]];
+			float lo[2], hi[2];
+			bool stationary = r.actor < 0 && r.type != "DOOR" && r.doorMesh < 0 && r.anim < 0
+				&& r.script < 0 && !r.moved && !r.spawnedRef && !r.physicsDynamic && r.at < 0 && r.objectGroup.empty();
+			for (int k = 0; k < 2; ++k)
+			{
+				lo[k] = floorf((r.boxMin[k] - 4.0f) / kPickSquare);
+				hi[k] = floorf((r.boxMax[k] + 4.0f) / kPickSquare);
+				stationary = stationary && lo[k] <= hi[k] && lo[k] > -30000 && hi[k] < 30000;
+			}
+			if (!stationary || (hi[0]-lo[0]+1)*(hi[1]-lo[1]+1) > 16)
+			{
+				pickAlways.push_back((int)i);
+				continue;
+			}
+			for (int x = (int)lo[0]; x <= (int)hi[0]; ++x)
+				for (int y = (int)lo[1]; y <= (int)hi[1]; ++y)
+					pickSquares.push_back((u64(pickSquare(x, y)) << 32) | u32(i));
+		}
+		std::sort(pickSquares.begin(), pickSquares.end());
+		pickIndexDirty = false;
+		pickIndexCooldown = 8;
+	}
+	pickNearby.assign(pickAlways.begin(), pickAlways.end());
+	const int x0 = (int)floorf((eye[0]-reach)/kPickSquare), x1 = (int)floorf((eye[0]+reach)/kPickSquare);
+	const int y0 = (int)floorf((eye[1]-reach)/kPickSquare), y1 = (int)floorf((eye[1]+reach)/kPickSquare);
+	for (int x = x0; x <= x1; ++x)
+		for (int y = y0; y <= y1; ++y)
+		{
+			const u64 key = pickSquare(x, y);
+			for (auto i = std::lower_bound(pickSquares.begin(), pickSquares.end(), key << 32);
+				i != pickSquares.end() && (*i >> 32) == key; ++i)
+				pickNearby.push_back((int)u32(*i));
+		}
+	// Keep the original reference order, including equal-distance tie breaks.
+	std::sort(pickNearby.begin(), pickNearby.end());
+	pickNearby.erase(std::unique(pickNearby.begin(), pickNearby.end()), pickNearby.end());
+	for (int& i : pickNearby) i = loadedPickables[i];
+	return pickNearby;
+}
+
+static int pickAmong(const World& w, const std::vector<int>& candidates, const float eye[3], const float dir[3], float reach)
 {
 	int best = -1;
 	float bestT = reach;
-	for (int i : w.loadedPickables)
+	for (int i : candidates)
 	{
 		const Ref& r = w.refs[i];
 		if (!isActivatable(r))
@@ -3954,7 +4041,7 @@ int worldPick(const World& w, const float eye[3], const float dir[3], float reac
 		const Ref& statue = w.refs[best];
 		float originT = (statue.pos[0] - eye[0]) * dir[0] + (statue.pos[1] - eye[1]) * dir[1] + (statue.pos[2] - eye[2]) * dir[2];
 		float actorT = fminf(reach, originT);
-		for (int i : w.loadedPickables)
+		for (int i : candidates)
 		{
 			const Ref& r = w.refs[i];
 			if (r.actor < 0 || !isActivatable(r) || !boxInReach(r, eye, reach))
@@ -3974,7 +4061,7 @@ int worldPick(const World& w, const float eye[3], const float dir[3], float reac
 		const Ref& body = w.refs[best];
 		int item = -1;
 		float itemT = reach;
-		for (int i : w.loadedPickables)
+		for (int i : candidates)
 		{
 			const Ref& r = w.refs[i];
 			if (r.actor >= 0 || !isItemType(r.type) || !isActivatable(r) || !boxInReach(r, eye, reach))
@@ -4001,7 +4088,7 @@ int worldPick(const World& w, const float eye[3], const float dir[3], float reac
 		const Ref& box = w.refs[best];
 		int item = -1;
 		float itemT = reach;
-		for (int i : w.loadedPickables)
+		for (int i : candidates)
 		{
 			const Ref& r = w.refs[i];
 			if (r.actor >= 0 || !isItemType(r.type) || !isActivatable(r) || !boxInReach(r, eye, reach))
@@ -4055,7 +4142,7 @@ int worldPick(const World& w, const float eye[3], const float dir[3], float reac
 		{
 			int inner = -1;
 			float nearest = reach;
-			for (int i : w.loadedPickables)
+			for (int i : candidates)
 			{
 				const Ref& r = w.refs[i];
 				if (i == best || r.type != "CONT" || r.cell != outer.cell || !isActivatable(r) || !stationary(r)) continue;
@@ -4079,7 +4166,7 @@ int worldPick(const World& w, const float eye[3], const float dir[3], float reac
 		const Ref& box = w.refs[best];
 		int item = -1;
 		float itemT = reach;
-		for (int i : w.loadedPickables)
+		for (int i : candidates)
 		{
 			const Ref& r = w.refs[i];
 			if (r.actor >= 0 || !isItemType(r.type) || !isActivatable(r) || !boxInReach(r, eye, reach))
@@ -4106,7 +4193,7 @@ int worldPick(const World& w, const float eye[3], const float dir[3], float reac
 		float midZ = (low.boxMin[2] + low.boxMax[2]) * 0.5f;
 		int upper = -1;
 		float upperT = reach;
-		for (int i : w.loadedPickables)
+		for (int i : candidates)
 		{
 			const Ref& r = w.refs[i];
 			if (i == best || r.actor >= 0 || !isItemType(r.type) || !isActivatable(r) || !boxInReach(r, eye, reach))
@@ -4143,4 +4230,25 @@ int worldPick(const World& w, const float eye[3], const float dir[3], float reac
 			best = upper;
 	}
 	return best;
+}
+
+int worldPick(const World& w, const float eye[3], const float dir[3], float reach, bool verify)
+{
+	const auto& candidates = w.pickCandidates(eye, reach);
+	const int hit = pickAmong(w, candidates, eye, dir, reach);
+	if (verify)
+	{
+		w.pickCandidatesExamined += candidates.size();
+		w.pickFullCandidates += w.loadedPickables.size();
+		if (&candidates != &w.loadedPickables)
+		{
+			const int full = pickAmong(w, w.loadedPickables, eye, dir, reach);
+			if (full != hit)
+			{
+				monitorOnce("pick-index", "indexed pick %d differs from full pick %d in %s", hit, full, w.cellName().c_str());
+				return full;
+			}
+		}
+	}
+	return hit;
 }

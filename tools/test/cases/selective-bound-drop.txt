@@ -1,0 +1,16 @@
+# start: Balmora
+3 0 0 0 0 MSG+GOD:2
+.2 0 0 0 0 SETSKILL:conjuration:100+FILL
+.2 0 0 0 0 ADDEFFECT:120:1:1:12:0
+.2 0 0 0 0 MAKESPELL:selective_bound
+.3 0 0 0 0 CAST:mw3ds_test_selective_bound
+1 0 0 0
+.2 0 0 0 0 EXPECT:count:bound_dagger:eq:1
+.2 0 0 0 0 DROP:bound_dagger
+.2 0 0 0 0 EXPECT:count:bound_dagger:eq:1
+13 0 0 0
+.2 0 0 0 0 EXPECT:count:bound_dagger:eq:0
+.2 0 0 0 0 GIVE:iron_dagger:2
+.2 0 0 0 0 SNAP:count:iron_dagger
+.2 0 0 0 0 DROP:iron_dagger
+.2 0 0 0 0 EXPECT:count:iron_dagger:eq:@-1

@@ -31,6 +31,11 @@ struct SaveInfo
 void writeSaveMeta(const char* savePath, const std::string& name, const std::string& place, int level, u64 timeMs);
 // Autosave and the player's saves together, newest first, then bundled starting points.
 std::vector<SaveInfo> savesList(const char* dataDir);
+// Refresh on menu entry so externally copied saves are visible. Writes update
+// the warm list without rereading all metadata after the SD write.
+void forgetSavesList();
+void forgetSave(const std::string& path);
+extern int g_saveListReads, g_saveMetaReads;
 // A new, unused path in kSaveDir
 std::string saveNewPath();
 

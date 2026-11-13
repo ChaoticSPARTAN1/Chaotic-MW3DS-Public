@@ -203,7 +203,7 @@ static bool hasArg(const std::string& what)
 		|| what == "refhealth" || what == "refrank" || what == "reflevel" || what == "refspell" || what == "reffatigue" || what == "refmagicka" || what == "refdisp" || what == "refflee" || what == "refphys" || what == "refx" || what == "refy" || what == "refz" || what == "refvoice"
 		|| what == "refattr" || what == "refskill" || what == "refhealthmax" || what == "refmagickamax" || what == "refcommanded" || what == "refopacity"
 		|| what == "effectarg" || what == "locklevel" || what == "summoned" || what == "itemhealth" || what == "spellmagicka"
-		|| what == "refcell" || what == "refforcesneak" || what == "refpkg" || what == "refpkgdone" || what == "refcombat" || what == "refrun" || what == "refdying" || what == "refknock" || what == "refsoultrap" || what == "refally" || what == "refdist" || what == "refaimed" || what == "refabove" || what == "refwater" || what == "refaimable" || what == "refbox" || what == "refitem" || what == "reflock" || what == "reftrap" || what == "scripttarget" || what == "reflocal" || what == "reflocalfrac" || what == "scriptlocal" || what == "refloopvol" || what == "soundstarted" || what == "impactstarted" || what == "spellcost" || what == "castchance" || what == "brewedmag" || what == "brewedduration" || what == "charge"
+		|| what == "refcell" || what == "refforcesneak" || what == "refpkg" || what == "refpkgdone" || what == "refcombat" || what == "refrun" || what == "refdying" || what == "reflying" || what == "refknock" || what == "refsoultrap" || what == "refally" || what == "refdist" || what == "refaimed" || what == "refabove" || what == "refwater" || what == "refaimable" || what == "refbox" || what == "refitem" || what == "reflock" || what == "reftrap" || what == "scripttarget" || what == "reflocal" || what == "reflocalfrac" || what == "scriptlocal" || what == "itemscriptrunning" || what == "refloopvol" || what == "soundstarted" || what == "impactstarted" || what == "spellcost" || what == "castchance" || what == "brewedmag" || what == "brewedduration" || what == "charge"
 		|| what == "count" || what == "repairamount" || what == "rechargegain" || what == "lockchance" || what == "trapchance"
 		|| what == "persuadechance" || what == "persuadepart" || what == "enchantcastcost" || what == "resistbase"
 		|| what == "questhintstage" || what == "questprogress" || what == "questprogressneed" || what == "crimebounty" || what == "skillneed" || what == "attackterm" || what == "knockodds" || what == "falldamage" || what == "poseevery" || what == "skinevery"
@@ -300,6 +300,9 @@ static bool numberOf(Session& s, const std::string& what, const std::string& arg
 	if (what == "jumpheight") { v = s.jumpSpeedFor(st.skills[20], w.effectTotal(9), 0.0f, false, 1.0f); return true; }
 	if (what == "waterwalking") { v = w.effectTotal(2) > 0.0f ? 1.0f : 0.0f; return true; }
 	if (what == "marked") { v = w.markCell >= 0 ? 1.0f : 0.0f; return true; }
+	if (what == "markgridy") { v = w.markCell >= 0 ? w.cells[w.markCell].gy : -999; return true; }
+	if (what == "pickcandidates") { v = (float)w.pickCandidatesExamined; return true; }
+	if (what == "pickfullcandidates") { v = (float)w.pickFullCandidates; return true; }
 	if (what == "corprus") { v = w.effectTotal(132) > 0.0f || w.pcHasCorprus() ? 1.0f : 0.0f; return true; }
 	if (what == "activespells")          // distinct sources (spells, potions, items) with an effect running
 	{
@@ -697,6 +700,13 @@ static bool numberOf(Session& s, const std::string& what, const std::string& arg
 				v = 1;
 		return true;
 	}
+	if (what == "itemscriptrunning")
+	{
+		v = 0;
+		for (const auto& sc : w.scripts)
+			if ((sc.item == lower(arg) || sc.item == lower(spaced(arg))) && sc.running) v = 1;
+		return true;
+	}
 	if (what == "reflocal" || what == "reflocalfrac" || what == "scriptlocal")
 	{
 		// reflocal:<reference id>,<variable>: a local of that object's script (of the first with the id that isn't 0:
@@ -887,6 +897,14 @@ static bool numberOf(Session& s, const std::string& what, const std::string& arg
 			Actor* ra = w.actorOf(ri);
 			v = r.dead && ra && ra->time < actorSkeleton(*w.actorsOf(ri), ra->skeleton).groups[ra->group].stop - 0.05f ? 1.0f : 0.0f;
 		}
+		else if (what == "reflying")
+		{
+			Actor* ra = w.actorOf(ri);
+			const Skeleton* sk = ra ? &actorSkeleton(*w.actorsOf(ri), ra->skeleton) : nullptr;
+			v = r.dead && sk && ra->group >= 0 && ra->group < (int)sk->groups.size()
+				&& strncasecmp(sk->groups[ra->group].name, "Death", 5) == 0
+				&& ra->time >= sk->groups[ra->group].stop - 0.05f ? 1.0f : 0.0f;
+		}
 		else if (what == "refrun")       // running (its run animation plays), not walking
 		{
 			Actor* ra = w.actorOf(ri);
@@ -1036,6 +1054,12 @@ static bool numberOf(Session& s, const std::string& what, const std::string& arg
 	else if (what == "perfhistorypage") v = s.perfectionHistoryPage ? 1.0f : 0.0f;
 	else if (what == "perfhistoryselected") v = (float)s.perfectionHistorySelected;
 	else if (what == "inventoryscroll") v = s.grid.scroll;
+	else if (what == "inventoryselected") v = (float)s.grid.selected;
+	else if (what == "inventorytab") v = (float)s.invTab;
+	else if (what == "inventorytouchheld") v = s.grid.touchHeld || s.grid.scrollTouch || s.grid.scrollTrack ? 1.0f : 0.0f;
+	else if (what == "vmresolves") v = (float)s.vm.appearanceResolves;
+	else if (what == "savelistreads") v = (float)g_saveListReads;
+	else if (what == "savemetareads") v = (float)g_saveMetaReads;
 	else if (what == "wornscroll") v = s.wornGrid.scroll;
 	else if (what == "inventorydragging") v = s.invDragging ? 1.0f : 0.0f;
 	else if (what == "attackcharge") v = s.attackCharge;
@@ -1187,6 +1211,16 @@ static bool numberOf(Session& s, const std::string& what, const std::string& arg
 	else if (what == "compasssettings") v = s.compassSettingsPage ? 1.0f : 0.0f;
 	else if (what == "compasspage") v = (float)s.compassSettingsTab;
 	else if (what == "compassguide") v = s.compassHelpPage ? 1.0f : 0.0f;
+	else if (what == "guidebookrows") v = (float)s.guidebook.entries.size();
+	else if (what == "guidebookpage") v = (float)s.guidebook.id;
+	else if (what == "guidebooklinks") v = (float)s.guidebook.links.size();
+	else if (what == "guidebookpreview") v = s.guidebook.commandPreview ? 1.0f : 0.0f;
+	else if (what == "guidebookimage") v = s.guidebook.imageWidth > 0 ? 1.0f : 0.0f;
+	else if (what == "guidebooktexkb") v = uiTransientArtBytes()/1024.0f;
+	else if (what == "guidebookzoom") v = (float)s.guideImageZoom;
+	else if (what == "guidebookform") v = s.guidebook.commandForm ? 1.0f : 0.0f;
+	else if (what == "guidebookargs") v = (float)s.guidebook.arguments.size();
+	else if (what == "consolemode") v = (float)s.consoleLuaMode;
 	else if (what == "questcompasshudy") v = s.questCompassHudY;
 	else if (what == "questcompasshudwidth") v = s.questCompassHudWidth;
 	else if (what == "questcompassshown") v = s.questCompassShown ? 1.0f : 0.0f;
@@ -1308,7 +1342,7 @@ static float wanted(const std::string& spec, const std::string& key, bool& ok)
 static int screenByName(const std::string& n)
 {
 	static const struct { const char* name; int scr; } names[] = {
-		{ "displaylook", SCR_DISPLAY_LOOK }, { "classcreate", SCR_CLASS_CREATE },
+		{ "displaylook", SCR_DISPLAY_LOOK }, { "classcreate", SCR_CLASS_CREATE }, { "guidebook", SCR_GUIDEBOOK },
 		{ "none", SCR_NONE }, { "dialogue", SCR_DIALOGUE }, { "book", SCR_BOOK }, { "container", SCR_CONTAINER },
 		{ "inventory", SCR_INVENTORY }, { "rest", SCR_REST }, { "barter", SCR_BARTER }, { "death", SCR_DEATH },
 		{ "levelup", SCR_LEVELUP },
@@ -1416,6 +1450,7 @@ static bool makeTestItem(Session& s, const std::string& base, const std::string&
 	item.script.clear();
 	w.game.spells[en.id] = en;
 	w.game.objects[item.id] = item;
+	++w.game.appearanceRevision;
 	if (std::find(w.madeItems.begin(), w.madeItems.end(), item.id) == w.madeItems.end())
 		w.madeItems.push_back(item.id);
 	w.addItem(item.id, 1);
@@ -2052,6 +2087,13 @@ static bool mechanicsOp(Session& s, const std::vector<std::string>& a)
 		for (char& ch : s.typedText) if (ch == '%') ch = ' ';
 		return true;
 	}
+	// Follow a guide link in automated fixtures; UI touch routing is exercised separately.
+	if (verb == "GUIDE" && a.size() >= 2)
+	{
+		std::string link=a[1];for(size_t i=2;i<a.size();i++)link+=":"+a[i];
+		for(char& c:link)if(c=='%')c=' ';
+		return s.guidebook.follow(link) ? true : fail("guide link unavailable: "+link);
+	}
 	// NOTIFY:<text>: a notice on the top screen, as a script's or the game's (underscores for spaces)
 	if (verb == "NOTIFY" && a.size() >= 2)
 	{
@@ -2277,6 +2319,29 @@ static bool mechanicsOp(Session& s, const std::vector<std::string>& a)
 		}
 		logf("test: probe %.0f %.0f %.0f: floor%s", x, y, z, found.empty() ? " none" : found.c_str());
 		return true;
+	}
+	if (verb == "REFHEALTH" && a.size() >= 3)
+	{
+		int ri = findRef(s, a[1]);
+		if (ri < 0) return fail("actor not loaded: " + a[1]);
+		w.refs[ri].health = (float)atof(a[2].c_str());
+		return true;
+	}
+	// Select an existing row as D-pad navigation would, retaining the current filter.
+	if (verb == "INVSEL" && a.size() >= 2 && s.screen == SCR_INVENTORY)
+	{
+		int row = 0;
+		for (const auto& item : w.inventory)
+		{
+			if (item.id == "gold_001" || !inTab(w.game.object(item.id), s.invTab)) continue;
+			if (item.id == lower(a[1]) || item.id == lower(spaced(a[1])))
+			{
+				s.grid.selected = row; s.grid.scroll = std::max(0, row / 5 - 3) * kUiGridCompactCell;
+				return true;
+			}
+			++row;
+		}
+		return fail("inventory row not found: " + a[1]);
 	}
 	if (verb == "SCREEN" && a.size() >= 2)
 	{

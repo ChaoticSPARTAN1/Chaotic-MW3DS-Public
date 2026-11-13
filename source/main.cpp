@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <cstring>
 #include <malloc.h>
+#include <memory>
 #include <string>
 #include <sys/stat.h>
 #include <vector>
@@ -28,6 +29,7 @@
 #include "session.h"
 #include "ui.h"
 #include "loading_screen.h"
+#include "hud_cache.h"
 
 extern "C" u32 __ctru_heap_size, __ctru_linear_heap_size;
 
@@ -264,7 +266,7 @@ static u32 parseKeys(const char* s, int* tapX, int* tapY, ScriptedInput* step)
 		for (const char* verb : { "GOD", "EXPECT:", "WALKTO:", "FLYTO:", "HOPTO:", "ESCORT:", "KILL:", "ACTIVATE:", "PICKUP:", "EQUIP:", "DOORTO:", "LOOT:", "PUT:", "STRIKE:",
 				"SNAP:", "SAY:", "TESTHIT:", "CLASS:", "BIRTHSIGN:", "SETSKILL:", "SETATTR:", "SKILLPROG:", "LEVELPROG:", "ENCHANTAT:", "ENCHITEM:", "ENCHGEM:",
 				"ENCHTYPE:", "ADDEFFECT:", "CONFIRM", "SPELLMAKE:", "TRAIN:", "BUY:", "SELL:", "LEVELUP:", "READ:", "FACE:",
-				"CASTAT:", "SCREEN:", "PHYS:", "MAKESPELL:", "USEMADE", "EQUIPMADE", "RECHARGEMADE", "ATTRUPS:", "FILL", "DRINKBREWED", "CASTMADESPELL", "PROBE:", "ACTIVE:", "SETFATIGUE:", "SETREP:", "SETDISP:", "KNOW:", "SETBOUNTY:", "JOURNALADD:", "SETJOURNALINDEX:", "ADVANCE:", "ENABLE:", "DISABLE:", "ALARM:", "ROLL:", "MOVIE:", "BARTER:", "BARTERSEL:", "TRAVEL:", "SAVESEL:", "SETWEATHER:", "CHANGEWEATHER:", "MODREGION:", "SETITEM:", "SETHEALTH:", "SETALARM:", "SETITEMHEALTH:", "SETITEMCHARGE:", "SETDEAD:", "MAPPLACES:", "SETTALKED:", "SETRACE:", "KNOCKDOWN:", "SNEAK", "WEREWOLF", "CLOTHVALUE:", "FATIGUEREGEN:", "GIVEPOTION:", "USE:", "USELOCKPICK:", "USEPROBE:", "SEED:", "PCNAME:", "PCRACE:", "PCSEX:", "TYPE:", "TOPICLOG:", "NOTIFY:", "MSGBOX:", "MEMHOLD:", "HEAPHOLD:", "UNSEEN", "ENHANCEV2", "MAKEITEM:", "UNTIL:", "FLOAT:", "HIDE:" })
+				"CASTAT:", "SCREEN:", "INVSEL:", "REFHEALTH:", "PHYS:", "MAKESPELL:", "USEMADE", "EQUIPMADE", "RECHARGEMADE", "ATTRUPS:", "FILL", "DRINKBREWED", "CASTMADESPELL", "PROBE:", "ACTIVE:", "SETFATIGUE:", "SETREP:", "SETDISP:", "KNOW:", "SETBOUNTY:", "JOURNALADD:", "SETJOURNALINDEX:", "ADVANCE:", "ENABLE:", "DISABLE:", "ALARM:", "ROLL:", "MOVIE:", "BARTER:", "BARTERSEL:", "TRAVEL:", "SAVESEL:", "SETWEATHER:", "CHANGEWEATHER:", "MODREGION:", "SETITEM:", "SETHEALTH:", "SETALARM:", "SETITEMHEALTH:", "SETITEMCHARGE:", "SETDEAD:", "MAPPLACES:", "SETTALKED:", "SETRACE:", "KNOCKDOWN:", "SNEAK", "WEREWOLF", "CLOTHVALUE:", "FATIGUEREGEN:", "GIVEPOTION:", "USE:", "USELOCKPICK:", "USEPROBE:", "SEED:", "PCNAME:", "PCRACE:", "PCSEX:", "TYPE:", "GUIDE:", "TOPICLOG:", "NOTIFY:", "MSGBOX:", "MEMHOLD:", "HEAPHOLD:", "UNSEEN", "ENHANCEV2", "MAKEITEM:", "UNTIL:", "FLOAT:", "HIDE:" })
 			if (strncmp(tok, verb, strlen(verb)) == 0)
 				step->actions.push_back(tok);
 		if (strcmp(tok, "ENCHANT") == 0)
@@ -920,6 +922,10 @@ int main()
 	// Disk profiling is opt-in: logf flushes every line to SD and three routine
 	// lines each second caused visible stalls even while standing in an interior.
 	const bool profileFrames = session->autotest || stat("sdmc:/3ds/chaotic-mw3ds-integration/profile-frames", &st) == 0;
+	const bool hudCacheEnabled = stat("sdmc:/3ds/chaotic-mw3ds-integration/disable-hud-cache", &st) != 0;
+	// The graphics context must outlive the cache. Reset explicitly at shutdown.
+	std::unique_ptr<HudChromeCache> hudChrome = std::make_unique<HudChromeCache>();
+	unsigned hudCacheFrames = 0, hudFullFrames = 0, hudPieces = 0;
 	u64 loadStart = osGetTime();
 	// sdmc:/3ds/chaotic-mw3ds-integration/start.txt: name of the cell to start in (e.g. "Seyda Neen"), skipping chargen,
 	// or "save:<path>" to continue from that save (test runs skip the title screen)
@@ -1329,17 +1335,7 @@ int main()
 				}
 			}
 			if (first && !s.drop.empty())
-			{
-				World& ww = session->w;
-				std::string id = lower(s.drop);
-				if (ww.itemCount(id) > 0)
-				{
-					ww.removeItem(id, 1);
-					ww.dropItemAt({ id, 1, false }, ww.player.feet, ww.player.yaw, 50.0f);
-				}
-				else
-					logf("test: no %s to drop", id.c_str());
-			}
+				session->testDrop(s.drop);
 			if (first && !s.setGlobal.empty())
 			{
 				session->w.setGlobal(s.setGlobal, s.globalValue);
@@ -1715,12 +1711,14 @@ int main()
 			{
 				SwkbdState kb;
 				char text[256] = {};
-				bool search = session->wantText == Session::TEXT_SEARCH || session->wantText == Session::TEXT_MAP_SEARCH;
-				bool console = session->wantText == Session::TEXT_CONSOLE;
+				bool search = session->wantText == Session::TEXT_SEARCH || session->wantText == Session::TEXT_MAP_SEARCH || session->wantText == Session::TEXT_GUIDE_SEARCH;
+				bool console = session->wantText == Session::TEXT_CONSOLE || session->wantText == Session::TEXT_GUIDE_COMMAND;
+				bool guideCommand = session->wantText == Session::TEXT_GUIDE_COMMAND;
+				bool guideArgument = session->wantText == Session::TEXT_GUIDE_ARGUMENT;
 				bool pcLinkHost = session->wantText == Session::TEXT_PC_LINK_HOST;
 				bool mapNote = session->wantText == Session::TEXT_MAP_NOTE;
-				swkbdInit(&kb, SWKBD_TYPE_NORMAL, 2, console ? 127 : pcLinkHost ? 15 : mapNote ? 64 : search ? 63 : 31);
-				swkbdSetHintText(&kb, pcLinkHost ? "PC IPv4 address" : console ? "Console command" : mapNote ? "Map note" : search ? "Search"
+				swkbdInit(&kb, SWKBD_TYPE_NORMAL, 2, guideCommand ? 240 : guideArgument ? 128 : console ? 127 : pcLinkHost ? 15 : mapNote ? 64 : search ? 63 : 31);
+				swkbdSetHintText(&kb, guideArgument ? "Command argument" : pcLinkHost ? "PC IPv4 address" : console ? "Console command" : mapNote ? "Map note" : search ? "Search"
 					: session->screen == SCR_ENCHANT ? "Name the item" : "Name the spell");
 				swkbdSetInitialText(&kb, session->textNow().c_str());
 				if (!search)
@@ -1771,6 +1769,7 @@ int main()
 		// Death screen asked to load the last save: start the session over from it
 		if (loaded && session->wantReload)
 		{
+			hudChrome->invalidate();
 			bool testGodKept = session->testGod, testGodBlowsKept = session->testGodBlows, testLegitKept = session->testLegit;
 			drawLoading(top, bottom, "Loading...");
 			LoadingProgress progress(top, bottom, "Loading saved game...");
@@ -2010,9 +2009,11 @@ int main()
 			C3D_RenderTargetClear(target3d, C3D_CLEAR_ALL, clear, 0);
 			C3D_FrameDrawOn(target3d);
 			float cmdBefore = C3D_GetCmdBufUsage();
-			if (loaded)
+			// The reader covers the entire screen. Avoid warming world geometry
+			// behind it or teaching adaptive view distance about a reading frame.
+			if (loaded && session->screen != SCR_GUIDEBOOK)
 				rendererDrawWorld(session->w, cam, stereoOn ? (eye ? shift : -shift) : 0.0f, eye == 1, fogScale);
-			if (loaded && g_renderWorld && poseIndex >= autocam.size())
+			if (loaded && session->screen != SCR_GUIDEBOOK && g_renderWorld && poseIndex >= autocam.size())
 				session->drawExtras(cam.pos, eye == 1);
 			if (eye == 0)
 				eyeCmd = C3D_GetCmdBufUsage() - cmdBefore;
@@ -2060,10 +2061,22 @@ int main()
 			C2D_Flush();
 			C2D_ViewReset();
 		}
+		const bool hud = loaded && session->showsHud();
+		extern int g_uiDraws;
+		const int beforeHud = profileFrames ? g_uiDraws : 0;
+		// Touch feedback and input actions still run through the original HUD in the same frame.
+		const bool chromeReady = hud && hudCacheEnabled && !ui.touching && !ui.tapped && hudChrome->prepare(*session);
 		C2D_TargetClear(bottom, C2D_Color32(10, 8, 6, 255));
 		C2D_SceneBegin(bottom);
+		const bool cachedChrome = chromeReady && hudChrome->draw();
 		if (loaded)
-			session->drawBottom();
+			session->drawBottom(cachedChrome);
+		if (profileFrames && hud)
+		{
+			hudCacheFrames += cachedChrome;
+			hudFullFrames += !cachedChrome;
+			hudPieces += g_uiDraws - beforeHud + (cachedChrome ? 2 : 0);
+		}
 		cmdPeak = fmaxf(cmdPeak, C3D_GetCmdBufUsage());
 		if (trace)
 			logf("frame %d: built (%d%% of the command buffer), submitting", traced, (int)(C3D_GetCmdBufUsage() * 100.0f));
@@ -2072,7 +2085,7 @@ int main()
 		C3D_FrameEnd(0);
 		if (trace)
 			logf("frame %d: submitted", traced++);
-		if (loaded)
+		if (loaded && session->screen != SCR_GUIDEBOOK)
 		{
 			session->noteRenderCost(C3D_GetProcessingTime(), C3D_GetDrawingTime(), stereoOn, eyeCmd);
 			float updateMs = (float)(workEnd - now) * 1000.0f / SYSCLOCK_ARM11;
@@ -2117,6 +2130,8 @@ int main()
 		}
 	}
 
+	if (profileFrames)
+		logf("hud: %u cached frames, %u full frames, %u draws", hudCacheFrames, hudFullFrames, hudPieces);
 	logf("exit");
 	MARK("exit: resources");
 	screenshotSaveAsyncFinish();
@@ -2124,6 +2139,7 @@ int main()
 	session->shutdown();
 	luaScriptsStop();
 	delete session;
+	hudChrome.reset();
 	distantFree();
 	audioExit();
 	uiExit();

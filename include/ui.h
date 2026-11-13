@@ -46,6 +46,17 @@ void uiText(float x, float y, float scale, u32 color, const std::string& s);
 // A picture from data/art (loaded once, kept): its own size (w, h) inside the texture, drawn at x, y scaled
 // to dw x dh (0: its own size). False when it can't be read.
 bool uiArt(const std::string& file, int w, int h, float x, float y, float dw = 0, float dh = 0, u32 color = 0xFFFFFFFF);
+// One bounded transient picture, independent of retained game/HUD artwork.
+bool uiTransientArt(const std::string& path, int w, int h, float x, float y, float dw, float dh);
+void uiTransientArtFree();
+unsigned long uiTransientArtBytes();
+bool uiUseSystemFont(bool enabled);
+struct UiSystemText
+{
+    bool previous;
+    UiSystemText():previous(uiUseSystemFont(true)){}
+    ~UiSystemText(){uiUseSystemFont(previous);}
+};
 void uiArtDirectory(const char* dataDir);
 bool uiArtRegion(const std::string& file, int w, int h, int sx, int sy, int sw, int sh,
 	float x, float y, float dw, float dh, u32 color = 0xFFFFFFFF);
@@ -110,10 +121,10 @@ void uiTextBox(UiScroll& s, float x, float y, float w, float h, const std::strin
 // A scrolling page of text whose spans are links (the journal's topics): drawn in the link colour, the id of the one
 // tapped is returned (-1: none). The words are laid out again only when `revision` changes
 struct UiLink { size_t begin, end; int id; };
-struct UiLinkWord { std::string text; float x, y, w; int link; };
+struct UiLinkWord { std::string text; float x, y, w; int link; size_t offset = 0; };
 struct UiLinkText { UiScroll scroll; long revision = -1; float height = 0.0f; std::vector<UiLinkWord> words; int sel = -1; };   // sel: the word the link chosen with the keys starts at
 int uiLinkTextBox(UiLinkText& t, long revision, float x, float y, float w, float h, const std::string& text,
-	const std::vector<UiLink>& links, float scale = 0.5f, bool keys = true);
+	const std::vector<UiLink>& links, float scale = 0.5f, bool keys = true, bool preserveSpaces = false);
 // A scrolling page of text with pictures: lines "[[img:<key>]]" draw the picture look(key) gives
 // (file, w, h; empty file: left out), scaled to fit the width
 struct UiPicture { std::string file; int w = 0, h = 0; };

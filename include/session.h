@@ -17,6 +17,7 @@
 #include "script.h"
 #include "ui.h"
 #include "world.h"
+#include "guidebook.h"
 
 // Update profile parts (Session::update; logged by main once a second)
 enum { PROF_WORLD, PROF_PLAYER, PROF_STREAM, PROF_AI, PROF_SCRIPTS, PROF_OTHER, PROF_COUNT };
@@ -52,6 +53,7 @@ enum Screen
 	SCR_PLUGINS,
 	SCR_DISPLAY_LOOK,
 	SCR_CLASS_CREATE,
+	SCR_GUIDEBOOK,
 };
 
 struct MessageState
@@ -93,7 +95,16 @@ struct Session : ScriptHost
 	int buttonPressed = -1;
 	std::vector<ScriptMenu> pendingMenus;
 	bool wantName = false;            // main loop shows the system keyboard between frames
-	enum { TEXT_NONE, TEXT_MAKENAME, TEXT_SEARCH, TEXT_CONSOLE, TEXT_MAP_SEARCH, TEXT_MAP_NOTE, TEXT_PC_LINK_HOST, TEXT_CLASSNAME, TEXT_CLASSDESC };
+	enum { TEXT_NONE, TEXT_MAKENAME, TEXT_SEARCH, TEXT_CONSOLE, TEXT_MAP_SEARCH, TEXT_MAP_NOTE, TEXT_PC_LINK_HOST, TEXT_CLASSNAME, TEXT_CLASSDESC, TEXT_GUIDE_SEARCH, TEXT_GUIDE_COMMAND, TEXT_GUIDE_ARGUMENT };
+	Guidebook guidebook;
+	bool guideRailDrag = false;
+	int guideImageZoom = 0;
+	float guideImageX = 0, guideImageY = 0;
+	void openGuidebook();
+	void drawGuidebook();
+	void drawGuidebookTop();
+	void guidebookCommandFields();
+	void guidebookComposeCommand();
 	int wantText = TEXT_NONE;         // the same, for the name of the spell / item being made or the journal's search
 	std::string typedText;            // tests: what the system keyboard returns (TYPE:)
 	std::string consoleInput;
@@ -399,6 +410,9 @@ struct Session : ScriptHost
 	bool pickpocketCaught(float valueTerm);       // Morrowind's pickpocket roll: true = noticed
 	int pickpocketBar(int victim, float valueTerm);   // the roll above is noticed when it is over this (0..75)
 	std::string bookItem;
+	bool bookFromItems = false;
+	UiGrid bookItemsGrid, bookWornGrid;
+	int bookItemsTab = 0;
 	// The book open: its text cut into pages (for the book read, bookPagesOf), the spread shown (pages 2n, 2n + 1)
 	std::vector<UiPage> bookPages;
 	std::string bookPagesOf;
@@ -510,6 +524,7 @@ struct Session : ScriptHost
 	bool npcStep(int ref, Cell& cell, float dirX, float dirY, float step, float targetZ);
 	void makeHostile(int ref);
 	void damageNpc(int ref, float dmg, bool fatigueOnly);
+	bool friendlyHit(int ref);
 	void actorGravity(float dt);
 	bool npcSayTopic(int ref, const char* voiceTopic);   // a voiced line of Idle / Attack / Hit / Flee / Thief                  // people with nothing under them fall (and land hard)
 	void damagePlayer(float dmg, bool fatigueOnly);
@@ -649,7 +664,11 @@ struct Session : ScriptHost
 	void spellTip(const SpellDef& sp);
 	int armorSkill(const Object* o);      // the armor skill a piece of armor trains: by its weight for its slot
 	std::string effectLine(const SpellEffect& e, bool showRange);   // "Fire Damage 5 to 10 pts for 5 secs on Target"
-	void drawBottom();
+	void drawBottom(bool cachedHudChrome = false);
+	bool showsHud() const { return screen == SCR_NONE && hudVisible && messages.empty(); }
+	unsigned hudTabs() const;
+	void drawHudHeading() const;
+	int drawHudTabs(unsigned enabled) const;
 	bool menuOpen() const { return !messages.empty() || screen != SCR_NONE || dlg.open; }
 	bool worldPaused() const;      // a menu that stops the world (not talk, barter and the services: the NPC keeps moving)
 	void setName(const std::string& name);
@@ -763,7 +782,7 @@ struct Session : ScriptHost
 	int promptRows = 1;                                    // the lines it took last (the attack hint under it moves down for two)
 
 	// screens (screens.cpp)
-	void drawHud();
+	void drawHud(bool cachedChrome);
 	void drawQuickStrip();
 	void drawMessage();
 	void drawDialogue();
@@ -865,6 +884,7 @@ struct Session : ScriptHost
 	void useTool(InventoryItem& tool);            // pick the target's lock / disarm its trap
 	bool springTrap(int ref);                     // opening a trapped door / container: its spell hits the player
 	bool equipItem(int inventoryIndex, bool force = false);           // false: refused (a message says why)
+	bool dropInventoryItem(int index, int count);
 	void startGameScripts();
 	void givePlayerStartSpells();                 // autocalc PC Start spells (character creation's end)
 	bool deathHaveSave = false;                   // the death screen offers loading it
@@ -964,6 +984,7 @@ struct Session : ScriptHost
 	std::string dateText(bool withHour = true);
 	// test harness (autoinput tokens)
 	void testBoost(int value);
+	void testDrop(const std::string& id);
 	void testGive(const std::string& id, int count = 0, bool topUp = false);   // count 0: one (50 arrows); topUp: only what's missing
 	void testPlace(const std::string& id, float dist);
 	void testHit(const std::string& id);

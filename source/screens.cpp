@@ -423,6 +423,7 @@ void Session::drawSubtitles()
 
 void Session::drawTop()
 {
+	if (screen == SCR_GUIDEBOOK) { drawGuidebookTop(); return; }
 	questCompassHudArtDrawn = false;
 	questCompassHudPlacesDrawn = 0;
 	questCompassHudY = questCompassHudWidth = 0.0f;
@@ -861,9 +862,10 @@ void Session::drawTop()
 
 // ---- bottom screen
 
-void Session::drawBottom()
+void Session::drawBottom(bool cachedHudChrome)
 {
-	uiRect(0, 0, 320, 240, C2D_Color32(10, 8, 6, 255));
+	if (!cachedHudChrome)
+		uiRect(0, 0, 320, 240, C2D_Color32(10, 8, 6, 255));
 	if (!messages.empty())
 	{
 		drawMessage();
@@ -871,7 +873,7 @@ void Session::drawBottom()
 	}
 	switch (screen)
 	{
-	case SCR_NONE: if (hudVisible) drawHud(); break;
+	case SCR_NONE: if (hudVisible) drawHud(cachedHudChrome); break;
 	case SCR_DIALOGUE: drawDialogue(); break;
 	case SCR_BOOK: drawBook(); break;
 	case SCR_CONTAINER: drawContainer(); break;
@@ -922,6 +924,7 @@ void Session::drawBottom()
 	case SCR_REPAIR: drawRepair(); break;
 	case SCR_SAVES: drawSaves(); break;
 	case SCR_GAMEMENU: drawGameMenu(); break;
+	case SCR_GUIDEBOOK: drawGuidebook(); break;
 	default: break;
 	}
 }
@@ -952,7 +955,7 @@ void Session::drawQuickStrip()
 	}
 }
 
-void Session::drawHud()
+void Session::drawHudHeading() const
 {
 	const PlayerStats& s = w.stats;
 	std::string sub;
@@ -962,6 +965,35 @@ void Session::drawHud()
 	if (const ClassDef* c = w.playerClass())
 		sub += " " + c->name;
 	header(s.name, sub);
+}
+
+unsigned Session::hudTabs() const
+{
+	const bool enabled[] = {
+		bool(w.menusEnabled & MENU_INVENTORY), (w.menusEnabled & MENU_MAGIC) || !w.game.chargen,
+		!w.journal.empty(), !w.game.map.file.empty() && ((w.menusEnabled & MENU_MAP) || !w.game.chargen),
+		bool(w.menusEnabled & MENU_STATS), !wantName
+	};
+	unsigned mask = 0;
+	for (unsigned i = 0; i < 6; ++i)
+		if (enabled[i]) mask |= 1u << i;
+	return mask;
+}
+
+int Session::drawHudTabs(unsigned enabled) const
+{
+	static const std::string labels[] = { "Items", "Magic", "Journal", "Map", "Stats", "Saves" };
+	int hit = -1;
+	for (int i = 0; i < 6; ++i)
+		if (uiButton(2 + i * 53, 208, 51, 28, labels[i], false, enabled & (1u << i)))
+			hit = i;
+	return hit;
+}
+
+void Session::drawHud(bool cachedChrome)
+{
+	if (!cachedChrome) drawHudHeading();
+	const PlayerStats& s = w.stats;
 
 	// Health, magicka, fatigue (Morrowind's colours), the numbers inside the bars
 	float cur[3] = { s.health, s.magicka, s.fatigue }, max[3] = { s.healthMax, s.magickaMax, s.fatigueMax };
@@ -1140,27 +1172,27 @@ void Session::drawHud()
 	snprintf(perf, sizeof(perf), "%.0f fps", fps);
 	uiTextRight(314, 194, 0.34f, col::textDim, perf);
 
-	bool inv = w.menusEnabled & MENU_INVENTORY, stats = w.menusEnabled & MENU_STATS;
-	if (uiButton(2, 208, 51, 28, "Items", false, inv))
-		openScreen(SCR_INVENTORY);
-	if (uiButton(55, 208, 51, 28, "Magic", false, (w.menusEnabled & MENU_MAGIC) || !w.game.chargen))
-		openScreen(SCR_MAGIC);
-	if (uiButton(108, 208, 51, 28, "Journal", false, !w.journal.empty()))
-		openScreen(SCR_JOURNAL);
-	if (uiButton(161, 208, 51, 28, "Map", false, !w.game.map.file.empty() && ((w.menusEnabled & MENU_MAP) || !w.game.chargen)))
-		openScreen(SCR_MAP);
-	if (uiButton(214, 208, 51, 28, "Stats", false, stats))
-		openScreen(SCR_STATS);
-	if (uiButton(267, 208, 51, 28, "Saves", false, !wantName))
+	if (!cachedChrome)
 	{
-		saveList = savesList(dataDir);
-		openScreen(SCR_SAVES);
+		static const Screen screens[] = { SCR_INVENTORY, SCR_MAGIC, SCR_JOURNAL, SCR_MAP, SCR_STATS, SCR_SAVES };
+		const int hit = drawHudTabs(hudTabs());
+		if (hit == 5)
+		{
+			forgetSavesList();
+			saveList = savesList(dataDir);
+		}
+		if (hit >= 0) openScreen(screens[hit]);
 	}
 }
 
 // START: the game menu (Morrowind's Esc menu)
 void Session::toggleGameMenu()
 {
+	if (screen == SCR_GUIDEBOOK)
+	{
+		guidebook.remember();guidebook.saveState();uiTransientArtFree();
+		closeScreen();openScreen(SCR_GAMEMENU);return;
+	}
 	if (screen == SCR_GAMEMENU)
 		closeScreen();
 	else if (screen == SCR_NONE && messages.empty() && !dlg.open && !wantName)
@@ -1178,19 +1210,20 @@ void Session::drawGameMenu()
 	auto cg = w.globals.find("chargenstate");
 	bool rest = (w.menusEnabled & MENU_REST) || !w.game.chargen || (cg != w.globals.end() && cg->second == -1.0f);
 	std::vector<std::string> labels = { "Return to game", "Save / Load", w.game.gmst("srestmenuxbox", "Rest / Wait"),
-		w.game.gmst("soptions", "Options"), "Save and quit" };
-	bool enabled[5] = { true, !wantName, rest, true, pendingMenus.empty() };
+		w.game.gmst("soptions", "Options"), "Mobile Guidebook", "Save and quit" };
+	bool enabled[6] = { true, !wantName, rest, true, true, pendingMenus.empty() };
 	int n = labels.size();
 	if (in.down & KEY_DOWN) focus = (focus + 1) % n;
 	if (in.down & KEY_UP) focus = (focus + n - 1) % n;
 	int hit = -1;
 	for (int i = 0; i < n; i++)
-		if (uiButton(50, 32 + i * 40, 220, 34, labels[i], i == focus, enabled[i]))
+		if (uiButton(38, 29 + i * 34, 244, 29, labels[i], i == focus, enabled[i]))
 			hit = i;
 	if (hit == 0 || (in.down & KEY_B))
 		closeScreen();
 	else if (hit == 1)
 	{
+		forgetSavesList();
 		saveList = savesList(dataDir);
 		closeScreen();
 		openScreen(SCR_SAVES);
@@ -1206,11 +1239,12 @@ void Session::drawGameMenu()
 		focus = 0;
 		openScreen(SCR_OPTIONS);
 	}
-	else if (hit == 4)
+	else if (hit == 5)
 	{
 		save();
 		wantQuit = true;
 	}
+	else if (hit == 4) openGuidebook();
 }
 
 // Options: 3D, difficulty, effects and music volume (D-pad up / down picks, left / right or a tap on the
@@ -2138,10 +2172,14 @@ void Session::drawSaves()
 				}
 				else
 				{
-					remove(path.c_str());
-					remove((path + ".meta").c_str());
-					logf("saves: deleted %s", path.c_str());
-					notify("Save deleted.");
+					if (remove(path.c_str()) == 0)
+					{
+						remove((path + ".meta").c_str());
+						forgetSave(path);
+						logf("saves: deleted %s", path.c_str());
+						notify("Save deleted.");
+					}
+					else notify("Could not delete the selected save.");
 				}
 				saveList = savesList(dataDir);
 				list.selected = std::min(list.selected, (int)saveList.size() - 1);

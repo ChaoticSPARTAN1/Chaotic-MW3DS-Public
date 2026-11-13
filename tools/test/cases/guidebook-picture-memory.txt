@@ -1,0 +1,18 @@
+# start: Balmora
+# A legitimately cached quest screenshot tests compact ETC1 texture decoding,
+# top-screen clipping, zoom and release without requesting any blocked image.
+20 0 0 0 0 MSG
+.2 0 0 0 0 SNAP:linearfree+SNAP:linearwithsound+SNAP:audiocache+SNAP:uicache
+.2 0 0 0 0 SCREEN:gamemenu
+.2 0 0 0 0 TAP:160:177
+.2 0 0 0 0 GUIDE:Morrowind:A%Falling%Wizard
+.2 0 0 0 0 GUIDE:image:074a86a23361cc9c8a8b7f89
+.3 0 0 0 0 EXPECT:guidebookimage:eq:1+EXPECT:guidebooktexkb:gt:0+EXPECT:guidebooktexkb:le:32+EXPECT:uiintact:eq:1+SHOT
+.2 0 0 0 0 X
+.3 0 0 0 0 EXPECT:guidebookzoom:eq:1+EXPECT:guidebooktexkb:gt:0+EXPECT:guidebooktexkb:le:32+SHOT
+.2 0 0 0 0 X
+.3 0 0 0 0 EXPECT:guidebookzoom:eq:2+SHOT
+.2 0 0 0 0 TAP:265:15
+1 0 0 0
+.2 0 0 0 0 EXPECT:screen:gamemenu+EXPECT:guidebooktexkb:eq:0+EXPECT:linearfree:ge:@-128+EXPECT:linearwithsound:ge:@-128+EXPECT:audiocache:ge:0+EXPECT:uicache:eq:@+EXPECT:uiintact:eq:1
+1 0 0 0

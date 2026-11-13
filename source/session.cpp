@@ -13,6 +13,7 @@
 #include "bugit.h"
 #include "lua_scripts.h"
 #include "remote_assist.h"
+#include "visual_rng.h"
 
 #include <cmath>
 #include <cstdlib>
@@ -25,6 +26,7 @@
 #include "zfile.h"
 
 static const float kReach = 192.0f;          // iMaxActivateDist
+static VisualRng weatherRandom;
 
 static bool safePackName(const std::string& name)
 {
@@ -253,6 +255,11 @@ bool Session::start(const char* dataDir, const std::string& startCell, const cha
 		rendererLoadCaustics(dataDir, presentation.ui.files);
 	}
 	std::string savedCell = savePath && startCell.empty() ? World::savedCell(savePath) : "";
+	if (savePath && startCell.empty() && savedCell.empty())
+	{
+		logf("save: cannot read selected save %s; refusing to start a replacement character", savePath);
+		return false;
+	}
 	if (!savedCell.empty())
 	{
 		w.deferExteriorNeighbors = true;
@@ -1283,7 +1290,7 @@ void Session::saveSettings()
 // Called by the main loop after it has shown the loading screen
 void Session::finishTravel()
 {
-	int dest = travelCell;
+	int dest = w.cellAtPosition(travelCell, travelPos);
 	travelCell = -1;
 	const bool recovering = travelRecovery;
 	travelRecovery = false;
@@ -1424,6 +1431,14 @@ void Session::setText(bool confirmed, const std::string& text)
 	if (!confirmed)
 		return;
 	bool blank = text.find_first_not_of(' ') == std::string::npos;
+	if (kind == TEXT_GUIDE_SEARCH) { guidebook.search(blank ? "" : text.substr(0, 63)); return; }
+    if (kind == TEXT_GUIDE_COMMAND) { guidebook.command = text.substr(0, 240); guidebook.commandPreview = true; guidebook.commandForm=false; guidebook.commandResult.clear(); return; }
+    if (kind == TEXT_GUIDE_ARGUMENT)
+    {
+        if(guidebook.editArgument>=0&&guidebook.editArgument<(int)guidebook.arguments.size())
+        {guidebook.arguments[guidebook.editArgument]=text.substr(0,128);guidebookComposeCommand();}
+        return;
+    }
 	if (kind == TEXT_CLASSNAME || kind == TEXT_CLASSDESC)
 	{
 		if (kind == TEXT_CLASSNAME && !blank) classDraft.name = text.substr(0, 128);
@@ -1585,7 +1600,9 @@ std::string Session::textNow()
 {
 	if (wantText == TEXT_CLASSNAME || wantText == TEXT_CLASSDESC)
 		return wantText == TEXT_CLASSNAME ? classDraft.name : classDraft.desc;
-	return wantText == TEXT_SEARCH ? journalSearch : wantText == TEXT_CONSOLE ? consoleInput
+	return wantText == TEXT_GUIDE_ARGUMENT && guidebook.editArgument>=0 && guidebook.editArgument<(int)guidebook.arguments.size() ? guidebook.arguments[guidebook.editArgument]
+		: wantText == TEXT_GUIDE_SEARCH ? guidebook.query : wantText == TEXT_GUIDE_COMMAND ? guidebook.command
+		: wantText == TEXT_SEARCH ? journalSearch : wantText == TEXT_CONSOLE ? consoleInput
 		: wantText == TEXT_PC_LINK_HOST ? []() { char server[48] = {}; if (!remoteAssistServer(server, sizeof(server))) return std::string(); std::string host(server); return host.substr(0, host.find(':')); }()
 		: wantText == TEXT_MAP_SEARCH ? mapSearch : wantText == TEXT_MAP_NOTE ? "" : makeName;
 }
@@ -2296,6 +2313,7 @@ void Session::openScreen(Screen s)
 	scroll = UiScroll();
 	focus = 0;
 	containerPutting = false;
+	bookFromItems = false;
 	playSound(-1, "Menu Click");
 }
 
@@ -2752,7 +2770,7 @@ void Session::update(const PlayerInput& inRaw, float dt)
 	listener[3] = w.player.yaw;
 
 	// Telekinesis reaches farther (magnitude in feet, 22 units each)
-	target = menu ? -1 : worldPick(w, eye, dir, kReach + w.effectTotal(59) * 22.0f);
+	target = menu ? -1 : worldPick(w, eye, dir, kReach + w.effectTotal(59) * 22.0f, autotest);
 	if (!menu) lastWorldTarget = target;
 	if (!menu && (uiIn().down & KEY_A))
 	{
@@ -3540,8 +3558,8 @@ void Session::updateWeatherEffects(float dt)
 	}
 	if (outside && wt == WEATHER_THUNDER && (thunderIn -= dt) <= 0.0f)
 	{
-		thunderIn = 8.0f + rand() % 20;
-		playSound(-1, "thunder" + std::to_string(rand() % 4));
+		thunderIn = 8.0f + weatherRandom.next() % 20;
+		playSound(-1, "thunder" + std::to_string(weatherRandom.next() % 4));
 		fade = fmaxf(fade, 0.0f);            // (no flash: bright frames hurt on the 3D screen)
 	}
 }
@@ -3573,8 +3591,8 @@ void Session::drawPrecipitation()
 	{
 		for (int k = 0; k < 96; k++)
 		{
-			px[k] = rand() % 400;
-			py[k] = rand() % 240;
+			px[k] = weatherRandom.next() % 400;
+			py[k] = weatherRandom.next() % 240;
 		}
 		seeded = true;
 	}
@@ -3601,8 +3619,8 @@ void Session::drawPrecipitation()
 		}
 		if (step && (py[k] > 240 || px[k] < 0))
 		{
-			px[k] = rand() % 420;
-			py[k] = -(float)(rand() % 40);
+			px[k] = weatherRandom.next() % 420;
+			py[k] = -(float)(weatherRandom.next() % 40);
 		}
 	}
 }
@@ -3984,6 +4002,20 @@ int Session::testFindRef(const std::string& id)
 		});
 	}
 	return ref;
+}
+
+void Session::testDrop(const std::string& id)
+{
+	const Object* o = w.game.object(id);
+	if (!o) o = w.game.object(underscoresToSpaces(id));
+	if (!o) return;
+	const std::string key = lower(o->id);
+	for (size_t i = 0; i < w.inventory.size(); ++i)
+		if (w.inventory[i].id == key)
+		{
+			dropInventoryItem((int)i, 1);
+			break;
+		}
 }
 
 void Session::testGive(const std::string& id, int count, bool topUp)

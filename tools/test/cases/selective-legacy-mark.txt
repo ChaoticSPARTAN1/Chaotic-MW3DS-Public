@@ -1,0 +1,10 @@
+# start: Balmora
+# Copy the indoor save from selective-mark-border, decompress MWZ1, and
+# set mark.cell to ext_m3_12 without changing mark.pos. Save as test_legacy-mark.sav.
+.2 0 0 0 0 LOAD:legacy-mark
+.2 0 0 0 0 EXPECT:markgridy:eq:12+FILL
+.2 0 0 0 0 ADDEFFECT:61:1:1:1:0
+.2 0 0 0 0 MAKESPELL:legacy_recall
+.3 0 0 0 0 CAST:mw3ds_test_legacy_recall
+3 0 0 0
+.2 0 0 0 0 EXPECT:markgridy:eq:13+EXPECT:previewgrounded+EXPECT:playery:ge:106474+EXPECT:playery:le:106534

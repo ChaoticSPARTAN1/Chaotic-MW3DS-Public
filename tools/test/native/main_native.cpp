@@ -189,7 +189,7 @@ static u32 parseKeys(const char* s, int* tapX, int* tapY, ScriptedInput* step)
 		for (const char* verb : { "GOD", "EXPECT:", "WALKTO:", "FLYTO:", "HOPTO:", "ESCORT:", "KILL:", "ACTIVATE:", "PICKUP:", "EQUIP:", "DOORTO:", "LOOT:", "PUT:", "STRIKE:",
 				"SNAP:", "SAY:", "TESTHIT:", "CLASS:", "BIRTHSIGN:", "SETSKILL:", "SETATTR:", "SKILLPROG:", "LEVELPROG:", "ENCHANTAT:", "ENCHITEM:", "ENCHGEM:",
 				"ENCHTYPE:", "ADDEFFECT:", "CONFIRM", "SPELLMAKE:", "TRAIN:", "BUY:", "SELL:", "LEVELUP:", "READ:", "FACE:",
-				"CASTAT:", "SCREEN:", "PHYS:", "MAKESPELL:", "USEMADE", "EQUIPMADE", "RECHARGEMADE", "ATTRUPS:", "FILL", "DRINKBREWED", "CASTMADESPELL", "PROBE:", "ACTIVE:", "SETFATIGUE:", "SETREP:", "SETDISP:", "KNOW:", "SETBOUNTY:", "JOURNALADD:", "SETJOURNALINDEX:", "ADVANCE:", "ENABLE:", "DISABLE:", "ALARM:", "ROLL:", "MOVIE:", "BARTER:", "BARTERSEL:", "TRAVEL:", "SAVESEL:", "SETWEATHER:", "CHANGEWEATHER:", "MODREGION:", "SETITEM:", "SETHEALTH:", "SETALARM:", "SETITEMHEALTH:", "SETITEMCHARGE:", "SETDEAD:", "MAPPLACES:", "SETTALKED:", "SETRACE:", "KNOCKDOWN:", "SNEAK", "WEREWOLF", "CLOTHVALUE:", "FATIGUEREGEN:", "GIVEPOTION:", "USE:", "USELOCKPICK:", "USEPROBE:", "SEED:", "PCNAME:", "PCRACE:", "PCSEX:", "TYPE:", "TOPICLOG:", "NOTIFY:", "MSGBOX:", "MEMHOLD:", "HEAPHOLD:", "UNSEEN", "ENHANCEV2", "MAKEITEM:", "UNTIL:", "FLOAT:", "HIDE:" })
+				"CASTAT:", "SCREEN:", "INVSEL:", "REFHEALTH:", "PHYS:", "MAKESPELL:", "USEMADE", "EQUIPMADE", "RECHARGEMADE", "ATTRUPS:", "FILL", "DRINKBREWED", "CASTMADESPELL", "PROBE:", "ACTIVE:", "SETFATIGUE:", "SETREP:", "SETDISP:", "KNOW:", "SETBOUNTY:", "JOURNALADD:", "SETJOURNALINDEX:", "ADVANCE:", "ENABLE:", "DISABLE:", "ALARM:", "ROLL:", "MOVIE:", "BARTER:", "BARTERSEL:", "TRAVEL:", "SAVESEL:", "SETWEATHER:", "CHANGEWEATHER:", "MODREGION:", "SETITEM:", "SETHEALTH:", "SETALARM:", "SETITEMHEALTH:", "SETITEMCHARGE:", "SETDEAD:", "MAPPLACES:", "SETTALKED:", "SETRACE:", "KNOCKDOWN:", "SNEAK", "WEREWOLF", "CLOTHVALUE:", "FATIGUEREGEN:", "GIVEPOTION:", "USE:", "USELOCKPICK:", "USEPROBE:", "SEED:", "PCNAME:", "PCRACE:", "PCSEX:", "TYPE:", "GUIDE:", "TOPICLOG:", "NOTIFY:", "MSGBOX:", "MEMHOLD:", "HEAPHOLD:", "UNSEEN", "ENHANCEV2", "MAKEITEM:", "UNTIL:", "FLOAT:", "HIDE:" })
 			if (strncmp(tok, verb, strlen(verb)) == 0)
 				step->actions.push_back(tok);
 		if (strcmp(tok, "ENCHANT") == 0)
@@ -2867,17 +2867,7 @@ int main()
 				}
 			}
 			if (first && !s.drop.empty())
-			{
-				World& ww = session->w;
-				std::string id = lower(s.drop);
-				if (ww.itemCount(id) > 0)
-				{
-					ww.removeItem(id, 1);
-					ww.dropItemAt({ id, 1, false }, ww.player.feet, ww.player.yaw, 50.0f);
-				}
-				else
-					logf("test: no %s to drop", id.c_str());
-			}
+				session->testDrop(s.drop);
 			if (first && !s.setGlobal.empty())
 			{
 				session->w.setGlobal(s.setGlobal, s.globalValue);
@@ -3502,9 +3492,9 @@ int main()
 			C3D_RenderTargetClear(target3d, C3D_CLEAR_ALL, clear, 0);
 			C3D_FrameDrawOn(target3d);
 			float cmdBefore = C3D_GetCmdBufUsage();
-			if (loaded)
+			if (loaded && session->screen != SCR_GUIDEBOOK)
 				rendererDrawWorld(session->w, cam, stereoOn ? (eye ? shift : -shift) : 0.0f, eye == 1, fogScale);
-			if (loaded && poseIndex >= autocam.size())
+			if (loaded && session->screen != SCR_GUIDEBOOK && poseIndex >= autocam.size())
 				session->drawExtras(cam.pos, eye == 1);
 			if (eye == 0)
 				eyeCmd = C3D_GetCmdBufUsage() - cmdBefore;
@@ -3562,7 +3552,7 @@ int main()
 		C3D_FrameEnd(0);
 		if (trace)
 			logf("frame %d: submitted", traced++);
-		if (loaded)
+		if (loaded && session->screen != SCR_GUIDEBOOK)
 		{
 			session->noteRenderCost(C3D_GetProcessingTime(), C3D_GetDrawingTime(), stereoOn, eyeCmd);
 			float updateMs = (float)(workEnd - now) * 1000.0f / SYSCLOCK_ARM11;

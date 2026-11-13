@@ -260,6 +260,7 @@ u32 World::refHash(int i) const
 	}
 	mixi(r.at);
 	if (r.physicsDynamic) mixi(1);  // keep the converter's baseline hash for unchanged refs
+	if (r.savedContents) mixi(1);  // do not re-roll an explicitly saved empty container after a level change
 	if (r.actor < 0 && r.moved)
 	{
 		mix(r.pos, sizeof(r.pos));
@@ -313,6 +314,7 @@ u32 World::refHash(int i) const
 
 void World::applyRefState(Ref& r, const cJSON* it)
 {
+	if (r.actor < 0) pickIndexDirty = true;
 	if (const cJSON* p = cJSON_GetObjectItem(it, "opos"))
 	{
 		readFloats(p, r.pos, 3);
@@ -405,6 +407,7 @@ void World::applyRefState(Ref& r, const cJSON* it)
 	r.fitBox();                    // moved: its box goes with it
 	if (const cJSON* c = cJSON_GetObjectItem(it, "contents"))
 	{
+		r.savedContents = true;
 		r.contents.clear();
 		const cJSON* e;
 		cJSON_ArrayForEach(e, c)
@@ -585,7 +588,7 @@ void World::applyCellState(int c)
 bool World::saveGame(const char* path) const
 {
 	cJSON* root = cJSON_CreateObject();
-	cJSON_AddNumberToObject(root, "version", kSaveVersion);
+	cJSON_AddNumberToObject(root, "version", compactSave ? 2 : kSaveVersion);
 	cJSON_AddStringToObject(root, "cell", cells[current].file.c_str());     // unique, unlike outdoor names
 	cJSON_AddItemToObject(root, "feet", floats(player.feet, 3));
 	cJSON_AddNumberToObject(root, "yaw", player.yaw);
@@ -718,6 +721,31 @@ bool World::saveGame(const char* path) const
 	cJSON* rc = cJSON_AddObjectToObject(wx, "chances");
 	for (auto& r : regionChances)
 		cJSON_AddItemToObject(rc, r.first.c_str(), cJSON_CreateIntArray(r.second.data(), r.second.size()));
+	// Save-local items imported from an owned content file that the data converter
+	// did not need in the world. They reuse existing artwork and never change pack files.
+	cJSON* tools = cJSON_AddArrayToObject(root, "imported_objects");
+	for (const auto& id : importedObjects)
+	{
+		const Object* item = game.object(id);
+		if (!item) continue;
+		cJSON* entry = cJSON_CreateObject();
+		cJSON_AddStringToObject(entry, "id", item->id.c_str());
+		cJSON_AddStringToObject(entry, "base", item->iconBase.c_str());
+		cJSON_AddStringToObject(entry, "name", item->name.c_str());
+		cJSON_AddNumberToObject(entry, "quality", item->quality);
+		cJSON_AddNumberToObject(entry, "uses", item->uses);
+		cJSON_AddNumberToObject(entry, "weight", item->weight);
+		cJSON_AddNumberToObject(entry, "value", item->value);
+		cJSON_AddNumberToObject(entry, "subtype", item->subtype);
+		cJSON_AddNumberToObject(entry, "health", item->health);
+		cJSON_AddNumberToObject(entry, "speed", item->speed);
+		cJSON_AddNumberToObject(entry, "reach", item->reach);
+		cJSON_AddNumberToObject(entry, "enchant", item->enchant);
+		cJSON_AddNumberToObject(entry, "flags", item->flags);
+		int damage[6] = { item->chop[0], item->chop[1], item->slash[0], item->slash[1], item->thrust[0], item->thrust[1] };
+		cJSON_AddItemToObject(entry, "damage", cJSON_CreateIntArray(damage, 6));
+		cJSON_AddItemToArray(tools, entry);
+	}
 	// Items the player enchanted: their enchantment and what they were made from
 	cJSON* madeIt = cJSON_AddArrayToObject(root, "made_items");
 	for (auto& id : madeItems)
@@ -912,10 +940,27 @@ bool World::saveGame(const char* path) const
 			cJSON_AddItemToArray(sc, a);
 		cJSON_Delete(st);
 	};
-	for (auto& stored : cellStates)
-		appendCellState(stored.second);
-	for (auto& stored : dormantCellStates)
-		appendCellState(stored.second);
+	if (compactSave)
+	{
+		// Keep unloaded cell snapshots out of the CJSON tree. A late imported
+		// character can have tens of thousands of refs while only nine cells draw.
+		cJSON* packed = cJSON_AddArrayToObject(root, "cell_states");
+		auto add = [&](const auto& states) {
+			for (const auto& stored : states)
+			{
+				cJSON* entry = cJSON_CreateObject();
+				cJSON_AddStringToObject(entry, "cell", stored.first.c_str());
+				cJSON_AddItemToObject(entry, "state", cJSON_CreateStringReference(stored.second.c_str()));
+				cJSON_AddItemToArray(packed, entry);
+			}
+		};
+		add(cellStates); add(dormantCellStates);
+	}
+	else
+	{
+		for (auto& stored : cellStates) appendCellState(stored.second);
+		for (auto& stored : dormantCellStates) appendCellState(stored.second);
+	}
 	// Spell effects still running on the player (summons come back beside them on loading)
 	cJSON* fx = cJSON_AddArrayToObject(root, "effects");
 	for (auto& e : effects)
@@ -1063,12 +1108,17 @@ bool World::saveGame(const char* path) const
 
 static cJSON* readSave(const char* path)
 {
-	char* text = zreadAll(path);      // saves are zlib-compressed ('MWZ1'); older plain ones still load
+	const size_t bytes = zDecodedBytes(path);
+	if (!bytes || bytes > 64 * 1024 * 1024) return nullptr;
+	bool linear = false;
+	// Keep a large temporary inflate buffer out of the fragmented ordinary heap.
+	// The parsed tree still uses ordinary memory and the buffer is released here.
+	char* text = bytes > 2 * 1024 * 1024 ? zreadAllPreferLinear(path, nullptr, &linear) : zreadAll(path);
 	if (!text)
 		return nullptr;
 	cJSON* root = cJSON_Parse(text);
-	free(text);
-	if (root && num(root, "version") != kSaveVersion)
+	if (linear) linearFree(text); else free(text);
+	if (root && num(root, "version") != kSaveVersion && num(root, "version") != 2)
 	{
 		logf("save: %s has version %d, ignored", path, (int)num(root, "version"));
 		cJSON_Delete(root);
@@ -1091,6 +1141,8 @@ bool World::applySave(const char* path, bool keepPosition)
 	cJSON* root = readSave(path);
 	if (!root)
 		return false;
+	compactSave = num(root, "version") == 2;
+	++game.appearanceRevision;
 	const cJSON* it;
 	// A session can load another save after scripts edited lists: restore the data pack first.
 	for (const auto& changed : originalLeveled)
@@ -1360,6 +1412,60 @@ bool World::applySave(const char* path, bool keepPosition)
 				regionChances[f->string].push_back(v->valueint);
 		}
 	}
+	importedObjects.clear();
+	cJSON_ArrayForEach(it, cJSON_GetObjectItem(root, "imported_objects"))
+	{
+		if (importedObjects.size() >= 64) break;
+		std::string id = lower(str(it, "id")), base = lower(str(it, "base")), name = str(it, "name");
+		const Object* original = game.object(base);
+		double quality = num(it, "quality", -1), uses = num(it, "uses", -1);
+		double weight = num(it, "weight", -1), value = num(it, "value", -1);
+		if (id.empty() || id.size() > 128 || name.empty() || name.size() > 256 || !original
+			|| (original->type != "PROB" && original->type != "LOCK" && original->type != "REPA"
+				&& original->type != "WEAP" && original->type != "CLOT")
+			|| id == base || !std::isfinite(quality) || quality < 0 || quality > 1e6
+			|| !std::isfinite(uses) || uses < 0 || uses > 1000000 || floor(uses) != uses
+			|| !std::isfinite(weight) || weight < 0 || weight > 1e6
+			|| !std::isfinite(value) || value < 0 || value > 2147483647 || floor(value) != value)
+			continue;
+		Object tool = *original;
+		tool.id = id; tool.name = name; tool.iconBase = base; tool.script.clear();
+		tool.quality = (float)quality; tool.uses = (int)uses; tool.weight = (float)weight; tool.value = (int)value;
+		if (original->type == "WEAP" || original->type == "CLOT")
+		{
+			int subtype = (int)num(it, "subtype", -1), health = (int)num(it, "health");
+			double speed = num(it, "speed", 1), reach = num(it, "reach", 1);
+			const cJSON* damage = cJSON_GetObjectItem(it, "damage");
+			if (subtype != original->subtype || health < 0 || health > 65535
+				|| !std::isfinite(speed) || speed < 0 || speed > 100
+				|| !std::isfinite(reach) || reach < 0 || reach > 100
+				|| !cJSON_IsArray(damage) || cJSON_GetArraySize(damage) != 6) continue;
+			bool valid = true;
+			for (int k = 0; k < 6; k++)
+			{
+				const cJSON* value = cJSON_GetArrayItem(damage, k);
+				if (!cJSON_IsNumber(value) || value->valuedouble < 0 || value->valuedouble > 255
+					|| value->valuedouble != value->valueint) { valid = false; break; }
+				(k < 2 ? tool.chop : k < 4 ? tool.slash : tool.thrust)[k % 2] = (u8)value->valueint;
+			}
+			if (!valid) continue;
+			tool.subtype = subtype; tool.health = health; tool.speed = (float)speed; tool.reach = (float)reach;
+			tool.enchant = std::clamp((int)num(it, "enchant"), 0, 65535);
+			tool.flags = (int)num(it, "flags"); tool.ench.clear(); tool.magic = false;
+		}
+		const Object* existing = game.object(id);
+		// Never overwrite an existing content record with different saved data.
+		if (existing && (existing->type != tool.type || existing->name != tool.name || existing->iconBase != base
+			|| existing->quality != tool.quality || existing->uses != tool.uses || existing->value != tool.value
+			|| existing->weight != tool.weight || existing->health != tool.health || existing->subtype != tool.subtype
+			|| existing->speed != tool.speed || existing->reach != tool.reach || existing->enchant != tool.enchant
+			|| existing->flags != tool.flags || memcmp(existing->chop, tool.chop, 2)
+			|| memcmp(existing->slash, tool.slash, 2) || memcmp(existing->thrust, tool.thrust, 2))) continue;
+		game.objects[id] = tool;
+		auto binding = game.firstPerson.items.find(base);
+		if (binding != game.firstPerson.items.end()) game.firstPerson.items[id] = binding->second;
+		if (std::find(importedObjects.begin(), importedObjects.end(), id) == importedObjects.end()) importedObjects.push_back(id);
+	}
 	madeItems.clear();
 	cJSON_ArrayForEach(f, cJSON_GetObjectItem(root, "made_items"))
 	{
@@ -1550,6 +1656,35 @@ bool World::applySave(const char* path, bool keepPosition)
 	cellStates.clear();
 	dormantCellStates.clear();
 	dormantScriptStates.clear();
+	// v2 stores each cell as a JSON string so only one cell's refs need a tree.
+	auto mergeCell = [&](const std::string& file, const std::string& raw) {
+		auto existing = cellStates.find(file);
+		if (existing == cellStates.end()) { cellStates[file] = raw; return; }
+		cJSON* a = cJSON_Parse(existing->second.c_str());
+		cJSON* b = cJSON_Parse(raw.c_str());
+		if (a && b)
+		{
+			for (const char* key : { "refs", "scripts" })
+			{
+				cJSON* dst = cJSON_GetObjectItem(a, key);
+				cJSON* src = cJSON_GetObjectItem(b, key);
+				if (!dst) dst = cJSON_AddArrayToObject(a, key);
+				while (src && src->child) cJSON_AddItemToArray(dst, cJSON_DetachItemViaPointer(src, src->child));
+			}
+			if (char* joined = cJSON_PrintUnformatted(a)) { existing->second = joined; free(joined); }
+		}
+		cJSON_Delete(a); cJSON_Delete(b);
+	};
+	if (compactSave)
+	{
+		cJSON_ArrayForEach(it, cJSON_GetObjectItem(root, "cell_states"))
+		{
+			const cJSON* raw = cJSON_GetObjectItem(it, "state");
+			std::string file = str(it, "cell");
+			if (!file.empty() && cJSON_IsString(raw)) mergeCell(file, raw->valuestring);
+		}
+		cJSON_DeleteItemFromObject(root, "cell_states"); // release the second copy before loading cells
+	}
 	std::unordered_map<std::string, cJSON*> byCell;
 	auto group = [&](const std::string& file, const char* kind) {
 		cJSON*& g = byCell[file];
@@ -1617,7 +1752,7 @@ bool World::applySave(const char* path, bool keepPosition)
 	for (auto& g : byCell)
 	{
 		char* t = cJSON_PrintUnformatted(g.second);
-		cellStates[g.first] = t;
+		if (t) mergeCell(g.first, t);
 		free(t);
 		cJSON_Delete(g.second);
 	}
@@ -1674,10 +1809,12 @@ bool World::applySave(const char* path, bool keepPosition)
 			droppedWaiting.push_back(d);
 	}
 	// Cells with references moved elsewhere are read now, so those stand where they were moved to
-	for (auto& g : byCell)
-		if (strstr(cellStates.count(g.first) ? cellStates[g.first].c_str() : "", "\"at\":"))
+	std::vector<std::string> movedOrigins;
+	for (const auto& g : cellStates)
+		if (strstr(g.second.c_str(), "\"at\":")) movedOrigins.push_back(g.first);
+	for (const auto& file : movedOrigins)
 		{
-			const int c = cellIndex(g.first);
+			const int c = cellIndex(file);
 			if (c >= 0) ensureRefs(c);
 		}
 	// Global scripts started on an object: it is read if need be

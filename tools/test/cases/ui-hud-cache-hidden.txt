@@ -1,0 +1,18 @@
+# start: Balmora
+3 0 0 0 0 MSG
+.3 0 0 0 0 SHOT
+.2 0 0 0 0 SCREEN:console
+.2 0 0 0 0 TYPE:ToggleMenus
+.2 0 0 0 0 TAP:50:222
+.3 0 0 0 0 EXPECT:screen:none+SHOT
+.2 0 0 0 0 TAP:27:220
+.3 0 0 0 0 EXPECT:screen:none
+.2 0 0 0 0 SCREEN:console
+.2 0 0 0 0 TYPE:ToggleMenus
+.2 0 0 0 0 TAP:50:222
+.2 0 0 0 0 SCREEN:none
+.3 0 0 0 0 SHOT
+.2 0 0 0 0 TAP:27:220
+.3 0 0 0 0 EXPECT:screen:inventory
+.2 0 0 0 0 B
+.3 0 0 0 0 EXPECT:uiintact:eq:1

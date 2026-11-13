@@ -35,6 +35,7 @@ import numpy as np
 import build_game
 from actors import write_skeletons
 from animlayers import npc_skeletons
+from atomic_output import write_bytes
 from convert_cell import EXTERIOR_COLLISION_SPILLS, EXTERIOR_SUN_DIR, Converter, record_fingerprint
 from distant import build_distant
 from distant_static_variants import build_static_variants
@@ -177,7 +178,7 @@ def compress_file(path):
         return
     packed = zlib.compress(data, 9)
     if len(packed) + 8 < len(data):
-        path.write_bytes(b"MWZ1" + struct.pack("<I", len(data)) + packed)
+        write_bytes(path, b"MWZ1" + struct.pack("<I", len(data)) + packed)
 
 
 def finite(x):

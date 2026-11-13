@@ -1,0 +1,57 @@
+# start: Balmora
+# Warm the static strips, then exercise every path that changes or covers them.
+3 0 0 0 0 MSG+GOD:2
+.2 0 0 0 0 SEED:7+PCNAME:Cache_Probe
+.4 0 0 0 0 SHOT
+.3 0 0 0 0 TOUCH:27:220
+.2 0 0 0 0 TOUCH:27:220+SHOT
+.2 0 0 0 0 TOUCH:315:201
+.2 0 0 0
+.2 0 0 0 0 EXPECT:screen:none
+.2 0 0 0 0 TAP:27:220
+.3 0 0 0 0 EXPECT:screen:inventory+SHOT
+.2 0 0 0 0 B
+.3 0 0 0 0 EXPECT:screen:none+SHOT
+.2 0 0 0 0 TAP:133:220
+.3 0 0 0 0 EXPECT:screen:none
+.2 0 0 0 0 JOURNALADD:A1_1_FindSpymaster:10
+.3 0 0 0 0 SHOT
+.2 0 0 0 0 TAP:133:220
+.3 0 0 0 0 EXPECT:screen:journal
+.2 0 0 0 0 B
+.2 0 0 0 0 TAP:80:220
+.3 0 0 0 0 SHOT
+.2 0 0 0 0 B
+.2 0 0 0 0 TAP:236:220
+.3 0 0 0 0 EXPECT:screen:stats
+.2 0 0 0 0 B
+.2 0 0 0 0 TAP:289:220
+.3 0 0 0 0 EXPECT:screen:saves
+.2 0 0 0 0 B
+.2 0 0 0 0 TAP:185:220
+.3 0 0 0 0 EXPECT:screen:map
+.2 0 0 0 0 B
+.2 0 0 0 0 TAP:240:77
+.3 0 0 0 0 EXPECT:screen:map
+.2 0 0 0 0 B
+.2 0 0 0 0 SPELL:fireball
+.2 0 0 0 0 SPELL:mark
+.2 0 0 0 0 QUICKSET:3:magic:fireball
+.2 0 0 0 0 TAP:254:200
+.3 0 0 0 0 EXPECT:selspell:fireball
+.2 0 0 0 0 TAP:170:100
+.3 0 0 0 0 EXPECT:selspellnot:fireball
+.2 0 0 0 0 SETHEALTH:0.2
+.3 0 0 0 0 EXPECT:health:lt:20+SHOT
+.2 0 0 0 0 SAVE:hud-cache-stress
+.2 0 0 0 0 PCNAME:Changed_Heading
+.3 0 0 0 0 SHOT
+.2 0 0 0 0 LOAD:hud-cache-stress
+.5 0 0 0 0 EXPECT:screen:none+SHOT
+.2 0 0 0 0 GOTO:Balmora,_Guild_of_Mages
+1 0 0 0
+.3 0 0 0 0 EXPECT:cell:Balmora,_Guild_of_Mages+SHOT
+.2 0 0 0 0 MSGBOX:Cache_message:OK
+.4 0 0 0 0 SHOT
+.2 0 0 0 0 A
+.4 0 0 0 0 EXPECT:screen:none+EXPECT:uiintact:eq:1+SHOT

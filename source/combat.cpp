@@ -2696,6 +2696,16 @@ void Session::testHit(const std::string& id)
 }
 
 // The player's blow or arrow reaches an NPC (hit chance already rolled)
+// Upstream 6b4162e: companions forgive friendly hits while fighting another
+// foe, and the first three outside combat. NPC spells do not blame the player.
+bool Session::friendlyHit(int ref)
+{
+	Ref& actor = w.refs[ref];
+	if (!w.followsPlayer(ref)) return false;
+	if (actor.duelFoe >= 0) return true;
+	return ++actor.friendlyHits < 4;
+}
+
 void Session::playerHitsNpc(int target, float damage, int skill, bool fatigueOnly, bool ranged)
 {
 	{
@@ -2727,8 +2737,8 @@ void Session::playerHitsNpc(int target, float damage, int skill, bool fatigueOnl
 	// counts them)
 	bool wasPeaceful = t.ai != AI_COMBAT;
 	bool forgiven = false;
-	if (wasPeaceful && !ranged && w.followsPlayer(target))
-		forgiven = ++t.friendlyHits < 4;
+	if (wasPeaceful && !ranged)
+		forgiven = friendlyHit(target);
 	if (!forgiven)
 	{
 		makeHostile(target);
@@ -2740,6 +2750,10 @@ void Session::playerHitsNpc(int target, float damage, int skill, bool fatigueOnl
 	// blow, and a blocked blow still casts). Arrows cast theirs in projectile.cpp
 	if (!ranged && !fatigueOnly)
 		strikeEnchantment(target);
+	// Upstream 88ac98a: a lethal enchantment already finished this hit. A dead
+	// shield user must not block over its death pose or receive a second death.
+	if (t.dead)
+		return;
 
 	// Their shield, if they see it coming
 	const Object* shield = w.game.object(def.shield);

@@ -1,0 +1,18 @@
+# start: Balmora
+# Text-only control for guidebook-picture-memory. Identical elapsed time and
+# captures distinguish world-renderer cache growth from a reader image leak.
+20 0 0 0 0 MSG
+.2 0 0 0 0 SNAP:linearfree+SNAP:linearwithsound+SNAP:audiocache+SNAP:uicache
+.2 0 0 0 0 SCREEN:gamemenu
+.2 0 0 0 0 TAP:160:177
+.2 0 0 0 0 GUIDE:Morrowind:A%Falling%Wizard
+.2 0 0 0 0 MSG
+.3 0 0 0 0 EXPECT:guidebookimage:eq:0+EXPECT:guidebooktexkb:eq:0+EXPECT:uiintact:eq:1+SHOT
+.2 0 0 0 0 X
+.3 0 0 0 0 EXPECT:guidebookzoom:eq:0+EXPECT:guidebooktexkb:eq:0+SHOT
+.2 0 0 0 0 X
+.3 0 0 0 0 EXPECT:guidebookzoom:eq:0+SHOT
+.2 0 0 0 0 TAP:265:15
+1 0 0 0
+.2 0 0 0 0 EXPECT:screen:gamemenu+EXPECT:guidebooktexkb:eq:0+EXPECT:linearfree:ge:@-128+EXPECT:linearwithsound:ge:@-128+EXPECT:audiocache:ge:0+EXPECT:uicache:eq:@+EXPECT:uiintact:eq:1
+1 0 0 0

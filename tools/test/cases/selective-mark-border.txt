@@ -1,0 +1,26 @@
+# start: Balmora
+# Based on upstream 9ce57a5: arrive at a Red Mountain exterior seam, mark it,
+# reload the Mark, visit an interior and return to the same exterior support.
+3 0 0 0 0 MSG+GOD:2
+.2 0 0 0 0 TP:-20480:106488:2320:0
+3 0 0 0
+.2 0 0 0 0 TP:-20480:106504:2320:0
+3 0 0 0
+.2 0 0 0 0 SETSKILL:mysticism:100+SETATTR:intelligence:200+FILL
+.2 0 0 0 0 ADDEFFECT:60:1:1:1:0
+.2 0 0 0 0 MAKESPELL:selective_mark
+.3 0 0 0 0 CAST:mw3ds_test_selective_mark
+1 0 0 0
+.3 0 0 0 0 EXPECT:marked:eq:1+EXPECT:markgridy:eq:13+SNAP:playerx+SNAP:playery+SNAP:playerz
+.2 0 0 0 0 GOTO:Seyda_Neen,_Arrille's_Tradehouse
+3 0 0 0
+.2 0 0 0 0 EXPECT:cell:Seyda_Neen,_Arrille's_Tradehouse
+.2 0 0 0 0 SAVE:marked-border
+.2 0 0 0 0 LOAD:marked-border
+.2 0 0 0 0 FILL
+.2 0 0 0 0 ADDEFFECT:61:1:1:1:0
+.2 0 0 0 0 MAKESPELL:selective_recall
+.3 0 0 0 0 CAST:mw3ds_test_selective_recall
+3 0 0 0
+.2 0 0 0 0 EXPECT:playerx:ge:@-30+EXPECT:playerx:le:@30+EXPECT:playery:ge:@-30+EXPECT:playery:le:@30
+.2 0 0 0 0 EXPECT:playerz:ge:@-60+EXPECT:playerz:le:@60+EXPECT:previewgrounded

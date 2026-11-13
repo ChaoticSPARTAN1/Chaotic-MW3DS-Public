@@ -14,6 +14,7 @@ def main():
     p.add_argument("--draw", action="store_true")
     p.add_argument("--audio", action="store_true", help="Advance DSP channels and capture a private WAV")
     p.add_argument("--settings", type=Path, help="Copy a settings profile into the new fixture")
+    p.add_argument("--guidebook", type=Path, help="Read-only guidebook pack for a fresh test fixture")
     p.add_argument("--disabled-esp", action="append", default=[])
     p.add_argument("--timeout", type=int, default=240)
     p.add_argument("--exe", type=Path, default=ROOT / "build/native/mw3ds-native.exe")
@@ -45,6 +46,10 @@ def main():
     sentinel = run / "sd/3ds" / ("mw3ds" if args.app == APP else APP) / "save.json"
     sentinel.parent.mkdir(parents=True)
     sentinel.write_bytes(b"PRIMARY APP MUST STAY UNCHANGED\n")
+    if args.guidebook:
+        target=run/'sd/3ds/mw3ds/guidebook';target.parent.mkdir(parents=True,exist_ok=True)
+        quote=lambda v: "'"+str(v).replace("'","''")+"'"
+        subprocess.run(['powershell','-NoProfile','-Command','New-Item -ItemType Junction -Path '+quote(target)+' -Target '+quote(args.guidebook.resolve())+' -ErrorAction Stop | Out-Null'],check=True)
     env = os.environ.copy()
     env.update(NATIVE_SD=str(run / "sd"), MW3DS_DATA=str(args.data.resolve()),
                NATIVE_DRAW="1" if args.draw else "0", MW3DS_FAILFAST="1")
@@ -81,7 +86,10 @@ def main():
         'backgroundLoads': len(re.findall(r'world: streamed ', log)),
         'synchronousLoads': len(re.findall(r'world: loading .* now', log)),
         'backgroundLoadMs': [int(x) for x in re.findall(r'world: streamed .*? in (\d+) ms', log)],
-        'memoryPressureEvents': len(re.findall(r'objects out of memory|background load ran out of memory', log)),
+        # "objects out of memory (..., changes kept)" is the normal refs eviction
+        # log in World::unloadRefs, not an allocation failure.
+        'referenceCellEvictions': len(re.findall(r'objects out of memory',log)),
+        'memoryPressureEvents': len(re.findall(r'background load ran out of memory|cannot allocate|inflate failed \(-4\)', log)),
         'textureReadErrors': len(re.findall(r'cell: texture failed:', log)),
         'streamingMonitors': len(re.findall(r'monitor: .*?(?:freed and loaded|stream|leak)', log)),
     }

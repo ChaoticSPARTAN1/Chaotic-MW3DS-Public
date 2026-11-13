@@ -161,7 +161,16 @@ void Session::drawBook()
 	else if (close || (in.down & KEY_B))
 	{
 		playSound(-1, "Book Close");
+		bool back = bookFromItems && bookRef < 0;
 		closeScreen();
+		if (back)
+		{
+			screen = SCR_INVENTORY;
+			grid = bookItemsGrid; wornGrid = bookWornGrid; invTab = bookItemsTab;
+			// Restore location/selection, never the captured finger/rail gesture.
+			grid.touchHeld = grid.scrollTouch = grid.scrollTrack = false;
+			wornGrid.touchHeld = wornGrid.scrollTouch = wornGrid.scrollTrack = false;
+		}
 	}
 }
 
@@ -220,11 +229,7 @@ bool Session::containerPut(int i)
 		w.refreshStats();
 	}
 	w.inventory.erase(w.inventory.begin() + i);
-	// with the last one gone its script stops (as World::removeItem)
-	if (w.itemCount(it.id) == 0)
-		for (auto& sc : w.scripts)
-			if (sc.item == it.id)
-				sc.running = false;
+	w.itemLeft(it.id);
 	// onto a stack of the same that is the player's (not one the container restocks), its wear, soul and charge kept
 	w.refAddStack(c, it);
 	playSound(-1, "Item Misc Down");
@@ -539,21 +544,8 @@ void Session::drawInventory()
 	{
 		if (labels[b] == w.game.gmst("sdrop", "Drop") || labels[b] == "Drop all")
 		{
-			// Onto the floor in front of the player (it can be picked up again)
-			InventoryItem it = w.inventory[sel];
-			int n = labels[b] == "Drop all" ? it.count : 1;
-			it.count = n;
-			it.equipped = false;
-			if (w.inventory[sel].equipped)
-			{
-				w.inventory[sel].equipped = false;
-				w.refreshStats();
-			}
-			if ((w.inventory[sel].count -= n) <= 0)
-				w.inventory.erase(w.inventory.begin() + sel);
-			w.dropItemAt(it, w.player.feet, w.player.yaw, 50.0f);
-			playSound(-1, "Item Misc Down");
-			grid.selected = -1;
+			if (dropInventoryItem(sel, labels[b] == "Drop all" ? w.inventory[sel].count : 1))
+				grid.selected = -1;
 		}
 		else if (labels[b] == "Drink" || labels[b] == "Eat")
 			consume(w.inventory[sel].id);
@@ -586,7 +578,9 @@ void Session::drawInventory()
 			if (readRefused())
 				return;
 			std::string id = w.inventory[sel].id;
+			bookItemsGrid = grid; bookWornGrid = wornGrid; bookItemsTab = invTab;
 			openScreen(SCR_BOOK);
+			bookFromItems = true;
 			bookItem = id;
 			playSound(-1, o->scroll ? "scroll" : "Book Open");
 		}
@@ -818,6 +812,28 @@ int Session::canEquip(const InventoryItem& it, std::string* why)
 					return 3;
 			}
 	return 1;
+}
+
+bool Session::dropInventoryItem(int index, int count)
+{
+	if (index < 0 || index >= (int)w.inventory.size() || count < 1) return false;
+	InventoryItem it = w.inventory[index];
+	for (const auto& effect : w.effects)
+		if (!effect.item.empty() && effect.item == it.id)
+		{
+			notify(w.game.gmst("sMagicBoundItemDrop", "You cannot drop summoned items!"));
+			return false;
+		}
+	it.count = std::min(count, it.count);
+	it.equipped = false;
+	if (it.count < 1 || w.dropItemAt(it, w.player.feet, w.player.yaw, 50.0f) < 0) return false;
+	const bool equipped = w.inventory[index].equipped;
+	w.inventory[index].equipped = false;
+	if ((w.inventory[index].count -= it.count) <= 0) w.inventory.erase(w.inventory.begin() + index);
+	w.itemLeft(it.id);
+	if (equipped) w.refreshStats();
+	playSound(-1, "Item Misc Down");
+	return true;
 }
 
 // Equipping takes off what held the same place: one thing in hand (weapon, lockpick, probe), one ammunition, armor

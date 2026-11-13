@@ -1,0 +1,20 @@
+# start: Balmora
+# Real menu entry and A-button navigation exercise the same visible links
+# across the native fallback and physical-system font layouts.
+3 0 0 0 0 MSG
+.2 0 0 0 0 SCREEN:gamemenu
+.2 0 0 0 0 TAP:160:177
+.3 0 0 0 0 EXPECT:screen:guidebook+SHOT
+.2 0 0 0 0 A
+.3 0 0 0 0 EXPECT:guidebookpage:eq:-6+SHOT
+.2 0 0 0 0 A
+.3 0 0 0 0 EXPECT:guidebookpage:eq:1248
+.2 0 0 0 0 A
+.3 0 0 0 0 EXPECT:guidebookimage:eq:1+EXPECT:guidebooktexkb:gt:0+EXPECT:guidebooktexkb:le:512+EXPECT:uiintact:eq:1+SHOT
+.2 0 0 0 0 X
+.3 0 0 0 0 EXPECT:guidebookzoom:eq:1+SHOT
+.2 0 0 0 0 X
+.3 0 0 0 0 EXPECT:guidebookzoom:eq:2+SHOT
+.2 0 0 0 0 TAP:270:15
+.3 0 0 0 0 EXPECT:screen:gamemenu+EXPECT:guidebooktexkb:eq:0
+1 0 0 0

@@ -5,6 +5,7 @@
 #include <cstring>
 #include <ctime>
 #include <dirent.h>
+#include <limits>
 #include <sys/stat.h>
 
 namespace
@@ -12,10 +13,26 @@ namespace
 std::string g_autosavePath = "sdmc:/3ds/chaotic-mw3ds-integration/save.json";
 std::string g_saveDir = "sdmc:/3ds/chaotic-mw3ds-integration/saves";
 std::string g_packRoot;
+std::vector<SaveInfo> g_saveCache;
+std::string g_cacheDir, g_cacheNamespace;
+bool g_cacheValid = false, g_orderValid = false;
+u64 g_maxOrder = 0;
+std::string saveNamespace() { return g_autosavePath + "|" + g_saveDir; }
+}
+
+int g_saveListReads = 0, g_saveMetaReads = 0;
+
+void forgetSavesList() { g_cacheValid = false; g_orderValid = false; }
+
+void forgetSave(const std::string& path)
+{
+	g_saveCache.erase(std::remove_if(g_saveCache.begin(), g_saveCache.end(),
+		[&](const SaveInfo& s) { return s.path == path; }), g_saveCache.end());
 }
 
 void savesSetPack(const std::string& pack)
 {
+	forgetSavesList();
 	// The pack selector accepts only a single safe directory component.
 	g_packRoot = pack.empty() ? "" : "sdmc:/3ds/chaotic-mw3ds-integration/pack-save/" + pack;
 	g_autosavePath = g_packRoot.empty() ? "sdmc:/3ds/chaotic-mw3ds-integration/save.json" : g_packRoot + "/save.json";
@@ -44,26 +61,65 @@ static std::string formatTime(u64 ms)
 static bool readInfo(const std::string& path, SaveInfo& out);
 static std::vector<std::string> jsonFiles(const std::string& dir);
 
+static bool newerSave(const SaveInfo& a, const SaveInfo& b)
+{
+	if (a.bundled != b.bundled) return !a.bundled;
+	if (a.bundled) return false; // preserve the existing bundled order
+	if (a.order != b.order) return a.order > b.order;
+	if (a.time != b.time) return a.time > b.time;
+	return a.path > b.path;
+}
+
+static void describeSave(SaveInfo& info)
+{
+	if (info.autosave) info.detail = "Autosave" + (info.detail.empty() ? "" : ", " + info.detail);
+	if (info.time)
+	{
+		std::string when = formatTime(info.time);
+		if (!when.empty()) info.detail += ", " + when;
+	}
+}
+
 void writeSaveMeta(const char* savePath, const std::string& name, const std::string& place, int level, u64 timeMs)
 {
 	// Upstream bdaeba8: order survives a reset clock. Our list combines manual
 	// saves and autosaves, so both receive a count. Include the overwritten slot
 	// to keep the sequence increasing when repeatedly saving into the same slot.
-	u64 order = 0;
-	SaveInfo old;
-	if (readInfo(autosavePath(), old)) order = old.order;
-	for (const auto& path : jsonFiles(g_saveDir))
+	if (g_cacheNamespace != saveNamespace()) forgetSavesList();
+	if (!g_orderValid)
 	{
-		SaveInfo item;
-		if (readInfo(path, item) && item.order > order) order = item.order;
+		g_maxOrder = 0;
+		SaveInfo old;
+		if (readInfo(autosavePath(), old)) g_maxOrder = old.order;
+		for (const auto& path : jsonFiles(g_saveDir))
+		{
+			SaveInfo item;
+			if (readInfo(path, item)) g_maxOrder = std::max(g_maxOrder, item.order);
+		}
+		g_orderValid = true; g_cacheNamespace = saveNamespace();
 	}
-	++order;
+	u64 order = g_maxOrder == std::numeric_limits<u64>::max() ? g_maxOrder : g_maxOrder + 1;
 	std::string meta = std::string(savePath) + ".meta";
 	if (FILE* f = fopen(meta.c_str(), "w"))
 	{
-		fprintf(f, "%s\t%s\t%d\t%llu\t%llu\n", name.c_str(), place.c_str(), level, timeMs, order);
-		fclose(f);
+		bool ok = fprintf(f, "%s\t%s\t%d\t%llu\t%llu\n", name.c_str(), place.c_str(), level, timeMs, order) >= 0;
+		if (fclose(f) != 0) ok = false;
+		if (!ok) { forgetSavesList(); return; }
+		g_maxOrder = order;
+		std::string path(savePath);
+		bool listedPath = path == g_autosavePath || (path.compare(0, g_saveDir.size() + 1, g_saveDir + "/") == 0
+			&& path.size() > 5 && path.compare(path.size() - 5, 5, ".json") == 0);
+		if (g_cacheValid && listedPath)
+		{
+			SaveInfo item;
+			if (!readInfo(savePath, item)) { forgetSavesList(); return; }
+			item.autosave = item.path == g_autosavePath;
+			describeSave(item);
+			forgetSave(savePath); g_saveCache.push_back(item);
+			std::stable_sort(g_saveCache.begin(), g_saveCache.end(), newerSave);
+		}
 	}
+	else forgetSavesList();
 }
 
 static bool readInfo(const std::string& path, SaveInfo& out)
@@ -79,6 +135,7 @@ static bool readInfo(const std::string& path, SaveInfo& out)
 	if (st.st_mtime > 0)
 		out.time = ((u64)st.st_mtime + 2208988800ULL) * 1000ULL;
 	FILE* f = fopen((path + ".meta").c_str(), "r");
+	++g_saveMetaReads;
 	if (!f)
 		return true;
 	char line[256] = {};
@@ -132,12 +189,14 @@ static std::vector<std::string> jsonFiles(const std::string& dir)
 
 std::vector<SaveInfo> savesList(const char* dataDir)
 {
+	if (g_cacheValid && g_cacheDir == dataDir && g_cacheNamespace == saveNamespace()) return g_saveCache;
+	++g_saveListReads;
+	g_maxOrder = 0;
 	std::vector<SaveInfo> out, mine, bundled;
 	SaveInfo info;
 	if (readInfo(autosavePath(), info))
 	{
 		info.autosave = true;
-		info.detail = "Autosave" + (info.detail.empty() ? "" : ", " + info.detail);
 		mine.push_back(info);
 	}
 	for (auto& p : jsonFiles(g_saveDir))
@@ -146,11 +205,7 @@ std::vector<SaveInfo> savesList(const char* dataDir)
 		if (readInfo(p, s))
 			mine.push_back(s);
 	}
-	std::sort(mine.begin(), mine.end(), [](const SaveInfo& a, const SaveInfo& b) {
-		if (a.order != b.order) return a.order > b.order;
-		if (a.time != b.time) return a.time > b.time;
-		return a.path > b.path;
-	});
+	std::sort(mine.begin(), mine.end(), newerSave);
 	for (auto& p : jsonFiles(std::string(dataDir) + "/saves"))
 	{
 		SaveInfo s;
@@ -163,13 +218,14 @@ std::vector<SaveInfo> savesList(const char* dataDir)
 		}
 	}
 	for (auto& s : mine)
-		if (s.time)
-		{
-			std::string when = formatTime(s.time);
-			if (!when.empty()) s.detail += ", " + when;
-		}
+	{
+		g_maxOrder = std::max(g_maxOrder, s.order);
+		describeSave(s);
+	}
 	out.insert(out.end(), mine.begin(), mine.end());
 	out.insert(out.end(), bundled.begin(), bundled.end());
+	g_saveCache = out; g_cacheDir = dataDir; g_cacheNamespace = saveNamespace();
+	g_cacheValid = g_orderValid = true;
 	return out;
 }
 

@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from atomic_output import write_json
 import envfile  # noqa: F401  (loads .env)
 
 # Converted data goes here (MW3DS_OUT overrides it, e.g. out/world for a whole-island trial run)
@@ -134,7 +135,11 @@ class TextureSet:
         return max(MIN_SIZE, min(self.max_size, pow2_ceil(texels)))
 
     def encode(self, modular=False):
-        cache = json.loads(CACHE.read_text()) if CACHE.exists() and not self.force else {}
+        try:
+            cache = json.loads(CACHE.read_text(encoding='utf-8')) if not self.force else {}
+            if not isinstance(cache, dict): cache = {}
+        except (FileNotFoundError, ValueError):
+            cache = {}
         tex3ds = None
         migrate_flat(OUT / "textures", OUT / "tex", "*.t3x")
         (OUT / "tex").mkdir(parents=True, exist_ok=True)
@@ -152,15 +157,19 @@ class TextureSet:
             output_signatures[name] = signature
             wanted.add(name)
             entry = cache.get(name)
-            if not (entry and entry.get("src") == path and entry.get("limit") == limit
+            output = tex_path(name)
+            output_bytes = entry.get("output_bytes") if isinstance(entry, dict) else None
+            if not (isinstance(entry, dict) and entry.get("src") == path and entry.get("limit") == limit
                     and entry.get("src_hash") == source_hash and entry.get("want_alpha") == alpha
-                    and tex_path(name).exists()):
+                    and isinstance(output_bytes, int) and output_bytes >= 8
+                    and output.is_file() and output.stat().st_size == output_bytes):
                 img = Image.open(io.BytesIO(source_data))
                 img.load()
                 tex3ds = tex3ds or tex3ds_path()
-                tex_path(name).parent.mkdir(parents=True, exist_ok=True)
-                entry = encode_one(tex3ds, img.convert("RGBA"), tex_path(name), limit, alpha)
-                entry.update({"src": path, "src_hash": source_hash, "limit": limit, "want_alpha": alpha})
+                output.parent.mkdir(parents=True, exist_ok=True)
+                entry = encode_one(tex3ds, img.convert("RGBA"), output, limit, alpha)
+                entry.update({"src": path, "src_hash": source_hash, "limit": limit, "want_alpha": alpha,
+                              "output_bytes": output.stat().st_size})
                 cache[name] = entry
                 stats["encoded"] += 1
             return entry
@@ -181,9 +190,7 @@ class TextureSet:
             owned = any(any(source for source in version.sources) for version in versions)
             try:
                 source_data = self.arch.read(path)
-                source_hash = hashlib.sha256(source_data).hexdigest()
-                entry = encode_source(path, source_data, name, limit, r["alpha"])
-            except Exception as e:           # missing or unreadable: the cell draws it untextured
+            except FileNotFoundError as e:  # missing source: existing untextured fallback
                 if owned:
                     raise RuntimeError(f"Cannot package selected texture source {path}: {e}") from e
                 stats["failed"].append(f"{path}: {e}")
@@ -192,6 +199,11 @@ class TextureSet:
                 cache.pop(name, None)
                 wanted.discard(name)
                 continue
+            source_hash = hashlib.sha256(source_data).hexdigest()
+            try:
+                entry = encode_source(path, source_data, name, limit, r["alpha"])
+            except Exception as e:
+                raise RuntimeError(f"Texture conversion failed for {path}; no pack was completed: {e}") from e
             maximum_bytes = etc_bytes(entry["size"], entry["alpha"])
             if modular:
                 if owned:
@@ -216,7 +228,7 @@ class TextureSet:
             if p.name not in wanted:
                 p.unlink()
                 cache.pop(p.name, None)
-        CACHE.write_text(json.dumps(cache, indent=0, sort_keys=True))
+        write_json(CACHE, cache, indent=0, sort_keys=True)
         stats["sizes"] = {name: etc_bytes(e["size"], e["alpha"]) for name, e in cache.items() if name in wanted}
         stats["sizes"].update(logical_sizes)
         return stats
@@ -224,10 +236,25 @@ class TextureSet:
 
 def encode_image(img, out, fmt="etc1"):
     """Encodes a PIL image (power-of-two sides) as-is, without mipmaps (map pictures)."""
-    with tempfile.TemporaryDirectory() as tmp:
+    encode_atomic(tex3ds_path(), img, out, ["-f", fmt])
+
+
+def encode_atomic(tool, img, out, flags):
+    out = Path(out)
+    with tempfile.TemporaryDirectory(prefix='.tex3ds-', dir=out.parent) as tmp:
         png = Path(tmp) / "in.png"
+        result = Path(tmp) / "encoded.t3x"
         img.save(png)
-        subprocess.run([tex3ds_path(), "-f", fmt, "-o", str(out), str(png)], check=True, capture_output=True)
+        for attempt in range(2):
+            result.unlink(missing_ok=True)
+            try:
+                subprocess.run([tool, *flags, "-o", str(result), str(png)], check=True, capture_output=True)
+                if not result.is_file() or result.stat().st_size < 8:
+                    raise ValueError("tex3ds produced an empty or truncated texture")
+                result.replace(out)
+                return
+            except (subprocess.CalledProcessError, OSError, ValueError):
+                if attempt: raise
 
 
 def etc_bytes(size, alpha, cap=None):
@@ -247,9 +274,5 @@ def encode_one(tex3ds, img, out, limit, want_alpha):
     if (tw, th) != (w, h):
         img = img.resize((tw, th), Image.LANCZOS)
     has_alpha = want_alpha and img.getextrema()[3][0] < 255
-    with tempfile.TemporaryDirectory() as tmp:
-        png = Path(tmp) / "in.png"
-        img.save(png)
-        subprocess.run([tex3ds, "-f", "etc1a4" if has_alpha else "etc1", "-m", "triangle",
-                        "-o", str(out), str(png)], check=True, capture_output=True)
+    encode_atomic(tex3ds, img, out, ["-f", "etc1a4" if has_alpha else "etc1", "-m", "triangle"])
     return {"size": [tw, th], "source_pot": [sw, sh], "alpha": has_alpha}

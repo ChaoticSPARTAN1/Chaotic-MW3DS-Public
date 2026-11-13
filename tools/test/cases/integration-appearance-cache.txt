@@ -1,0 +1,20 @@
+# start: Seyda Neen
+3 0 0 0 0 MSG+GOD:2
+0.3 0 0 0 0 GIVE:iron_sparksword
+0.3 0 0 0 0 EQUIP:iron_sparksword
+2 0 0 0 0
+0.3 0 0 0 0 SNAP:vmresolves
+3 0 0 0 0
+0.3 0 0 0 0 EXPECT:vmresolves:eq:@
+0.3 0 0 0 0 EXPECT:vmmeshes:gt:0
+0.3 0 0 0 0 GIVE:common_robe_01
+2 0 0 0 0
+0.3 0 0 0 0 EXPECT:vmresolves:gt:@
+0.3 0 0 0 0 EXPECT:vmmeshes:gt:0
+0.3 0 0 0 0 SAVE:appearance
+0.3 0 0 0 0 LOAD:appearance
+2 0 0 0 0
+0.3 0 0 0 0 EXPECT:vmmeshes:gt:0
+0.3 0 0 0 0 SNAP:vmresolves
+3 0 0 0 0
+0.3 0 0 0 0 EXPECT:vmresolves:eq:@

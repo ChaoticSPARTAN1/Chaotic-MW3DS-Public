@@ -307,6 +307,7 @@ bool Session::rechargeItem(int item, int gem)
 	std::string gemId = w.inventory[gem].id;
 	if (--w.inventory[gem].count <= 0)
 		w.inventory.erase(w.inventory.begin() + gem);
+	w.itemLeft(gemId);
 	if (gemId == "misc_soulgem_azura")
 		w.addItem(gemId, 1);
 	logf("recharge: %s with soul %d, chance %.0f: %s", en->id.c_str(), soul, x, ok ? "done" : "failed");
@@ -335,6 +336,7 @@ void Session::makeEnchantment(float points, int soul, float chance, int price)
 	// the soul goes in any case
 	if (--w.inventory[enchantGem].count <= 0)
 		w.inventory.erase(w.inventory.begin() + enchantGem);
+	w.itemLeft(gem);
 	if (gem == "misc_soulgem_azura")
 		w.addItem(gem, 1);
 	if (price > 0)
@@ -377,6 +379,7 @@ void Session::makeEnchantment(float points, int soul, float chance, int price)
 	item.script.clear();
 	w.game.spells[en.id] = en;
 	w.game.objects[item.id] = item;
+	++w.game.appearanceRevision;
 	w.madeItems.push_back(item.id);
 	w.addItem(item.id, 1);
 	if (enchanterRef < 0)
