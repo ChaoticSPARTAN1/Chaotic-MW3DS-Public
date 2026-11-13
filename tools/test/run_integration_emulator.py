@@ -14,7 +14,7 @@ def main():
     p.add_argument('--dsp-firmware', type=Path, help="Owner's local DSP dump for private audio testing; never packaged")
     p.add_argument('--disable-hud-cache', action='store_true', help='Run the reference HUD drawing path')
     p.add_argument('--timeout', type=int, default=360)
-    p.add_argument('--app',choices=('chaotic-mw3ds-integration','chaotic-mw3ds-guidebook','chaotic-mw3ds-nov12','mw3ds'),default='chaotic-mw3ds-integration')
+    p.add_argument('--app',choices=('chaotic-mw3ds-integration','chaotic-mw3ds-guidebook','chaotic-mw3ds-nov12','mw3ds'),default='mw3ds')
     p.add_argument('--cia',type=Path,default=ROOT/'build/Chaotic-MW3DS-Integration-Test.cia')
     p.add_argument('--guidebook',type=Path,help='Read-only guidebook pack for this fresh emulator fixture')
     args = p.parse_args()

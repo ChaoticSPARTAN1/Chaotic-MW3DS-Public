@@ -7,9 +7,9 @@
 #include "ui.h"
 
 // Save files on the SD card and saves shipped with the game data.
-//   sdmc:/3ds/chaotic-mw3ds-integration/save.json         default-pack autosave
-//   sdmc:/3ds/chaotic-mw3ds-integration/saves/save_N.json default-pack manual saves
-//   sdmc:/3ds/chaotic-mw3ds-integration/pack-save/<pack>/save.json and saves/ for selected packs
+//   sdmc:/3ds/mw3ds/save.json         default-pack autosave
+//   sdmc:/3ds/mw3ds/saves/save_N.json default-pack manual saves
+//   sdmc:/3ds/mw3ds/pack-save/<pack>/save.json and saves/ for selected packs
 //   <dataDir>/saves/*.json            bundled starting points (e.g. Balmora), read-only
 // Each save has a one-line "<file>.meta" beside it: name \t place \t level \t time (ms since 1900),
 // so the list doesn't have to parse whole saves.

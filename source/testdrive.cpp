@@ -2903,7 +2903,7 @@ void TestDriver::fail(const char* why)
 	if (shots < 20)
 	{
 		char path[64];
-		snprintf(path, sizeof(path), "sdmc:/3ds/chaotic-mw3ds-integration/fail_%02d.bmp", shots++);
+		snprintf(path, sizeof(path), "sdmc:/3ds/mw3ds/fail_%02d.bmp", shots++);
 		failShot = path;
 	}
 	kind = NONE;
@@ -5225,7 +5225,7 @@ bool TestDriver::expect(Session& s, const std::string& spec, bool quiet)
 	else if (what == "previewgamma" && a.size() >= 2) ok = s.gammaPercent == atoi(a[1].c_str());
 	else if (what == "previewsubtitles" && a.size() >= 2) ok = s.subtitlesEnabled == (atoi(a[1].c_str()) != 0);
 	else if (what == "previewdynamic" && a.size() >= 2) ok = s.dynamicView == (atoi(a[1].c_str()) != 0);
-	else if (what == "previewisolated") ok = std::string(autosavePath()).rfind("sdmc:/3ds/chaotic-mw3ds-integration/", 0) == 0;
+	else if (what == "previewisolated") ok = std::string(autosavePath()).rfind("sdmc:/3ds/mw3ds/", 0) == 0;
 	else if (what == "previewgrounded") ok = w.player.onGround && w.player.fits;
 	else if (what == "previewrecoveryrefusal")
 	{

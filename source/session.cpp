@@ -39,7 +39,7 @@ static bool safePackName(const std::string& name)
 static std::vector<std::string> availablePacks()
 {
 	std::vector<std::string> packs(1, ""); // default CIA or SD data
-	const char* root = "sdmc:/3ds/chaotic-mw3ds-integration/packs";
+	const char* root = "sdmc:/3ds/mw3ds/packs";
 	DIR* dir = opendir(root);
 	if (!dir) return packs;
 	while (struct dirent* entry = readdir(dir))
@@ -66,8 +66,8 @@ static std::vector<std::string> availablePacks()
 bool Session::saveSelectedPack(const std::string& name)
 {
 	if (!name.empty() && !safePackName(name)) return false;
-	mkdir("sdmc:/3ds/chaotic-mw3ds-integration", 0777);
-	FILE* file = fopen("sdmc:/3ds/chaotic-mw3ds-integration/active-pack.txt", "wb");
+	mkdir("sdmc:/3ds/mw3ds", 0777);
+	FILE* file = fopen("sdmc:/3ds/mw3ds/active-pack.txt", "wb");
 	if (!file) return false;
 	int wrote = fprintf(file, "%s\n", name.c_str());
 	int closed = fclose(file);
@@ -239,7 +239,7 @@ bool Session::start(const char* dataDir, const std::string& startCell, const cha
 	packChoices = availablePacks();
 	packChoiceScroll = 0;
 	loadedPack.clear();
-	const std::string prefix = "sdmc:/3ds/chaotic-mw3ds-integration/packs/";
+	const std::string prefix = "sdmc:/3ds/mw3ds/packs/";
 	std::string dir = dataDir;
 	if (dir.rfind(prefix, 0) == 0 && dir.size() > prefix.size() + 5 && dir.substr(dir.size() - 5) == "/data")
 		loadedPack = dir.substr(prefix.size(), dir.size() - prefix.size() - 5);
@@ -865,7 +865,7 @@ void Session::adaptView(float workMs, float frameMs)
 		viewScale = fminf(1.0f, viewScale + 0.002f);
 }
 
-static const char* kSettingsPath = "sdmc:/3ds/chaotic-mw3ds-integration/settings.txt";
+static const char* kSettingsPath = "sdmc:/3ds/mw3ds/settings.txt";
 int g_controlLayout = CONTROLS_XBOX;
 bool g_faceButtonsSwapped = false;
 int g_lookSpeed = 100;
@@ -1075,7 +1075,7 @@ bool Session::readEspChoices(std::unordered_set<std::string>& choices) const
 	choices.clear();
 	const std::string name = loadedPack.empty() ? "default" : loadedPack;
 	if (!safePackName(name)) return false;
-	const std::string path = "sdmc:/3ds/chaotic-mw3ds-integration/disabled-esps-" + name + ".txt";
+	const std::string path = "sdmc:/3ds/mw3ds/disabled-esps-" + name + ".txt";
 	FILE* file = fopen(path.c_str(), "rb");
 	if (!file) file = fopen((path + ".bak").c_str(), "rb");
 	if (!file) return true;
@@ -1122,7 +1122,7 @@ bool Session::saveEspChoices()
 	if (!espChoiceError.empty()) return false;
 	for (const auto& id : espPendingDisabled) if (!validEspId(id))
 	{ espChoiceError = "A plugin choice has an invalid ID."; return false; }
-	const std::string path = "sdmc:/3ds/chaotic-mw3ds-integration/disabled-esps-" + name + ".txt";
+	const std::string path = "sdmc:/3ds/mw3ds/disabled-esps-" + name + ".txt";
 	const std::string temporary = path + ".tmp", backup = path + ".bak";
 	auto exists = [](const std::string& file) { FILE* input = fopen(file.c_str(), "rb");
 		if (!input) return false; fclose(input); return true; };

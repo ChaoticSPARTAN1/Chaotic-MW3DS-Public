@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-APP = "chaotic-mw3ds-integration"
+APP = "mw3ds"
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -18,8 +18,8 @@ def main():
     p.add_argument("--disabled-esp", action="append", default=[])
     p.add_argument("--timeout", type=int, default=240)
     p.add_argument("--exe", type=Path, default=ROOT / "build/native/mw3ds-native.exe")
-    p.add_argument("--app", choices=[APP, "mw3ds"], default=APP,
-                   help="Use mw3ds only for a read-only baseline executable comparison in a fresh fixture")
+    p.add_argument("--app", choices=[APP, "chaotic-mw3ds-integration"], default=APP,
+                   help="Select the storage path used by the executable under test")
     args = p.parse_args()
     case = ROOT / "tools/test/cases" / (args.case + ".txt")
     text = case.read_text(encoding="utf-8-sig")
@@ -43,7 +43,7 @@ def main():
         assert all(re.fullmatch(r'[a-zA-Z0-9_-]+', value) for value in args.disabled_esp)
         (app / 'disabled-esps-default.txt').write_text('\n'.join(args.disabled_esp)+'\n')
     # A protected old-app sentinel proves even the native preview's writes are isolated.
-    sentinel = run / "sd/3ds" / ("mw3ds" if args.app == APP else APP) / "save.json"
+    sentinel = run / "sd/3ds" / ("chaotic-mw3ds-integration" if args.app == APP else APP) / "save.json"
     sentinel.parent.mkdir(parents=True)
     sentinel.write_bytes(b"PRIMARY APP MUST STAY UNCHANGED\n")
     if args.guidebook:

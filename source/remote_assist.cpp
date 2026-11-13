@@ -55,7 +55,7 @@ char pendingResult[1024] = {};
 constexpr int kEventCapacity = 64;
 char events[kEventCapacity][96] = {};
 int eventCount = 0, eventNext = 0;
-constexpr const char* kConfig = "sdmc:/3ds/chaotic-mw3ds-integration/bug-it/receiver.cfg";
+constexpr const char* kConfig = "sdmc:/3ds/mw3ds/bug-it/receiver.cfg";
 constexpr u32 kAllowed = KEY_A | KEY_B | KEY_X | KEY_Y | KEY_L | KEY_R | KEY_START | KEY_DUP | KEY_DDOWN |
 	KEY_DLEFT | KEY_DRIGHT | KEY_SELECT | KEY_ZL | KEY_ZR;
 

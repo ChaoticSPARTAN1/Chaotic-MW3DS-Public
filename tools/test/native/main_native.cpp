@@ -47,10 +47,10 @@ static const char* kRomfsDataDir = "romfs:/data";
 	GX_TRANSFER_SCALING(GX_TRANSFER_SCALE_NO))
 
 // ---- Test harness
-// sdmc:/3ds/chaotic-mw3ds-integration/autocam.txt: "x y z yawDeg pitchDeg" or "spawn" per line -> shot_NN.bmp each, then "autocam done".
-// sdmc:/3ds/chaotic-mw3ds-integration/autoinput.txt: "seconds moveX moveY lookX [jump] [KEYS]" per line, KEYS like A, B+DOWN,
+// sdmc:/3ds/mw3ds/autocam.txt: "x y z yawDeg pitchDeg" or "spawn" per line -> shot_NN.bmp each, then "autocam done".
+// sdmc:/3ds/mw3ds/autoinput.txt: "seconds moveX moveY lookX [jump] [KEYS]" per line, KEYS like A, B+DOWN,
 //   TAP:x:y (touch) - replayed as input; logs the player every 0.25 s and ends with shot.bmp.
-// sdmc:/3ds/chaotic-mw3ds-integration/autoshot: shot.bmp after 3 s.
+// sdmc:/3ds/mw3ds/autoshot: shot.bmp after 3 s.
 
 struct ScriptedInput
 {
@@ -118,7 +118,7 @@ struct ScriptedInput
 	bool legit = false;               // LEGIT: from here only a player's own actions (TestDriver::playerToken)
 	std::vector<std::string> actions; // GOD / WALKTO / KILL / ACTIVATE / PICKUP / EQUIP / EXPECT (testdrive.h)
 	std::string startScript;          // STARTSCRIPT:name: a global script an earlier chapter would have started
-	std::string saveAs, loadFrom;     // SAVE:name / LOAD:name: sdmc:/3ds/chaotic-mw3ds-integration/test_<name>.sav (the sweeps
+	std::string saveAs, loadFrom;     // SAVE:name / LOAD:name: sdmc:/3ds/mw3ds/test_<name>.sav (the sweeps
 	                                  // start every quest from the same state)
 };
 
@@ -388,7 +388,7 @@ static u32 parseKeys(const char* s, int* tapX, int* tapY, ScriptedInput* step)
 static std::vector<ScriptedInput> loadAutoinput()
 {
 	std::vector<ScriptedInput> steps;
-	FILE* f = fopen("sdmc:/3ds/chaotic-mw3ds-integration/autoinput.txt", "r");
+	FILE* f = fopen("sdmc:/3ds/mw3ds/autoinput.txt", "r");
 	if (!f)
 		return steps;
 	char line[1024];
@@ -420,7 +420,7 @@ static std::vector<CamPose> loadAutocam(const RenderCamera& spawn)
 {
 	std::vector<CamPose> poses;
 	std::string cell;
-	FILE* f = fopen("sdmc:/3ds/chaotic-mw3ds-integration/autocam.txt", "r");
+	FILE* f = fopen("sdmc:/3ds/mw3ds/autocam.txt", "r");
 	if (!f)
 		return poses;
 	char line[128];
@@ -532,7 +532,7 @@ static std::string titleScreen(C3D_RenderTarget* top, C3D_RenderTarget* bottom, 
 	int lastX = 0, lastY = 0, pressX = 0, pressY = 0;
 	// Test hook (run-emu.ps1 without -Cams/-Inputs): screenshot the title screen, then load the first save
 	struct stat st;
-	bool shotTest = stat("sdmc:/3ds/chaotic-mw3ds-integration/autoshot", &st) == 0;
+	bool shotTest = stat("sdmc:/3ds/mw3ds/autoshot", &st) == 0;
 	int frame = 0;
 	while (aptMainLoop())
 	{
@@ -540,7 +540,7 @@ static std::string titleScreen(C3D_RenderTarget* top, C3D_RenderTarget* bottom, 
 		{
 			C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
 			linearRetire();
-			logf("title shot: %s", screenshotSave("sdmc:/3ds/chaotic-mw3ds-integration/shot_title.bmp") ? "saved" : "FAILED");
+			logf("title shot: %s", screenshotSave("sdmc:/3ds/mw3ds/shot_title.bmp") ? "saved" : "FAILED");
 			C3D_FrameEnd(0);
 			return saves[0].path;
 		}
@@ -685,8 +685,8 @@ int main()
 		check("restore-recovers-original-base", queryStat("get", "strength"), 30);
 		reset(); queryStat("set", "strength", 60); timed(22, ATTR_STRENGTH, 10, 1); session.updateActorEffects(ref, 1);
 		timed(79, ATTR_STRENGTH, 20, 20);
-		check("damage-and-fortify-save", w.saveGame("sdmc:/3ds/chaotic-mw3ds-integration/npc-stats.sav"), 1);
-		check("damage-and-fortify-load", w.applySave("sdmc:/3ds/chaotic-mw3ds-integration/npc-stats.sav"), 1);
+		check("damage-and-fortify-save", w.saveGame("sdmc:/3ds/mw3ds/npc-stats.sav"), 1);
+		check("damage-and-fortify-load", w.applySave("sdmc:/3ds/mw3ds/npc-stats.sav"), 1);
 		ref = w.findRef("ajira"); if (ref < 0) return 4;
 		check("damage-and-timed-fortify-reloaded", queryStat("get", "strength"), 70);
 		session.updateActorEffects(ref, 21); check("loaded-fortify-expires-with-damage-intact", queryStat("get", "strength"), 50);
@@ -898,8 +898,8 @@ int main()
 		first.min = first.max = 1000; session.applyEffectToPlayer(first, "damage fortified strength"); session.updateEffects(2.0f);
 		check("fortified-stat-damage-capped-at-modified-value", w.stats.attrDamage[ATTR_STRENGTH] == 150.0f, w.stats.attrDamage[ATTR_STRENGTH]);
 		check("fortify-does-not-resurrect-damaged-stat", w.stats.attributes[ATTR_STRENGTH] == 0, w.stats.attributes[ATTR_STRENGTH]);
-		check("damaged-stat-save", w.saveGame("sdmc:/3ds/chaotic-mw3ds-integration/stat-damage.sav"), 0);
-		check("damaged-stat-load", w.applySave("sdmc:/3ds/chaotic-mw3ds-integration/stat-damage.sav"), 0);
+		check("damaged-stat-save", w.saveGame("sdmc:/3ds/mw3ds/stat-damage.sav"), 0);
+		check("damaged-stat-load", w.applySave("sdmc:/3ds/mw3ds/stat-damage.sav"), 0);
 		check("damaged-fortified-stat-survives-reload", w.stats.attributes[ATTR_STRENGTH] == 0
 			&& w.stats.attrDamage[ATTR_STRENGTH] == 150.0f, w.stats.attributes[ATTR_STRENGTH]);
 		session.removeEffects(-1, 79, "");
@@ -914,8 +914,8 @@ int main()
 		session.applyEffectToPlayer(first, "damage fortified athletics"); session.updateEffects(2.0f);
 		check("fortified-skill-damage-cap", w.stats.skillDamage[8] == 150.0f, w.stats.skillDamage[8]);
 		check("fortify-does-not-resurrect-damaged-skill", w.stats.skills[8] == 0, w.stats.skills[8]);
-		check("damaged-skill-save-reload", w.saveGame("sdmc:/3ds/chaotic-mw3ds-integration/skill-damage.sav")
-			&& w.applySave("sdmc:/3ds/chaotic-mw3ds-integration/skill-damage.sav"), 0);
+		check("damaged-skill-save-reload", w.saveGame("sdmc:/3ds/mw3ds/skill-damage.sav")
+			&& w.applySave("sdmc:/3ds/mw3ds/skill-damage.sav"), 0);
 		check("damaged-fortified-skill-survives-reload", w.stats.skills[8] == 0 && w.stats.skillDamage[8] == 150.0f, w.stats.skills[8]);
 		reset();
 		w.addItem("a1x_bobs", 1);
@@ -1069,8 +1069,8 @@ int main()
 		w.addItem("ebon_plate_cuirass_unique", 1);
 		check("real-ebony-mail-equipped", session.equipItem((int)w.inventory.size() - 1));
 		session.updateMagicVfx(2.0f); check("constant-equipment-visual", count(3, -1) == 1);
-		check("save-equipment", w.saveGame("sdmc:/3ds/chaotic-mw3ds-integration/looping-equipment.sav"));
-		session.vfx.clear(); check("load-equipment", w.applySave("sdmc:/3ds/chaotic-mw3ds-integration/looping-equipment.sav"));
+		check("save-equipment", w.saveGame("sdmc:/3ds/mw3ds/looping-equipment.sav"));
+		session.vfx.clear(); check("load-equipment", w.applySave("sdmc:/3ds/mw3ds/looping-equipment.sav"));
 		session.updateMagicVfx(0.0f); check("save-load-reconstructs-visual", count(3, -1) == 1);
 		for (auto& item : w.inventory) item.equipped = false;
 		w.refreshStats(); session.updateMagicVfx(0.0f); check("unequip-removes-visual", count(3, -1) == 0);
@@ -1285,13 +1285,13 @@ int main()
 		equip("helseth's ring"); check("ring-resist", w.effectTotal(93) >= 100.0f, w.effectTotal(93));
 		equip("a1x_bobs"); check("ring-blocks-blind", w.effectTotal(47) == 0.0f, w.effectTotal(47));
 		unequip("helseth's ring"); check("resistance-sampled-on-equip", w.effectTotal(47) == 0.0f, w.effectTotal(47));
-		check("save-resisted", w.saveGame("sdmc:/3ds/chaotic-mw3ds-integration/equipment-resisted.sav"), 0);
-		check("load-resisted", w.applySave("sdmc:/3ds/chaotic-mw3ds-integration/equipment-resisted.sav"), 0);
+		check("save-resisted", w.saveGame("sdmc:/3ds/mw3ds/equipment-resisted.sav"), 0);
+		check("load-resisted", w.applySave("sdmc:/3ds/mw3ds/equipment-resisted.sav"), 0);
 		check("saved-resistance-preserved", w.effectTotal(47) == 0.0f, w.effectTotal(47));
 		unequip("a1x_bobs"); equip("a1x_bobs");
 		check("reequip-without-ring-blinds", w.effectTotal(47) >= 99.0f, w.effectTotal(47));
-		check("save-blind", w.saveGame("sdmc:/3ds/chaotic-mw3ds-integration/equipment-blind.sav"), 0);
-		check("load-blind", w.applySave("sdmc:/3ds/chaotic-mw3ds-integration/equipment-blind.sav"), 0);
+		check("save-blind", w.saveGame("sdmc:/3ds/mw3ds/equipment-blind.sav"), 0);
+		check("load-blind", w.applySave("sdmc:/3ds/mw3ds/equipment-blind.sav"), 0);
 		check("saved-blind-preserved", w.effectTotal(47) >= 99.0f, w.effectTotal(47));
 		check("saved-speed-preserved", w.stats.attributes[ATTR_SPEED] == baseSpeed + 200, w.stats.attributes[ATTR_SPEED]);
 		unequip("a1x_bobs");
@@ -1974,7 +1974,7 @@ int main()
 			const size_t colon = action.find(':');
 			const std::string argument = colon == std::string::npos ? "" : action.substr(colon + 1);
 			const std::string verb = action.substr(0, colon);
-			const std::string settings = "sdmc:/3ds/chaotic-mw3ds-integration/disabled-esps-" + (session.loadedPack.empty() ? "default" : session.loadedPack) + ".txt";
+			const std::string settings = "sdmc:/3ds/mw3ds/disabled-esps-" + (session.loadedPack.empty() ? "default" : session.loadedPack) + ".txt";
 			bool ok = true;
 			if (verb == "open") session.openScreen(SCR_PLUGINS);
 			else if (verb == "mods") session.openScreen(SCR_MODS);
@@ -2502,10 +2502,10 @@ int main()
 	std::vector<ScriptedInput> autoinput = loadAutoinput();
 	session->autotest = !autoinput.empty();
 	u64 loadStart = osGetTime();
-	// sdmc:/3ds/chaotic-mw3ds-integration/start.txt: name of the cell to start in (e.g. "Seyda Neen"), skipping chargen,
+	// sdmc:/3ds/mw3ds/start.txt: name of the cell to start in (e.g. "Seyda Neen"), skipping chargen,
 	// or "save:<path>" to continue from that save (test runs skip the title screen)
 	std::string startCell, startSave;
-	if (FILE* sf = fopen("sdmc:/3ds/chaotic-mw3ds-integration/start.txt", "r"))
+	if (FILE* sf = fopen("sdmc:/3ds/mw3ds/start.txt", "r"))
 	{
 		char line[128] = {};
 		if (fgets(line, sizeof(line), sf))
@@ -2524,7 +2524,7 @@ int main()
 	// Normal play: title screen to pick a save (autosave, own saves, bundled starting points) or a new
 	// game. Scripted test runs and start.txt skip it and start fresh.
 	const char* kSavePath = autosavePath();
-	bool testRun = session->autotest || stat("sdmc:/3ds/chaotic-mw3ds-integration/autocam.txt", &st) == 0;
+	bool testRun = session->autotest || stat("sdmc:/3ds/mw3ds/autocam.txt", &st) == 0;
 	if (!testRun && startCell.empty() && startSave.empty())
 	{
 		startSave = titleScreen(top, bottom, dataDir);
@@ -2575,7 +2575,7 @@ int main()
 	size_t poseIndex = 0, inputIndex = 0;
 	int poseFrames = 0;
 	float inputTime = 0.0f;
-	bool autoShot = autocam.empty() && autoinput.empty() && stat("sdmc:/3ds/chaotic-mw3ds-integration/autoshot", &st) == 0;
+	bool autoShot = autocam.empty() && autoinput.empty() && stat("sdmc:/3ds/mw3ds/autoshot", &st) == 0;
 	bool stepShot = false;
 	int stepShots = 0;
 	TestDriver driver;
@@ -2671,12 +2671,12 @@ int main()
 			}
 			if (first && !s.saveAs.empty())
 			{
-				std::string p = "sdmc:/3ds/chaotic-mw3ds-integration/test_" + s.saveAs + ".sav";
+				std::string p = "sdmc:/3ds/mw3ds/test_" + s.saveAs + ".sav";
 				logf("test: saved %s: %s", p.c_str(), session->w.saveGame(p.c_str()) ? "ok" : "FAILED");
 			}
 			if (first && !s.loadFrom.empty())
 			{
-				session->reloadPath = "sdmc:/3ds/chaotic-mw3ds-integration/test_" + s.loadFrom + ".sav";
+				session->reloadPath = "sdmc:/3ds/mw3ds/test_" + s.loadFrom + ".sav";
 				session->wantReload = true;
 				logf("test: loading %s", session->reloadPath.c_str());
 			}
@@ -3388,7 +3388,7 @@ int main()
 		if (autocamShot)
 		{
 			char path[64];
-			snprintf(path, sizeof(path), "sdmc:/3ds/chaotic-mw3ds-integration/shot_%02d.bmp", (int)poseIndex);
+			snprintf(path, sizeof(path), "sdmc:/3ds/mw3ds/shot_%02d.bmp", (int)poseIndex);
 			screenshotSave(path);
 			poseIndex++;
 			poseFrames = 0;
@@ -3398,13 +3398,13 @@ int main()
 		if ((autoShot && t >= 3.0f) || autoShotNow)
 		{
 			autoShot = false;
-			logf("autoshot: %s", screenshotSave("sdmc:/3ds/chaotic-mw3ds-integration/shot.bmp") ? "saved" : "FAILED");
+			logf("autoshot: %s", screenshotSave("sdmc:/3ds/mw3ds/shot.bmp") ? "saved" : "FAILED");
 		}
 		if (stepShot)
 		{
 			stepShot = false;
 			char path[64];
-			snprintf(path, sizeof(path), "sdmc:/3ds/chaotic-mw3ds-integration/shot_step_%02d.bmp", stepShots++);
+			snprintf(path, sizeof(path), "sdmc:/3ds/mw3ds/shot_step_%02d.bmp", stepShots++);
 			logf("stepshot: %s %s", path, screenshotSave(path) ? "saved" : "FAILED");
 		}
 		if (!driver.failShot.empty())
@@ -3526,7 +3526,7 @@ int main()
 			if (loaded)
 				session->drawTop();
 			else
-				uiTextCentered(200, 110, 0.6f, col::header, "Load failed - see sdmc:/3ds/chaotic-mw3ds-integration/log.txt");
+				uiTextCentered(200, 110, 0.6f, col::header, "Load failed - see sdmc:/3ds/mw3ds/log.txt");
 			// The same HUD in both eyes: a pass that drew a different number of things is a one-eye element
 			if (loaded && stereoOn)
 			{

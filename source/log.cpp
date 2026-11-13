@@ -32,7 +32,7 @@ static void watchdogNote(const char* fmt, ...)
 	va_start(args, fmt);
 	vsnprintf(line, sizeof(line), fmt, args);
 	va_end(args);
-	if (FILE* f = fopen("sdmc:/3ds/chaotic-mw3ds-integration/watchdog.txt", "a"))
+	if (FILE* f = fopen("sdmc:/3ds/mw3ds/watchdog.txt", "a"))
 	{
 		fprintf(f, "[%8llu] %s\n", osGetTime() % 100000000ULL, line);
 		fclose(f);
@@ -72,7 +72,7 @@ static void crashNote(const char* what, u32 pc, u32 lr, u32 far)
 	snprintf(reason, sizeof(reason), "%s: pc %08lx lr %08lx address %08lx, main at %.64s, streaming at %.64s",
 		what, (unsigned long)pc, (unsigned long)lr, (unsigned long)far, g_mainAt, g_workerAt);
 	bugItCrashAppend(reason);
-	if (FILE* f = fopen("sdmc:/3ds/chaotic-mw3ds-integration/crash.txt", "a"))
+	if (FILE* f = fopen("sdmc:/3ds/mw3ds/crash.txt", "a"))
 	{
 		fprintf(f, "[%8llu] %s: pc %08lx lr %08lx address %08lx, main at %s, streaming at %s, %s thread\n",
 			osGetTime() % 100000000ULL, what, (unsigned long)pc, (unsigned long)lr, (unsigned long)far, g_mainAt,
@@ -141,8 +141,8 @@ void watchdogStop()
 void logInit()
 {
 	mkdir("sdmc:/3ds", 0777);
-	mkdir("sdmc:/3ds/chaotic-mw3ds-integration", 0777);
-	s_log = fopen("sdmc:/3ds/chaotic-mw3ds-integration/log.txt", "w");
+	mkdir("sdmc:/3ds/mw3ds", 0777);
+	s_log = fopen("sdmc:/3ds/mw3ds/log.txt", "w");
 }
 
 static void (*s_hook)(const char* line) = nullptr;

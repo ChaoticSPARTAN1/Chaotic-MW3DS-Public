@@ -2,7 +2,7 @@
 
 #include <3ds.h>
 
-// Append-only log at sdmc:/3ds/chaotic-mw3ds-integration/log.txt. Flushed every line so the
+// Append-only log at sdmc:/3ds/mw3ds/log.txt. Flushed every line so the
 // file survives crashes and the emulator being killed.
 void logInit();
 // The socket service, started once for the log and the dev updater

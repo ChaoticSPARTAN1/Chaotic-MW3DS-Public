@@ -64,7 +64,7 @@ You need a Windows PC with:
 
   `Morrowind.esm`, `Tribunal.esm`, and `Bloodmoon.esm` in its `Data Files` folder.
 
-- **[Python](https://www.python.org/downloads/) 3.10 or newer.** Tick "Add Python to PATH" in the installer.
+- **[Python](https://www.python.org/downloads/) 3.11 or newer.** Tick "Add Python to PATH" in the installer.
 
 - **[MSYS2](https://www.msys2.org/)**, with devkitPro's pacman repository added to it. Follow
 
@@ -206,7 +206,7 @@ python tools\convert\create_pack.py --game-dir C:\Games\Morrowind --mods-dir C:\
 
 
 
-On macOS or Linux, install `requirements.txt` into a Python 3.10+ environment and run the same
+On macOS or Linux, install `requirements.txt` into a Python 3.11+ environment and run the same
 
 `tools/convert/create_pack.py` command with paths on that computer. The conversion code is Python,
 
@@ -491,11 +491,9 @@ silence locally; install `bannertool.exe` in
 HOME art/music require your own local inputs and must stay out of Git.
 
 
-## Integration preview under private review
+## November integration
 
-This branch contains the tested upstream integration proposal. `main` remains
-the working baseline. Both repositories remain private. The Test title has
-separate mutable storage; no game data or installers are committed.
+The verified November engine includes Mobile Guidebook, OpenMW save import, targeting and travel fixes, and bottom HUD caching. The main title uses the existing MW3DS save directory. Both repositories remain private. Build artifacts, game data and local Guidebook content stay outside Git.
 
 See [integration proposal and build steps](docs/integration-proposal-20261017.md),
 [test report](docs/integration-report-20261017.html) and

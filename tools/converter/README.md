@@ -4,7 +4,7 @@
 every mod script, quest, asset or engine feature works on the device. The GUI
 copies an existing trusted CIA; it does not build engine support for new mods.
 
-Run `Chaotic-MW3DS-Converter.cmd` from the checkout. Requires Python with Tk;
+Run `Chaotic-MW3DS-Converter.cmd` from the checkout. Requires Python 3.11 or newer with Tk;
 install `requirements.txt` into your local virtual environment for
 game conversion. Pillow improves the optional artwork preview.
 

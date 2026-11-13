@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 import argparse, hashlib, importlib.util, json, os, shutil, struct, subprocess
 
 ROOT=Path(__file__).resolve().parents[2]
-OLD='sdmc:/3ds/chaotic-mw3ds-integration'
+OLD='sdmc:/3ds/mw3ds'
 TITLE_ID='000400000F3D5B00'
 RESERVED_IDS={'000400000F3D5000','000400000F3D5100','000400000F3D5200','000400000F3D5300'}
 
@@ -29,7 +29,7 @@ def main(args):
             if not src.is_file():continue
             content=src.read_text(encoding='utf-8-sig')
             sourceHashes[src.relative_to(ROOT).as_posix()]=hashlib.sha256(content.replace('\r\n','\n').encode()).hexdigest()
-            (stage/folder/src.name).write_text(content.replace(OLD,storage),encoding='utf-8',newline='\n')
+            (stage/folder/src.name).write_text(content.replace(OLD,storage).replace(storage+"/data",OLD+"/data").replace(storage+"/guidebook",OLD+"/guidebook"),encoding='utf-8',newline='\n')
     previousPath=out/receiptName
     previous=json.loads(previousPath.read_text(encoding='utf-8')) if previousPath.exists() else {}
     unchanged=(previous.get('sourceFiles')==sourceHashes and previous.get('titleId')==titleId
@@ -63,7 +63,9 @@ def main(args):
     run([gcc,*arch,'-c',build/'cell.shbin.s','-o',build/'cell.shbin.o'])
     elf=stage/'mw3ds.elf'
     run([gxx,'-specs=3dsx.specs','-g',*arch,'-Wl,-Map,'+str(build/'mw3ds.map'),'-Wl,--wrap=linearAlloc,--wrap=linearMemAlign,--wrap=linearFree','-o',elf,build/'cell.shbin.o',*[r[0] for r in results],'-L'+str(dkp/'libctru/lib'),'-L'+str(dkp/'portlibs/3ds/lib'),'-lcitro2d','-lcitro3d','-lctru',lua/'libluajit.a','-lz','-lm'])
-    assert OLD.encode() not in elf.read_bytes() and storage.encode() in elf.read_bytes()
+    binary=elf.read_bytes()
+    assert storage.encode() in binary
+    assert isMain or (storage+'/save.json').encode() in binary
     icon=build/'guidebook.smdh'
     if isMain:shutil.copy2(args.main_icon.resolve(),icon)
     else:run([private/'.tools/bannertool/windows-x86_64/bannertool.exe','makesmdh','-s',homeName,'-l','Mobile Guidebook preview','-p','Chaotic MW3DS','-f','visible,allow3d,recordusage,extendedbanner','-i',private/'assets/mw3ds-home-icon-48.png','-o',icon])

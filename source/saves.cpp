@@ -10,8 +10,8 @@
 
 namespace
 {
-std::string g_autosavePath = "sdmc:/3ds/chaotic-mw3ds-integration/save.json";
-std::string g_saveDir = "sdmc:/3ds/chaotic-mw3ds-integration/saves";
+std::string g_autosavePath = "sdmc:/3ds/mw3ds/save.json";
+std::string g_saveDir = "sdmc:/3ds/mw3ds/saves";
 std::string g_packRoot;
 std::vector<SaveInfo> g_saveCache;
 std::string g_cacheDir, g_cacheNamespace;
@@ -34,12 +34,12 @@ void savesSetPack(const std::string& pack)
 {
 	forgetSavesList();
 	// The pack selector accepts only a single safe directory component.
-	g_packRoot = pack.empty() ? "" : "sdmc:/3ds/chaotic-mw3ds-integration/pack-save/" + pack;
-	g_autosavePath = g_packRoot.empty() ? "sdmc:/3ds/chaotic-mw3ds-integration/save.json" : g_packRoot + "/save.json";
-	g_saveDir = g_packRoot.empty() ? "sdmc:/3ds/chaotic-mw3ds-integration/saves" : g_packRoot + "/saves";
+	g_packRoot = pack.empty() ? "" : "sdmc:/3ds/mw3ds/pack-save/" + pack;
+	g_autosavePath = g_packRoot.empty() ? "sdmc:/3ds/mw3ds/save.json" : g_packRoot + "/save.json";
+	g_saveDir = g_packRoot.empty() ? "sdmc:/3ds/mw3ds/saves" : g_packRoot + "/saves";
 	if (!g_packRoot.empty())
 	{
-		mkdir("sdmc:/3ds/chaotic-mw3ds-integration/pack-save", 0777);
+		mkdir("sdmc:/3ds/mw3ds/pack-save", 0777);
 		mkdir(g_packRoot.c_str(), 0777);
 	}
 }
@@ -232,10 +232,10 @@ std::vector<SaveInfo> savesList(const char* dataDir)
 std::string saveNewPath()
 {
 	mkdir("sdmc:/3ds", 0777);
-	mkdir("sdmc:/3ds/chaotic-mw3ds-integration", 0777);
+	mkdir("sdmc:/3ds/mw3ds", 0777);
 	if (!g_packRoot.empty())
 	{
-		mkdir("sdmc:/3ds/chaotic-mw3ds-integration/pack-save", 0777);
+		mkdir("sdmc:/3ds/mw3ds/pack-save", 0777);
 		mkdir(g_packRoot.c_str(), 0777);
 	}
 	mkdir(g_saveDir.c_str(), 0777);
