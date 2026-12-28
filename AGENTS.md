@@ -2,15 +2,10 @@
 
 
 
-**PRIVATE STAGING REPOSITORY — NOT A PUBLIC RELEASE.**
+**PUBLIC SOURCE REPOSITORY.**
 
-
-
-Keep this repository private until the owner separately authorizes public
-
-visibility after source, dependency, security, license and asset review.
-
-The word Public in the name describes its possible future purpose.
+The owner authorized public visibility for this repository on December 28, 2026.
+Published content is limited to source and required license notices.
 
 
 
@@ -31,4 +26,4 @@ Install hooks using `git config core.hooksPath .githooks`.
 
 The complete source-only web tool is in web-tool/. Keep its local/, dist/,
 private network settings, tokens, captures and generated assets out of Git.
-Do not publish the prepared project page while this repository is private.
+Website publication and release-asset uploads require separate owner authorization.

@@ -38,6 +38,6 @@ Chaotic MW3DS is a fan-made creation. It is not officially developed, supported,
 1. Keep retail files, owner backups, generated content, saves, private mod bundles, device state, credentials and personal paths out of every published branch, tag, history, release asset and source archive.
 2. Review code/dependency licenses, mod permissions, guidebook/image provenance and any proposed branding/media. Supply the required notices and any corresponding source required by software licenses.
 3. Run the repository source/privacy checks and Gitleaks over the exact indexed source and full reachable history. Review generated release packages separately; a source scan does not inspect untracked game data or establish legal permission.
-4. Confirm the owner's explicit approval for the specific repository's public release. The repository named Public remains private staging until then. The repository named Private is personal-use-only and must never be made public or shared with testers.
+4. Confirm the owner's explicit approval for the specific repository's public release. The owner has authorized public source access for the repository named Public. The repository named Private is personal-use-only and must never be made public or shared with testers.
 
 Passing automated checks establishes only their bounded technical results. It does not make every Morrowind-related file publishable or remove the need to resolve the applicable rights before release.

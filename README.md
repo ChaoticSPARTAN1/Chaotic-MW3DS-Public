@@ -6,15 +6,10 @@ Chaotic MW3DS is a fan-made creation. It is not officially developed, supported,
 
 
 
-**PRIVATE STAGING REPOSITORY — NOT A PUBLIC RELEASE.**
+**PUBLIC SOURCE REPOSITORY.**
 
-
-
-Keep this repository private until the owner separately authorizes public
-
-visibility after source, dependency, security, license and asset review.
-
-The word Public in the name describes its possible future purpose.
+The owner authorized public visibility for this repository on December 28, 2026.
+Published content is limited to source and required license notices.
 
 
 
@@ -493,7 +488,7 @@ HOME art/music require your own local inputs and must stay out of Git.
 
 ## November integration
 
-The verified November engine includes Mobile Guidebook, OpenMW save import, targeting and travel fixes, and bottom HUD caching. The main title uses the existing MW3DS save directory. Both repositories remain private. Build artifacts, game data and local Guidebook content stay outside Git.
+The verified November engine includes Mobile Guidebook, OpenMW save import, targeting and travel fixes, and bottom HUD caching. The main title uses the existing MW3DS save directory. This source repository is public. The owner-only repository remains private. Build artifacts, game data and local Guidebook content stay outside Git.
 
 See [integration proposal and build steps](docs/integration-proposal-20261017.md),
 [test report](docs/integration-report-20261017.html) and
@@ -501,4 +496,4 @@ See [integration proposal and build steps](docs/integration-proposal-20261017.md
 
 ## Ownership and publication
 
-See [game ownership, licenses and publication boundaries](LEGAL.md) for the maintainer's legal-backup declaration, Xbox/Microsoft and Bethesda references, and the remaining release requirements. Both repositories remain private; game files are not authorized for upload by this declaration.
+See [game ownership, licenses and publication boundaries](LEGAL.md) for the maintainer's legal-backup declaration, Xbox/Microsoft and Bethesda references, and the remaining release requirements. This source repository is public. Game files are not authorized for upload by this declaration.

@@ -1,10 +1,9 @@
-# Chaotic MW3DS Public: repository visibility
-
-**PRIVATE STAGING REPOSITORY — NOT A PUBLIC RELEASE.**
-
-Keep this repository private until the owner separately authorizes public
-visibility after source, dependency, security, license and asset review.
-The word Public in the name describes its possible future purpose.
-
-No automatic publication, mirroring, synchronization or cross-repository pushes.
-Only this sanitized snapshot is authorized for its named GitHub repository.
+# Chaotic MW3DS Public: repository visibility
+
+**PUBLIC SOURCE REPOSITORY.**
+
+The owner authorized public visibility for this repository on December 28, 2026.
+Published content is limited to source and required license notices.
+
+No automatic publication, mirroring, synchronization or cross-repository pushes.
+Only this sanitized snapshot is authorized for its named GitHub repository.

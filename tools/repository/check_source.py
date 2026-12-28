@@ -86,9 +86,14 @@ def main():
         # Fail closed if gh cannot verify current visibility/ownership.
         try:
             state = json.loads(run('gh','repo','view',repo,'--json','visibility,owner'))
-            if state['visibility']!='PRIVATE' or state['owner']['login']!=policy['owner']:
-                errors.append('Repository must remain private under its named owner')
+            required_visibility = policy.get('required_visibility')
+            if required_visibility not in {'private', 'public'}:
+                errors.append('Repository policy must require private or public visibility')
+            elif state['visibility'] != required_visibility.upper() or state['owner']['login'] != policy['owner']:
+                errors.append('Repository visibility or owner differs from its policy')
             if policy['permanently_private']:
+                if required_visibility != 'private':
+                    errors.append('Personal-only repository must remain private')
                 collaborators=json.loads(run('gh','api',f'repos/{repo}/collaborators'))
                 if any(c['login']!=policy['owner'] for c in collaborators):errors.append('Personal-only repository has additional collaborators')
         except (subprocess.SubprocessError,ValueError,KeyError):errors.append('Could not verify remote repository policy')

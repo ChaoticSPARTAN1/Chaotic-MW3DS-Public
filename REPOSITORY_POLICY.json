@@ -1,7 +1,7 @@
 {
   "display_name": "Chaotic MW3DS Public",
   "github_repository": "ChaoticSPARTAN1/Chaotic-MW3DS-Public",
-  "required_visibility": "private",
+  "required_visibility": "public",
   "permanently_private": false,
   "personal_use_only": false,
   "owner": "ChaoticSPARTAN1",
